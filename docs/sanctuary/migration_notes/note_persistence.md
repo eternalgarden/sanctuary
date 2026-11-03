@@ -149,8 +149,11 @@ One HTML file per note, metadata embedded (not a sidecar):
 </html>
 ```
 
-The field names and element shapes above are illustrative; the exact schema 1 is settled
-together with the scroll state matter.
+**Schema 1 is in code now** (2026-11-03) and the code is the authority:
+`fillory/blood/notes/` (record, elements) and `fillory/forest/notebook/NoteCodec.cs`, tested
+in `tests/Sanctuary.Tests`. It differs from the example above: one `placement` element with
+`position` / `rotation` arrays, unknown top-level fields kept on `NoteFile` (not on `Note`),
+and a malformed known element kept as unknown with a warning instead of failing the note.
 
 - JSON with invariant culture, ISO 8601 dates with offset.
 - Unknown top-level fields and unknown element kinds are preserved on save.
