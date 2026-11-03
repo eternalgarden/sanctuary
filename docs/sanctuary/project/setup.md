@@ -53,7 +53,8 @@
 
 > *Updating godot_cef*
 - edit the `moon/tools/fetch_godot_cef.sh` script first
-- set the target version in variable `VERSION="v1.15.3"`
-- run `gh api repos/dsh0416/godot-cef/releases/tags/<VERSION> -q '.assets[].digest'` and put the new SHA in the the script
-		- same as with `VERSION`
-- run the script with `--force` flag
+- set the target version in variable `VERSION="v2.1.3"`
+- run `gh api repos/dsh0416/godot-cef/releases/tags/v2.1.3 -q '.assets[].digest'` and put the new SHA in the the script
+	- same as with `VERSION`
+- run the script with `--force` flag:
+	- `./moon/tools/fetch_godot_cef.sh --force`

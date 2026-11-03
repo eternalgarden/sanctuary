@@ -234,7 +234,7 @@ The input forest's whole policy is priority (the order below) and the cursor:
 |---|---|---|
 | UI | visible, free | the UI (Godot `Control` / CEF) |
 | Scrolls | visible, free | Scroll (forwards to CEF, Escape leaves edit mode) |
-| Freewalk | hidden, captured | Player (movement, look); debug fast-quit |
+| Freewalk | hidden, captured | Player (movement, look); interaction forest (`interact_use`, later `interact_scan`, see `interaction.md`); debug fast-quit |
 | Disabled | hidden, captured | nobody |
 
 Which keys a component reacts to in which mode is that component's business, not the table's.
@@ -303,6 +303,12 @@ page could decide instead. Godot forwards Escape. The page closes whatever it ha
 otherwise sends `window.sendIpcMessage('scroll:leave')` when the key arrives with
 `!e.defaultPrevented`. Shift+Escape stays handled by Godot as a fallback for cross-origin
 iframes and hung pages. This depends on gdcef's IPC route, which is still unverified.
+
+**Using things in the world** follows the same rule (2026-11-03, `interaction.md`). There is
+no "use" matter: the interaction forest reads its own InputMap actions (`interact_use`,
+later `interact_scan`) in `_UnhandledInput`, only in `Freewalk`, casts once, and publishes
+domain matter (`Interacted(kind, id, action)`, `Scanned(…)`). It marks the event handled, so
+the player's own click handling never sees the same press.
 
 ### Cursor
 
