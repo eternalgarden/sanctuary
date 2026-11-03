@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sandbox/research_gdcef/SubViewportCefSpike.cs" id="1_spike"]
+
+[node name="SubViewportCefSpike" type="Node3D" node_paths=PackedStringArray("Camera", "Hud")]
+script = ExtResource("1_spike")
+Camera = NodePath("camera")
+Hud = NodePath("hud/status")
+
+[node name="camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 5.5)
+current = true
+fov = 50.0
+
+[node name="hud" type="CanvasLayer" parent="."]
+
+[node name="status" type="Label" parent="hud"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 816.0
+offset_bottom = 156.0
+text = "spike starting…"

@@ -15,6 +15,7 @@ public partial class PlaneMeshGdcef : Node3D
 {
     StandardMaterial3D? _material;
     Texture2D? _browser;
+
     // TODO the UI url resolution below moves into a dedicated, DI'd url resolver once more
     // browser views than the note get migrated; this class should only receive the url.
 
