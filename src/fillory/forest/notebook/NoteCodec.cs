@@ -18,8 +18,6 @@ namespace Sanctuary.Forest.Notebook;
 // save writes them back. Extras is a JSON object's text, or null when there are none.
 public sealed record NoteFile(Note Note, string? Extras = null);
 
-public sealed class NoteFormatException(string message) : Exception(message);
-
 // One note = one HTML file: the editor content as <body>, the rest as a JSON block in <head>.
 // Opening the file in a browser shows the note.
 public static partial class NoteCodec
@@ -89,35 +87,35 @@ public static partial class NoteCodec
 
     // Throws NoteFormatException when the file can't be a note. A malformed element doesn't
     // fail the note: it is kept as an UnknownElement (so it survives a save) and reported.
-    public static NoteFile Read(string html, out IReadOnlyList<string> warnings)
+    public static NoteFile Read(string html, out IReadOnlyList<NoteProblem> warnings)
     {
-        List<string> problems = [];
+        List<NoteProblem> problems = [];
         warnings = problems;
 
         Match open = ScriptOpen().Match(html);
         if (!open.Success)
-            throw new NoteFormatException("No sanctuary-note block.");
+            throw new NoteFormatException(NoteProblemKind.NotANote, "No sanctuary-note block.");
         int jsonStart = open.Index + open.Length;
         int jsonEnd = html.IndexOf("</script>", jsonStart, StringComparison.OrdinalIgnoreCase);
         if (jsonEnd < 0)
-            throw new NoteFormatException("The sanctuary-note block is not closed.");
+            throw new NoteFormatException(NoteProblemKind.Malformed, "The sanctuary-note block is not closed.");
 
         JsonObject root;
         try
         {
             root = JsonNode.Parse(html[jsonStart..jsonEnd])?.AsObject()
-                ?? throw new NoteFormatException("The sanctuary-note block is empty.");
+                ?? throw new NoteFormatException(NoteProblemKind.Malformed, "The sanctuary-note block is empty.");
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException)
         {
-            throw new NoteFormatException($"The sanctuary-note block is not a JSON object: {e.Message}");
+            throw new NoteFormatException(NoteProblemKind.Malformed, $"The sanctuary-note block is not a JSON object: {e.Message}");
         }
 
         int schema = Required(root, "schema", n => n.GetValue<int>());
         if (schema > Schema)
-            throw new NoteFormatException($"Written by a newer Sanctuary (schema {schema}, this one reads {Schema}).");
+            throw new NoteFormatException(NoteProblemKind.NewerSchema, $"Written by a newer Sanctuary (schema {schema}, this one reads {Schema}).");
         if (schema < Schema)
-            throw new NoteFormatException($"Schema {schema} needs a migration, and none exists yet.");
+            throw new NoteFormatException(NoteProblemKind.NeedsMigration, $"Schema {schema} needs a migration, and none exists yet.");
 
         NoteId id = new(Required(root, "id", n => Guid.Parse(n.GetValue<string>())));
         DateTimeOffset createdAt = Required(root, "createdAt", n => n.GetValue<DateTimeOffset>());
@@ -130,7 +128,7 @@ public static partial class NoteCodec
                 continue;
             if (elements.Has(element.Kind))
             {
-                problems.Add($"Second element of kind '{element.Kind}' ignored.");
+                problems.Add(Warning(NoteProblemKind.DuplicateElement, $"Second element of kind '{element.Kind}' ignored."));
                 continue;
             }
             elements = elements.With(element);
@@ -150,11 +148,11 @@ public static partial class NoteCodec
             extras.Count > 0 ? extras.ToJsonString() : null);
     }
 
-    static Element? DecodeElement(JsonNode? node, List<string> problems)
+    static Element? DecodeElement(JsonNode? node, List<NoteProblem> problems)
     {
         if (node is not JsonObject obj || obj["kind"]?.GetValueKind() != JsonValueKind.String)
         {
-            problems.Add($"Element without a kind dropped: {node?.ToJsonString() ?? "null"}");
+            problems.Add(Warning(NoteProblemKind.ElementDropped, $"Element without a kind dropped: {node?.ToJsonString() ?? "null"}"));
             return null;
         }
         string kind = obj["kind"]!.GetValue<string>();
@@ -170,7 +168,7 @@ public static partial class NoteCodec
         catch (Exception e) when (e is InvalidOperationException or NullReferenceException
                                       or FormatException or ArgumentException or IndexOutOfRangeException)
         {
-            problems.Add($"Malformed '{kind}' element kept as unknown: {e.Message}");
+            problems.Add(Warning(NoteProblemKind.ElementKeptAsUnknown, $"Malformed '{kind}' element kept as unknown: {e.Message}"));
             return new UnknownElement(kind, obj.ToJsonString());
         }
     }
@@ -202,15 +200,17 @@ public static partial class NoteCodec
         return end >= start ? html[start..end] : "";
     }
 
+    static NoteProblem Warning(NoteProblemKind kind, string message) => new("", kind, message);
+
     static T Required<T>(JsonObject root, string field, Func<JsonNode, T> read)
     {
         try
         {
-            return read(root[field] ?? throw new NoteFormatException($"Missing '{field}'."));
+            return read(root[field] ?? throw new NoteFormatException(NoteProblemKind.Malformed, $"Missing '{field}'."));
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException)
         {
-            throw new NoteFormatException($"'{field}' is invalid: {e.Message}");
+            throw new NoteFormatException(NoteProblemKind.Malformed, $"'{field}' is invalid: {e.Message}");
         }
     }
 

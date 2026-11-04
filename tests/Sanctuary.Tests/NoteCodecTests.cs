@@ -25,7 +25,7 @@ public class NoteCodecTests
     {
         NoteFile file = new(FullNote());
 
-        NoteFile read = NoteCodec.Read(NoteCodec.Write(file), out IReadOnlyList<string> warnings);
+        NoteFile read = NoteCodec.Read(NoteCodec.Write(file), out IReadOnlyList<NoteProblem> warnings);
 
         Assert.Equal(file, read);
         Assert.Empty(warnings);
@@ -88,25 +88,26 @@ public class NoteCodecTests
             <body><p>still here</p></body>
             """;
 
-        NoteFile read = NoteCodec.Read(html, out IReadOnlyList<string> warnings);
+        NoteFile read = NoteCodec.Read(html, out IReadOnlyList<NoteProblem> warnings);
 
         Assert.IsType<UnknownElement>(read.Note.Elements.Single(e => e.Kind == "placement"));
         Assert.Equal("<p>still here</p>", read.Note.Get<Body>()!.Html);
-        Assert.Contains(warnings, w => w.Contains("placement"));
+        Assert.Equal(NoteProblemKind.ElementKeptAsUnknown, Assert.Single(warnings).Kind);
         Assert.Contains("[1,2]", NoteCodec.Write(read).Replace(" ", "").Replace("\n", ""));
     }
 
     [Theory]
-    [InlineData("<html><body>no block</body></html>", "No sanctuary-note block")]
-    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 2 }</script>", "newer")]
-    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 1 }</script>", "Missing 'id'")]
-    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">not json</script>", "not a JSON object")]
-    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 1, \"id\": \"nope\", \"createdAt\": \"2023-01-01T00:00:00Z\" }</script>", "'id' is invalid")]
-    public void Rejects_files_that_are_not_notes(string html, string expected)
+    [InlineData("<html><body>no block</body></html>", NoteProblemKind.NotANote)]
+    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 2 }</script>", NoteProblemKind.NewerSchema)]
+    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 0 }</script>", NoteProblemKind.NeedsMigration)]
+    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 1 }</script>", NoteProblemKind.Malformed)]
+    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">not json</script>", NoteProblemKind.Malformed)]
+    [InlineData("<script type=\"application/json\" id=\"sanctuary-note\">{ \"schema\": 1, \"id\": \"nope\", \"createdAt\": \"2023-01-01T00:00:00Z\" }</script>", NoteProblemKind.Malformed)]
+    public void Rejects_files_that_are_not_notes(string html, NoteProblemKind expected)
     {
         NoteFormatException e = Assert.Throws<NoteFormatException>(() => NoteCodec.Read(html));
 
-        Assert.Contains(expected, e.Message);
+        Assert.Equal(expected, e.Kind);
     }
 }
 

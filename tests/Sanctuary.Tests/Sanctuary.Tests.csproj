@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Plain .NET tests for Neo's engine-free code. Lives outside src/ so Godot never compiles
-    it. Source files are linked in (not a project reference: the Godot SDK project can't be
-    referenced from a test host); only pure code that needs nothing but Godot's math structs
-    belongs here.
+    Plain .NET tests for Neo. Lives outside src/ so Godot never compiles it. References the
+    Godot project directly, so all of fillory is reachable. Only code that doesn't need a
+    running engine can be tested here: records, codecs, reducers, file IO, Godot math structs.
+    Nodes and anything calling into the engine need a running Godot.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -18,12 +18,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/fillory/blood/notes/**/*.cs" Link="linked/blood/notes/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Include="../../src/fillory/forest/notebook/NoteCodec.cs" Link="linked/forest/notebook/NoteCodec.cs" />
+    <ProjectReference Include="../../src/sanctuary.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="GodotSharp" Version="4.7.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
     <PackageReference Include="xunit" Version="2.4.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5" />

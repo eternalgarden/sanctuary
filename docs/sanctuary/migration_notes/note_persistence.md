@@ -49,7 +49,7 @@ A **notebook** is a self-contained folder the user picks; it can live anywhere.
 
 ```
 <any folder>/              ← notebook root (later the git repo, plan step 4)
-  notebook.cfg             ← marker: name, schema version, created at
+  sanctuary.json           ← marker: name, schema version, created at
   notes/<year>/*.html
   media/image/<year>/…
   mods/                    ← everything user-made that customises the notebook
@@ -173,12 +173,12 @@ helps a human browsing the folder (Source used `yyMMdd_<first words>`). Conseque
 
 - Each migration is a pure function `JsonObject Up(JsonObject note)` taking schema N to N+1,
   registered in an ordered chain. No river, no IO, no `Down`.
-- Each note carries its `schema`; `notebook.cfg` carries the notebook's.
+- Each note carries its `schema`; `sanctuary.json` carries the notebook's.
 - **Eager, per notebook, at open time**, before anything is published to the river:
   1. Backup: a git commit if the notebook is a repo, otherwise a copy of the folder.
   2. Migrate every note into a temp file next to it.
   3. Validate by re-parsing each result.
-  4. Swap in with atomic renames, then bump `notebook.cfg`.
+  4. Swap in with atomic renames, then bump `sanctuary.json`.
   Any failure aborts the whole pass and lists the failing files; the notebook stays as it was.
 - A notebook or note with a schema **newer** than the build is refused with a clear message,
   never half-loaded.
@@ -203,8 +203,9 @@ helps a human browsing the folder (Source used `yyMMdd_<first words>`). Conseque
 - **Imported positions.** Map them, or import scrolls as "unplanted" and let the user replant?
   Depends on whether Neo's scene keeps Source's layout.
 - **Exact schema 1**: element kinds and their shapes. Settled with the scroll state matter.
-- **Duplicate ids** (a note file copied by hand): refuse, or re-id the later one?
-- **`notebook.cfg` format**: Godot `ConfigFile` or JSON.
+- ~~Duplicate ids~~: opening never changes files; the first by path loads, the copy is reported
+  as skipped (2026-11-04, `NotebookFolder`). A "fix it" action can come later.
+- ~~`notebook.cfg` format~~: JSON, as `sanctuary.json` (engine-free, testable; named so the folder is recognisable at a glance; 2026-11-04).
 - **Concurrent use**: a lock file in the notebook root so two instances can't write to it at
   once. Stale-lock handling.
 - **Startup behaviour**: always show the picker, or open the last notebook and offer switching
