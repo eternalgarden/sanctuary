@@ -103,6 +103,17 @@ public partial class GrassShells : MultiMeshInstance3D
         Multimesh = multiMesh;
     }
 
+    // The MultiMesh is derived data rebuilt in _Ready, so keep it out of the .tscn.
+    // Otherwise every rebuild serializes a fresh sub_resource (new IDs, inlined mesh copy).
+    public override void _ValidateProperty(Godot.Collections.Dictionary property)
+    {
+        if (property["name"].AsStringName() == MultiMeshInstance3D.PropertyName.Multimesh)
+        {
+            var usage = property["usage"].As<PropertyUsageFlags>();
+            property["usage"] = (int)(usage & ~PropertyUsageFlags.Storage);
+        }
+    }
+
     public override string[] _GetConfigurationWarnings()
     {
         MeshInstance3D? meshInstance = GetParentOrNull<MeshInstance3D>();
