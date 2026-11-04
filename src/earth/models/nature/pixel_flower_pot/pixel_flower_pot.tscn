@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://750t2tx70o20"]
+
+[ext_resource type="PackedScene" uid="uid://c2wokb67hqfc1" path="res://earth/models/nature/pixel_flower_pot/scene.gltf" id="1_2c31l"]
+
+[node name="PixelFlowerPot" type="Node3D" unique_id=1765967156]
+
+[node name="Sketchfab_Scene" parent="." unique_id=222470428 instance=ExtResource("1_2c31l")]
+transform = Transform3D(0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0)
