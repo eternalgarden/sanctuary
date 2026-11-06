@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cesp38blnaflb"]
+[gd_scene format=3 uid="uid://cesp38blnaflb"]
 
 [ext_resource type="PackedScene" uid="uid://d0knrem0ff46c" path="res://moon/shaders/fluffy-soft-grass/scene/fluffy_soft_grass.blend" id="1_scac7"]
 [ext_resource type="Script" uid="uid://c8fqmgydj57d3" path="res://fillory/forest/startup/PlayerSpawnPoint.cs" id="2_7jm6k"]
@@ -6,7 +6,6 @@
 [ext_resource type="Material" uid="uid://b4icman6rxg8f" path="res://moon/shaders/fluffy-soft-grass/scene/materials/fluff_soft_walls.tres" id="2_ukswk"]
 [ext_resource type="Material" uid="uid://bcx122acubtym" path="res://moon/shaders/fluffy-soft-grass/scene/materials/fluff_soft_mat.tres" id="3_bsind"]
 [ext_resource type="Texture2D" uid="uid://c0dl314ri8a3y" path="res://earth/textures/by_author/kenney/kenney_skyboxes/Skyboxes/skybox-morning.png" id="3_w0i8f"]
-[ext_resource type="Material" uid="uid://qep3mhhaeuou" path="res://moon/shaders/fluffy-soft-grass/scene/materials/fluff.tres" id="4_awt07"]
 [ext_resource type="PackedScene" uid="uid://e5slxacys3kp" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_big_001.tscn" id="4_vnm4t"]
 [ext_resource type="PackedScene" uid="uid://buave1lvng38t" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_big_002.tscn" id="5_0jutr"]
 [ext_resource type="PackedScene" uid="uid://dbqcm314ewwof" path="res://earth/models/props/stylized_startrek_tricorder/scene.gltf" id="6_fri7c"]
@@ -38,160 +37,7 @@
 [ext_resource type="ArrayMesh" uid="uid://yyslv3mjklwv" path="res://earth/models/nature/fir_tree_stylized/save_paths/fir_tree_stylized_fir_tree_stylized_003.res" id="33_fri7c"]
 [ext_resource type="PackedScene" uid="uid://bax2kgex72nup" path="res://earth/models/props/stylized_tent/scene.gltf" id="34_0xx2y"]
 [ext_resource type="PackedScene" uid="uid://750t2tx70o20" path="res://earth/models/nature/pixel_flower_pot/pixel_flower_pot.tscn" id="38_6m1jx"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_uibwa"]
-_surfaces = [{
-"aabb": AABB(13.751943, 0.67818964, 0.50945187, 7.8958673, 0.86682963, 10.232278),
-"format": 34896613377,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("QHUAALu9AADdlAAAAAAAAP//AAAQawAAHwoAAKpSAAAha/////8AAL6K//9DQgAA3/X//1StAAAAAP//7pQAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_tdbwb"]
-resource_name = "fluffy_soft_grass_Plane_003"
-_surfaces = [{
-"aabb": AABB(13.751943, 0.67818964, 0.50945187, 7.8958673, 0.86682963, 10.232278),
-"attribute_data": PackedByteArray("/v////9//3////9//3////7/////f/9/////f/9///8="),
-"format": 34896613399,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
-"material": ExtResource("4_awt07"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(0.66666657, 0.66666675, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("QHUAALu998fdlAAAAAD3x///AAAQa/fHHwoAAKpS98cha//////3x76K//9DQvfH3/X//1St98cAAP//7pT3x4/At5+PwLefj8C3n4/At5+PwLefj8C3n4/At5+PwLef")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_uibwa")
-
-[sub_resource type="MultiMesh" id="MultiMesh_6m1jx"]
-transform_format = 1
-instance_count = 32
-mesh = SubResource("ArrayMesh_tdbwb")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_8bqrb"]
-_surfaces = [{
-"aabb": AABB(-12.038824, -0.66835606, -12.658368, 24.077648, 1e-05, 22.899202),
-"format": 34896613377,
-"index_count": 15,
-"index_data": PackedByteArray("AAABAAIAAgABAAMABAABAAAAAwABAAUABQABAAQA"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 6,
-"vertex_data": PackedByteArray("AAAAAMhhAAD/fwAAgo0AAOQwAAD//wAAGs8AAP//AAD/fwAAAAAAAP//AADIYQAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_rrtki"]
-resource_name = "fluffy_soft_grass_Plane_001"
-_surfaces = [{
-"aabb": AABB(-12.038824, -0.66835606, -12.658368, 24.077648, 1e-05, 22.899202),
-"attribute_data": PackedByteArray("Z6YdU7Ge2mqDii9cg4qGeaO32mpnppeC"),
-"format": 34896613399,
-"index_count": 15,
-"index_data": PackedByteArray("AAABAAIAAgABAAMABAABAAAAAwABAAUABQABAAQA"),
-"material": ExtResource("4_awt07"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 6,
-"vertex_data": PackedByteArray("AAAAAMhhVNX/fwAAgo1U1eQwAAD//1TVGs8AAP//VNX/fwAAAABU1f//AADIYVTVVNWqKlTVqipU1aoqVNWqKlTVqipU1aoq")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_8bqrb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_vu088"]
-transform_format = 1
-instance_count = 32
-mesh = SubResource("ArrayMesh_rrtki")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_gxx6w"]
-_surfaces = [{
-"aabb": AABB(2.3152895, -1.5419183, -20.211418, 14.145951, 4.100529, 13.054614),
-"format": 34896613377,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 6,
-"vertex_data": PackedByteArray("+CVA9jM4AAD//74JH4YAAHzV//9SvgAAelAAAAAAAAAAAJwP33kAAISvWxn//wAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_g74ho"]
-resource_name = "fluffy_soft_grass_Plane_006"
-_surfaces = [{
-"aabb": AABB(2.3152895, -1.5419183, -20.211418, 14.145951, 4.100529, 13.054614),
-"attribute_data": PackedByteArray("/79U1f9//v//f1TV/7/+////VNX/v////79U1f////8="),
-"format": 34896613399,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
-"material": ExtResource("4_awt07"),
-"name": "fluff",
-"primitive": 3,
-"uv_scale": Vector4(1.3333333, 2, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("+CVA9jM4i+7//74JH4b36HzV//9Svn3uelAAAAAA9+gAAJwP33mm9nzV//9Svn3uhK9bGf//pvb4JUD2MziL7t3HnBEHrBALrseREQesEAs54FgXrseRETngWBfdx5wR")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_gxx6w")
-
-[sub_resource type="MultiMesh" id="MultiMesh_iplxp"]
-transform_format = 1
-instance_count = 32
-mesh = SubResource("ArrayMesh_g74ho")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_wepa2"]
-_surfaces = [{
-"aabb": AABB(-12.893833, -2.7557807, -16.362247, 5.248131, 5.518201, 5.518196),
-"format": 34896613377,
-"index_count": 240,
-"index_data": PackedByteArray("BQANABYABQAMAA0AFgAPAAUABQAOAAwABQAPAA4AFwAPABYADgAYAAwADAAZAA0ADwAaAA4ADAAYAAcADAAHABkADgAEABgADgAaAAQADwAAABoAFwAAAA8AGgAbAAQABAAcABgABAAbABwAHQAbABoAAAAdABoAFwARAAAAAAARAB0AHAAeABgAGAAeAAcAGwAfABwAHQALABsAGwALAB8AHQAgAAsAEQAgAB0ACwAhAB8AIAAhAAsAHAAfAAYAHAAGAB4AIQAUAB8AHwAUAAYAEgAhACAAEQABACAAAQASACAAIgABABEAIgARABcAIwASAAEAIgAjAAEAEgACACEAIQACABQAAwAiABcAAwAXABYAJAAjACIAAwAkACIAEwASACMAEwACABIAFgAlAAMAJQAkAAMADQAlABYAJAAKACMACgATACMAJgAkACUAJgAKACQADQAIACUACAAmACUADQAZAAgAJgAnAAoAJwATAAoACAAQACYAEAAnACYAGQAQAAgAFQATACcAFQACABMAFAACABUACQAVACcAEAAJACcAFAAVACgAKAAVAAkABgAUACgAHgAGACgAKQAQABkAKQAJABAAKQAoAAkAHgAoACkABwApABkABwAeACkA"),
-"lods": [0.69243854, PackedByteArray("BQAMAA0ADAAHAA0ADQAIAAUADQAHAAgABQAOAAwABQAPAA4ADgAEAAwADAAEAAcADwAAAA4ADgAAAAQAAwAPAAUABQAIAAMAAwAAAA8ABwAQAAgAAwARAAAABwAJABAAEAAJAAgAAwABABEAEQABAAAACAAKAAMACAAJAAoAAwAKAAEACgASAAEAAAABAAsAAAALAAQAEgACAAEAAQACAAsAEwASAAoAEwACABIACQATAAoAAgAUAAsAFQACABMAFAACABUAFQATAAkACwAUAAYAFAAVAAYABAALAAYABgAVAAkABAAGAAcABwAGAAkA"), 1.0386578, PackedByteArray("BQAHAAgABwAJAAgABQAIAAMACAAJAAoACAAKAAMACQACAAoAAwAKAAEACgACAAEAAwAAAAUAAwABAAAABQAEAAcABQAAAAQABwAGAAkAAgAJAAYABAAGAAcAAQACAAsAAAABAAsACwACAAYAAAALAAQABAALAAYA"), 3.812854, PackedByteArray("AAABAAIAAwABAAAAAwACAAEAAAACAAQAAwAAAAUABQACAAMABQAAAAQABAACAAYABQAGAAIABAAGAAUA")],
-"name": "walls",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 42,
-"vertex_data": PackedByteArray("YuHBRrQ8AABf+D25/38AAP9/////fwAAYuHBRkrDAADMWsFGHRMAAP9/AAD/fwAAnB49ubQ8AACfB8FG/38AAMxawUbh7AAAnB49uUrDAAAypT254ewAADKlPbkdEwAAPjkdE/9/AAAiah0T/78AACJqHRP/PwAAPbkdE3FYAADkMP9/jOcAAP7//39xWAAAwMbh7P9/AADcleHs/78AAMFG4exxWAAAwUbh7I2nAAA9uR0TjacAAHvytDz/fwAAYCO0PP8/AABgI7Q8/78AAGCjtDxyGAAA/3//fwAAAADkMP9/chgAABrP/39xGAAAAAD/f3FYAACeXErDchgAAJ7cSsP/PwAA3JXh7P8/AAD///9/jacAAJ7cSsP/vwAAGs//f4znAABgo7Q8jOcAAP9//3///wAAnlxKw4znAACDDUrD/38AAAAA/3+NpwAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_sqwn0"]
-resource_name = "fluffy_soft_grass_Plane_005"
-_surfaces = [{
-"aabb": AABB(-12.893833, -2.7557807, -16.362247, 5.248131, 5.518201, 5.518196),
-"attribute_data": PackedByteArray("XHSv1xZdYK9cdBGH0UWv10UXEYeLLv//Fl3//+iir9eii///Lbpgr7no//9z0RGHc9Gv1///r9e56GCvLbr//6KLYK/oohGHiy5gr9FFEYdFF6/XAABgrxbd1+tc9NfrXPSIwxbdOZvQxTmb0MXX64qu1+uKrjmbRZfX6/9/1+u5aDmbuWiIw7lo1+t0UTmbLjo5m+gi1+uiC4jD6CI5m6ILOZsuOtfriy6v1+giiMMuOojDRRdgr9FFYK90UYjDFl2v13RR1+tcdGCv/385m/9/iMOii6/XRZeIw+iiYK9Flzmbiq6Iwy26r9fQxYjDc9FgrxbdiMO56K/X"),
-"format": 34896613399,
-"index_count": 240,
-"index_data": PackedByteArray("BQAlACkAJQAqACkAJQAUACoAKQAqAAMAFAArACoAFAAmACsAKgAsAAMAKwAsACoAJgAtACsAJgAVAC0AFQAoAC0AKAAnAC0AKAAEACcALQAnABIAKwAtABIAKwASACwALAASAC4AEgAkAC4AJAAjAC4AJAATACMALgAjAAEALAAuAC8ALwAuAAEAAwAsAC8AAwAvADAAAwAwADEAMAAiADEAMQAiAAYAMAAAACIALwAhADAAMAAhAAAALwABACEAIQABADIAAQAgADIAIAAzADIAIAACADMAMgAzABAAIQAyADQANAAyABAAAAAhADQAAAA0ADUAHwAAADUAHwA1AB4ACAAfAB4AHgA1AAcANAA2ADUANQA2AAcANAAQADYANgAQADcAEAA4ADcAOAAdADcAOAARAB0ANwAdAAkANgA3ADkAOQA3AAkABwA2ADkABwA5ADoAHAAHADoAHAA6ABsADwAcABsAGwA6AAwAOQA7ADoAOgA7AAwAOQAJADsAOwAJADwACQAaADwAGgAZADwAGgALABkAPAAZAA4AOwA8AD0APQA8AA4ADAA7AD0APQAOABgADAA9AD4APQAYAD4APgAYAA0AFgAMAD4AFwA+AA0AFgA+ABcACgAWABcA"),
-"lods": [0.69243854, PackedByteArray("CgAWABcAFgAMABcAFwAMAA0ADAAYAA0ADAAOABgADAAJAA4ACQAZAA4AGgAZAAkAGgALABkABwAJAAwAGwAHAAwAHAAHABsADwAcABsABwAQAAkAEAAdAAkAEQAdABAAAAAQAAcAHgAAAAcACAAfAB4AHwAAAB4AAAABABAAAQACABAAIAACAAEAIQABAAAAAwAhAAAAAwABACEAAwAAACIAAwAiAAYAAwASAAEAEgAjAAEAJAAjABIAJAATACMAFAASAAMABQAUAAMAJQAUAAUAFAAVABIAJgAVABQAFQAnABIAKAAnABUAKAAEACcA"), 1.0386578, PackedByteArray("CgAMAA0ADAAOAA0ADAAJAA4ACwAOAAkABwAJAAwADwAHAAwABwAQAAkAEAARAAkAAAAQAAcACAAAAAcAAAABABAAAQACABAAAwABAAAAAwAAAAYAAwASAAEAEgATAAEAFAASAAMABQAUAAMAFAAVABIAFQAEABIA"), 3.812854, PackedByteArray("AAABAAIAAwABAAAAAwAEAAEABQAEAAMAAwAAAAYAAAACAAcACAAAAAcABwACAAkABwAJAAoACgAJAAsA")],
-"material": ExtResource("2_ukswk"),
-"name": "walls",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 63,
-"vertex_data": PackedByteArray("YuHBRrQ8tNpf+D25/38mwv9/////f13lYuHBRkrDeqr/f////3/+wP9/AAD/f/7A/38AAP9/VNXMWsFGHROK8/9/AAD/f/b2nB49ubQ8tNr/fwAA/390yP9/////f1TVnwfBRv9/JsLMWsFG4exxm5wePblKw/qs/38AAP9/XeUypT25HROK8/9/////f/b2MqU9ueHswJb/f////390yMxawUbh7DKXnB49uUrDi6k+OR0T/3+YwiJqHRP/vziy5DD/f4znqpnBRuHsjacLwcFG4exxWAXWPjkdE/9/PdQiah0T/z8q68FG4exxWEnpImodE/8/C/89uR0TcVhJ6cDG4ez/fz3U/v//f3FY0Mw9uR0TcVgF1sDG4ez/f5jC3JXh7P+/OLIiah0T/7+NrOQw/3+M56qZ3JXh7P+/jazBRuHsjac6sz25HRONpzqzYKO0PIzn2Zn/f/9////ngRrP/3+M56qZnlxKw4zn2Zme3ErD/78YrP///3+Npzqze/K0PP9/CsM9uR0TjacLwZ7cSsP/Pyvb3JXh7P8/Kusaz/9/cRhn5mCjtDxyGK/z/3//fwAA//+eXErDchiv89yV4ez/Pwv/5DD/f3IYZ+ZgI7Q8/z8r2wAA/39xWNDMgw1Kw/9/CsMAAP9/jac6s2AjtDz/vxispXSgIQyphhT9zPwZGV2tNDThZI/KHppwVFVUVYNkPfybdrFEWYte3k0gmcCqqqqq8lZ465YpLdPGmJTIATMC5nubwQNjiU27DdH4RbHfZT/EOKCl67b4zpI39so4IVPHJ4tC/ZKhlLOtpJK+00AU7/BD2efLgdfM77bO8zN+JzMrv+oQBnvhAlFbbEFsyAg1xt6rOC4eSYIni0L90OG1fbzRSKtCLrZUZzVoVv9//3/XdLwCl8qWqX26vybWgr8Gz2hfLmxeakxppvcMDrwlGOeC2QOqe7Af7YIR/VSETuAPSTAMF30l/JVZB/P4hB39L5ef0Sh9P/mBRT/Z")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_wepa2")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ydux4"]
-transform_format = 1
-instance_count = 128
-mesh = SubResource("ArrayMesh_sqwn0")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+[ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="39_vu088"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_3i5u1"]
 panorama = ExtResource("3_w0i8f")
@@ -210,44 +56,44 @@ glow_hdr_threshold = 0.0
 volumetric_fog_density = 0.0031
 volumetric_fog_sky_affect = 0.208
 
-[sub_resource type="Resource" id="Resource_u2tbc"]
+[sub_resource type="Resource" id="Resource_6m1jx"]
 script = ExtResource("14_bf2p1")
 amount = 3500
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_l4bny"]
+[sub_resource type="Resource" id="Resource_vu088"]
 script = ExtResource("15_bsind")
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_ycu6p"]
+[sub_resource type="Resource" id="Resource_iplxp"]
 script = ExtResource("13_u2tbc")
 scale = Vector3(2, 3, 3)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_6ee0l"]
+[sub_resource type="Resource" id="Resource_ydux4"]
 script = ExtResource("16_ukswk")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale_range = Vector2(0.1, 1)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_ru7l4"]
+[sub_resource type="Resource" id="Resource_u2tbc"]
 script = ExtResource("17_awt07")
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
 restrict_height = true
 
-[sub_resource type="Resource" id="Resource_ic7gg"]
+[sub_resource type="Resource" id="Resource_l4bny"]
 script = ExtResource("18_ltsbh")
 ray_length = 5.0
 ray_offset = 5.0
 exclude_mask = 4
 
-[sub_resource type="Resource" id="Resource_cu8jh"]
+[sub_resource type="Resource" id="Resource_ycu6p"]
 script = ExtResource("12_v17n6")
-stack = Array[ExtResource("13_to860")]([SubResource("Resource_u2tbc"), SubResource("Resource_l4bny"), SubResource("Resource_ycu6p"), SubResource("Resource_6ee0l"), SubResource("Resource_ru7l4"), SubResource("Resource_ic7gg")])
+stack = Array[ExtResource("13_to860")]([SubResource("Resource_6m1jx"), SubResource("Resource_vu088"), SubResource("Resource_iplxp"), SubResource("Resource_ydux4"), SubResource("Resource_u2tbc"), SubResource("Resource_l4bny")])
 
 [sub_resource type="Resource" id="Resource_khk62"]
 script = ExtResource("20_s2r6m")
@@ -309,6 +155,10 @@ radius = 5.575509
 script = ExtResource("20_s2r6m")
 radius = 7.2222176
 
+[sub_resource type="BoxMesh" id="BoxMesh_48qbq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48qbq"]
+
 [node name="FluffySoftGrass" type="Node3D" unique_id=1276029772]
 
 [node name="Level" parent="." unique_id=1095057981 instance=ExtResource("1_scac7")]
@@ -327,7 +177,6 @@ material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
 instance_shader_parameters/pile_height = 0.287
-multimesh = SubResource("MultiMesh_6m1jx")
 script = ExtResource("2_bsind")
 PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
@@ -346,7 +195,6 @@ cast_shadow = 0
 extra_cull_margin = 0.34
 instance_shader_parameters/instance_count = 32
 instance_shader_parameters/pile_height = 0.34
-multimesh = SubResource("MultiMesh_vu088")
 script = ExtResource("2_bsind")
 PileHeight = 0.34
 GrassMaterial = ExtResource("3_bsind")
@@ -367,7 +215,6 @@ material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
 instance_shader_parameters/pile_height = 0.287
-multimesh = SubResource("MultiMesh_iplxp")
 script = ExtResource("2_bsind")
 PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
@@ -387,7 +234,6 @@ material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.6
 instance_shader_parameters/instance_count = 128
 instance_shader_parameters/pile_height = 0.6
-multimesh = SubResource("MultiMesh_ydux4")
 script = ExtResource("2_bsind")
 LayerCount = 128
 PileHeight = 0.6
@@ -412,7 +258,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65541, 0, -12.746761)
 script = ExtResource("11_52vyo")
 force_rebuild_on_load = false
 items_directory = "res://earth/models/nature/fantasia_grass/save_paths/cyrodiil_01/"
-modifier_stack = SubResource("Resource_cu8jh")
+modifier_stack = SubResource("Resource_ycu6p")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
@@ -522,6 +368,12 @@ metadata/_custom_type_script = "uid://6mvg0gb77knh"
 [node name="Sketchfab_Scene" parent="Environment" unique_id=1051161431 instance=ExtResource("6_fri7c")]
 transform = Transform3D(0.068554364, 0.08525067, 0.026339516, 0, 0.03793545, -0.10585223, -0.077212945, 0.07569075, 0.023385828, -5.7332215, 1.0848765, -3.1441965)
 
+[node name="Interactable" type="Node" parent="Environment/Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Armature_3/GLTF_created_0/Skeleton3D/Object_7/StaticBody3D" parent_id_path=PackedInt32Array(1051161431, 576290031) index="1" unique_id=625279822]
+script = ExtResource("39_vu088")
+Kind = "tool"
+Id = "tricoder"
+metadata/_custom_type_script = "uid://bdi2ouohtjxnm"
+
 [node name="Sketchfab_Scene2" parent="Environment" unique_id=2132437677 instance=ExtResource("23_to860")]
 transform = Transform3D(6.914019, 0, 0, 0, 6.914019, 0, 0, 0, 6.914019, -3.3140607, -0.6118051, 6.6924033)
 
@@ -577,6 +429,24 @@ light_energy = 3.6
 shadow_enabled = true
 omni_range = 11.387
 
+[node name="box" type="MeshInstance3D" parent="Environment" unique_id=797738654]
+transform = Transform3D(0.96354514, 0, -0.26754582, 0, 1, 0, 0.26754582, 0, 0.96354514, 13.62083, 1.0496316, -2.4930215)
+mesh = SubResource("BoxMesh_48qbq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/box" unique_id=1359516791]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/box/StaticBody3D" unique_id=1922557230]
+shape = SubResource("BoxShape3D_48qbq")
+
+[node name="box2" type="MeshInstance3D" parent="Environment" unique_id=686171267]
+transform = Transform3D(0.96354514, 0, -0.26754582, 0, 1, 0, 0.26754582, 0, 0.96354514, 13.118909, 1.0496316, -0.6853967)
+mesh = SubResource("BoxMesh_48qbq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/box2" unique_id=901424290]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/box2/StaticBody3D" unique_id=1326328082]
+shape = SubResource("BoxShape3D_48qbq")
+
 [node name="Node3D" type="Node3D" parent="Environment" unique_id=604851577]
 
 [node name="redwood_big_001" parent="Environment/Node3D" unique_id=464441949 instance=ExtResource("4_vnm4t")]
@@ -621,13 +491,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.672415, 3.8146973e-06, -10
 [node name="redwood_medium_006" parent="Environment/Node3D" unique_id=255588873 instance=ExtResource("7_tuo50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.025585, 1.9073486e-06, 20.825123)
 
-[node name="PixelFlowerPot" parent="." unique_id=1765967156 instance=ExtResource("38_6m1jx")]
+[node name="flower pots" type="Node3D" parent="Environment" unique_id=436311859]
+
+[node name="PixelFlowerPot" parent="Environment/flower pots" unique_id=1765967156 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.080776, 0.008226544, 3.1250746)
 
-[node name="PixelFlowerPot2" parent="." unique_id=1482887837 instance=ExtResource("38_6m1jx")]
+[node name="PixelFlowerPot2" parent="Environment/flower pots" unique_id=1482887837 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.939196, 0.008226544, 2.3051934)
 
-[node name="PixelFlowerPot3" parent="." unique_id=1156587277 instance=ExtResource("38_6m1jx")]
+[node name="PixelFlowerPot3" parent="Environment/flower pots" unique_id=1156587277 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 13.640428, 0.008226544, 1.4862882)
 
 [editable path="Level"]
+[editable path="Environment/Sketchfab_Scene"]

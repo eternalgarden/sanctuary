@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bbho1qj7b0g2n" path="res://fillory/forest/startup/StartupSceneSpawner.cs" id="6_oqecv"]
 [ext_resource type="Script" uid="uid://bxsn276vthmrt" path="res://fillory/forest/input_arbiter/CursorKeeper.cs" id="6_weyyo"]
 [ext_resource type="Script" uid="uid://ppa70qdc3qxn" path="res://fillory/forest/startup/StartupPlayerSpawner.cs" id="7_ks744"]
+[ext_resource type="Script" path="res://fillory/forest/interaction/UseRaycaster.cs" id="8_intr"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
 [ext_resource type="FontFile" uid="uid://b77j6rf8cw0ao" path="res://earth/fonts/typographer_mediengestaltung/Medici_Text.ttf" id="11_e3por"]
 
@@ -35,6 +36,11 @@ script = ExtResource("5_mcln6")
 
 [node name="cursor_keeper" type="Node3D" parent="input_system" unique_id=1776438220]
 script = ExtResource("6_weyyo")
+
+[node name="interaction" type="Node" parent="."]
+
+[node name="use_raycaster" type="Node" parent="interaction"]
+script = ExtResource("8_intr")
 
 [node name="world" type="Node3D" parent="." unique_id=1090028315]
 

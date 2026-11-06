@@ -46,6 +46,11 @@ _subresources={
 "use_external/fallback_path": "res://earth/models/nature/pixel_flower_pot/materials/MainText.tres",
 "use_external/path": "uid://dtxghomklxk6w"
 }
+},
+"nodes": {
+"PATH:Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4": {
+"generate/physics": true
+}
 }
 }
 gltf/naming_version=2
