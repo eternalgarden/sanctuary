@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Player;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Fairies.Player.Internal;
 

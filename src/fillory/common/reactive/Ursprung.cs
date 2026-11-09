@@ -10,7 +10,7 @@ using System.Reactive.Concurrency;
 using Rzeka.Dev;
 #endif
 
-namespace Sanctuary.Forest.Autoloads;
+namespace Sanctuary.Common.Reactive;
 
 public partial class Ursprung : Node
 {

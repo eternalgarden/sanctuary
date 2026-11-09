@@ -58,7 +58,7 @@ public readonly record struct InteractableInfo(
     InteractionActions Actions,
     float Range);           // metres from the camera
 
-public static class Interactables
+public static class InteractableMetadata
 {
     // Walks up from the hit collider to the first node carrying the contract.
     public static bool TryRead(Node hit, out InteractableInfo info, out Node owner);
@@ -84,7 +84,7 @@ Why data, not a component class every forest depends on:
 - **Behaviour stays with its owner.** A door's opening, animation and state belong in a
   doors forest; a scroll's editing in the scrolls forest. The interactable is only an
   address.
-- The key strings live in one place (`Interactables`), so "stringly typed" stays contained.
+- The key strings live in one place (`InteractableMetadata`), so "stringly typed" stays contained.
 
 **Physics layer.** Interactables put their collider on a named layer `interactable`
 (layer 5; 3 is `scatter_blocker`, 4 is used by the water area). The use ray masks
@@ -94,9 +94,10 @@ scatter without collision never get in the way.
 
 ### Matter (blood, `Sanctuary.Blood.Interaction`)
 
-```csharp
-[Flags] public enum InteractionActions { None = 0, Use = 1 }     // grows: Talk, Open, …
+`InteractionActions` lives in `common/interaction/` next to `InteractableInfo`, because
+`common` may not reference `blood`; `Interacted` uses it from there.
 
+```csharp
 public class Interacted : Matter
 {
     public string Kind { get; }
@@ -163,18 +164,23 @@ Using a scroll makes the scroll take the `Scrolls` lease; from then on Freewalk 
 
 ## Layering
 
-- `common/interaction/` — `InteractableInfo`, `Interactables` (read/write), the optional
+- `common/interaction/` — `InteractableInfo`, `InteractableMetadata` (read/write), the
   `Interactable` node.
 - `common/provenance/` — `Provenance`, `ProvenanceResolver`, manifest loading.
-- `blood/interaction/` — `Interacted`, `Scanned`, `InteractionActions`.
+- `blood/interaction/` — `Interacted`, `Scanned`.
 - `forest/interaction/` — the forest: listens for the actions, casts, publishes.
 - A raycast **fairy** (`IRaycasterFairy`) only once something else needs to query rays
   synchronously (replanter preview, hover). Until then the cast is a few lines in the forest.
 
 ## Step 1 scope
 
+**In code (2026-11-04):** `common/interaction/` (`Interactable`, `InteractableMetadata`, `InteractableInfo`), `blood/interaction/Interacted.cs`,
+`forest/interaction/UseRaycaster.cs` (a node in `Fillory.tscn`), the `interact_use` action
+and layer 5 `interactable`. `Interacted` is published through one Strand, so listeners have
+mana while the forest exists. Test object: `sandbox/research_interaction/interactable_box.tscn`.
+
 `interact_use` + interactables + `Interacted`, with scrolls as the only kind. Provenance,
-scanning, doors, the `Interactable` node and the fairy come later; the contract is already
+scanning, doors and the fairy come later; the contract is already
 shaped for them.
 
 ## Open
@@ -190,4 +196,14 @@ shaped for them.
   resolves to the nearest instanced scene, i.e. the piece hit. Good enough?
 - **Ids for interactables in static scenes** (doors): scene-unique node name, or an explicit
   id in metadata? Matters once door state is persisted per notebook.
-- **glTF extras on 4.7**: confirm the metadata key layout before artists rely on it.
+- **glTF extras on 4.7**: confirm the metadata key layout before artists rely on it. Godot
+  (4.3+) is believed to import extras as one `extras` dictionary in metadata, not as
+  separate entries; if so, `InteractableMetadata.TryRead` must also look inside it.
+- **Eris and Godot types.** `Interacted.HitPoint` showed blank in Eris: `Vector3` keeps its
+  data in fields, and the dev server only wrote properties. Fixed in the `rzeka` repo with
+  `IncludeFields = true` (not committed yet; reaches Neo with the next Rzeka.Dev release).
+  Later, when a real case appears: host-supplied JSON converters
+  (`EnableDevServer(port, converters)`), with Neo's Godot converters in `common/reactive/`.
+  Triggers: a `Color` in matter (its computed `H`/`S`/`V`/`R8`… properties make it noisy),
+  wanting a `Node` shown as its path instead of `[JsonIgnore]`, or compact domain ids
+  (`NoteId` as a plain guid). The same list could serve crash reporting.

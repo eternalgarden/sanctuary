@@ -12,7 +12,7 @@ using Rzeka;
 using Sanctuary.Blood.Input;
 using Sanctuary.Blood.Interaction;
 using Sanctuary.Common.Interaction;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Interaction;
 

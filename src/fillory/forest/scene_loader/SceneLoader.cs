@@ -12,7 +12,6 @@ using Godot;
 using Rzeka;
 using Sanctuary.Blood.SceneLoader;
 using Sanctuary.Common.Reactive;
-using Sanctuary.Forest.Autoloads;
 
 namespace Sanctuary.Forest.SceneLoader;
 

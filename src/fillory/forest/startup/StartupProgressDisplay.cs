@@ -7,7 +7,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using System.Reactive.Linq;
 using Sanctuary.Blood.Startup;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Startup;
 

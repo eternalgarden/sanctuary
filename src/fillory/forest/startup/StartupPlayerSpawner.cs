@@ -12,7 +12,7 @@ using Godot;
 using Rzeka;
 using Sanctuary.Blood.Player;
 using Sanctuary.Blood.Startup;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 using static Sanctuary.Forest.Startup.StartupHelpers;
 
 namespace Sanctuary.Forest.Startup;

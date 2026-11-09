@@ -5,7 +5,6 @@ using Rzeka;
 using Sanctuary.Blood.Input;
 using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Reactive;
-using Sanctuary.Forest.Autoloads;
 
 namespace Sanctuary.Fairies.Player.Internal.CharacterController;
 

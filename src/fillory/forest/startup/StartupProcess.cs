@@ -11,7 +11,7 @@ using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Startup;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Startup;
 
