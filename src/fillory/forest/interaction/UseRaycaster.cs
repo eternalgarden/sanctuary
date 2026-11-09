@@ -104,24 +104,32 @@ public partial class UseRaycaster : Node
         Vector3 point = hit["position"].AsVector3();
         float distance = from.DistanceTo(point);
 
-        if (!InteractableMetadata.TryRead(collider, out InteractableInfo info, out Node owner))
+        Interactable? target = Interactable.FindOn(collider);
+        if (target is null)
         {
             Log($"hit {collider.Name}, not interactable, {distance:F2} m");
             return;
         }
-        if (!info.Actions.HasFlag(InteractionActions.Use))
+
+        string what = $"{target.Kind} '{target.Id}' ({target.GetParent().Name})";
+        if (!target.Actions.HasFlag(InteractionActions.Use))
         {
-            Log($"hit {info.Kind} '{info.Id}' ({owner.Name}), it can't be used");
+            Log($"hit {what}, it can't be used");
             return;
         }
-        if (distance > info.Range)
+        if (distance > target.Range)
         {
-            Log($"hit {info.Kind} '{info.Id}' ({owner.Name}), too far: {distance:F2} m > {info.Range:F2} m");
+            Log($"hit {what}, too far: {distance:F2} m > {target.Range:F2} m");
             return;
         }
 
-        Log($"use {info.Kind} '{info.Id}' ({owner.Name}), {distance:F2} m");
-        _interacted.OnNext(new Interacted(info.Kind, info.Id, InteractionActions.Use, point));
+        Log($"use {what}, {distance:F2} m");
+
+        // Matter first, so everyone listening on the river sees the use, then the thing's own
+        // signal for its self-contained reaction (a door opening). Only a common node is
+        // touched here, never another forest.
+        _interacted.OnNext(new Interacted(target.Kind, target.Id, InteractionActions.Use, point));
+        target.EmitSignal(Interactable.SignalName.Used, point);
     }
 
     // Slice 3 is checked by reading this, so it goes to the Godot output as well as to Eris.

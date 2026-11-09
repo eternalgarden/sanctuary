@@ -10,16 +10,16 @@ using Godot;
 
 namespace Sanctuary.Common.Interaction;
 
-// Marks its parent as interactable. Add it as a child of the thing the player should be
-// able to use: a StaticBody3D or Area3D, or the root of a scene with colliders below it.
+// Marks its parent collider as interactable. Add it as a direct child of a StaticBody3D,
+// Area3D or other CollisionObject3D on physics layer 5. An object made of several parts (a
+// door's frame and handle) is one body with several CollisionShape3D children, so it still
+// needs only one Interactable.
 //
-// At runtime it only writes the interactable_* metadata onto its parent (through
-// InteractableMetadata) and does nothing else; UseRaycaster reads that metadata and never
-// looks for this class. So this node is the inspector-friendly way to write what a .tscn, a
-// glTF's extras or code can also write by hand.
+// It's the only marker: the raycaster reads Kind, Id, Actions and Range straight from this
+// node and emits Used on it. Code that spawns interactables (scrolls) adds one as a child.
 //
-// [Tool] runs it in the editor too, only for the warnings (the yellow triangle in the scene
-// tree). In the editor it writes nothing, so the metadata never gets saved into the scene.
+// [Tool] runs it in the editor, only for the warnings (the yellow triangle in the scene
+// tree). It has no other code that runs, in the editor or in the game.
 [GlobalClass, Tool]
 public partial class Interactable : Node
 {
@@ -28,6 +28,14 @@ public partial class Interactable : Node
 
     // Metres, when nothing else is set.
     public const float DefaultRange = 3f;
+
+    // Emitted when the player uses this thing (UseRaycaster emits it, right after publishing
+    // Interacted). For self-contained things like doors, switches and drawers: connect it to
+    // the scene's own script in the editor (Node panel → Signals) and react there, with no
+    // forest in between. Things that involve other systems (scrolls) react to Interacted in
+    // their owning forest instead.
+    [Signal]
+    public delegate void UsedEventHandler(Vector3 hitPoint);
 
     string _kind = "";
     string _id = "";
@@ -57,11 +65,13 @@ public partial class Interactable : Node
     [Export(PropertyHint.Range, "0.5,10,0.1,suffix:m")]
     public float Range { get; set; } = DefaultRange;
 
-    public override void _Ready()
+    // The Interactable on the collider the ray hit: one of its direct children, or null.
+    public static Interactable? FindOn(Node collider)
     {
-        if (Engine.IsEditorHint())
-            return;
-        InteractableMetadata.Write(GetParent(), new InteractableInfo(Kind, Id, Actions, Range));
+        foreach (Node child in collider.GetChildren())
+            if (child is Interactable interactable)
+                return interactable;
+        return null;
     }
 
     // Re-check when the node is moved under a different parent in the editor. It fires in the
@@ -80,25 +90,18 @@ public partial class Interactable : Node
         if (string.IsNullOrWhiteSpace(Id))
             warnings.Add("Id is empty: the owning forest can't tell this one apart from others.");
 
-        Node? parent = GetParent();
-        if (parent is not null)
+        if (GetParent() is CollisionObject3D body)
         {
-            List<CollisionObject3D> colliders = [];
-            CollectColliders(parent, colliders);
-            if (colliders.Count == 0)
-                warnings.Add("No StaticBody3D, Area3D or other collider on the parent or below it: the ray has nothing to hit.");
-            else if (!colliders.Exists(c => c.GetCollisionLayerValue((int)PhysicsLayer)))
-                warnings.Add($"No collider here is on physics layer {PhysicsLayer} (interactable): the ray ignores them.");
+            // Changing the body's layer doesn't notify this node, so this one may need the
+            // scene reopened to clear.
+            if (!body.GetCollisionLayerValue((int)PhysicsLayer))
+                warnings.Add($"The parent isn't on physics layer {PhysicsLayer} (interactable): the ray ignores it.");
+        }
+        else
+        {
+            warnings.Add("The parent isn't a StaticBody3D, Area3D or other collider: Interactable must be a direct child of the collider the ray hits.");
         }
         return [.. warnings];
-    }
-
-    static void CollectColliders(Node node, List<CollisionObject3D> into)
-    {
-        if (node is CollisionObject3D collider)
-            into.Add(collider);
-        foreach (Node child in node.GetChildren())
-            CollectColliders(child, into);
     }
 }
 

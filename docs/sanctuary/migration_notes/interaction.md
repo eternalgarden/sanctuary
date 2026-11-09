@@ -25,7 +25,7 @@ Source reference: `core/interaction/internal/interaction/InteractionRaycaster.cs
 |---|---|---|
 | Raycast every frame, twice | Work and a stream nobody needs between clicks | Cast **on demand**, when the action is pressed. Continuous only when something needs hover (later: crosshair highlight, replanter preview) |
 | `InputActionEvoked` drives it | Neo has no input-action matter (`input_module.md`, *Decided*) | The interaction forest reads its own InputMap actions, gated on `Freewalk` |
-| `IInteractible` MonoBehaviour on the hit object | Needs our C# on every interactable; mods can't ship that | A **data contract** read from metadata (see below) |
+| `IInteractible` MonoBehaviour on the hit object | Needs our C# on every interactable; mods can't ship that | An `Interactable` marker node from `common` with plain fields, no behaviour (see below) |
 | Every interactible filters every result | O(interactables) per click | Matter carries `kind`; only the forest owning that kind reacts, and it looks the target up by id |
 | Range enum on the interactible, two casts | Two rays per action | One cast at the longest range; the target's `range` is checked against the hit distance |
 | "Uninteractible hit" / "nothing hit" broadcast | Nobody used them | Not published |
@@ -35,7 +35,7 @@ Source reference: `core/interaction/internal/interaction/InteractionRaycaster.cs
 ```
 InputMap action (Freewalk only)
   └─▶ interaction forest: one raycast from the camera
-        ├─ "use":  hit → InteractableInfo.TryRead(collider) ─▶ Interacted(kind, id, action)
+        ├─ "use":  hit → Interactable.FindOn(collider)      ─▶ Interacted(kind, id, action) + Used signal
         └─ "scan": hit → Provenance.TryResolve(collider)    ─▶ Scanned(provenance, hit point)
 
 scrolls forest:  Weave<Interacted> where kind == "scroll" → its own scroll by id → start editing
@@ -44,47 +44,46 @@ scanner UI:      Weave<Scanned>                             → shows author / s
 ```
 
 The interaction forest owns *finding* things. What happens to them belongs to whoever owns
-the kind. Forests never reference each other; the contract readers live in `common`.
+the kind. Forests never reference each other; the `Interactable` node lives in `common`.
 
-## Interactables: a data contract
+## Who reacts: two tiers
 
-What the interaction forest needs from a collider is data, not behaviour:
+- **Self-contained things** (doors, switches, drawers: using them changes only themselves):
+  no forest. `UseRaycaster` emits the `Interactable` node's `Used(hitPoint)` signal after
+  publishing `Interacted`, and the scene's own script reacts to it. Example:
+  `moon/vfx/scripts/InteractionHop` (any object can hop) on the pixel flower pot.
+- **Things that involve other systems** (scrolls: input lease, camera, browser, notebook):
+  the owning forest subscribes once to `Interacted` filtered on its kind.
 
-```csharp
-// common (Sanctuary.Common.Interaction)
-public readonly record struct InteractableInfo(
-    string Kind,            // "scroll", "door", "character", …
-    string Id,              // unique within its kind; a scroll's NoteId, a door's scene-unique name
-    InteractionActions Actions,
-    float Range);           // metres from the camera
+A thing can move from the first tier to the second, e.g. doors once their state is saved
+per notebook. `Interacted` is published in both cases, so river listeners see every use.
 
-public static class InteractableMetadata
-{
-    // Walks up from the hit collider to the first node carrying the contract.
-    public static bool TryRead(Node hit, out InteractableInfo info, out Node owner);
-    public static void Write(Node node, InteractableInfo info);   // for code that spawns them
-}
-```
+## Interactables: one marker node
 
-Three ways to put the data on a node, one reader for all of them:
+An interactable is a collider (`StaticBody3D`, `Area3D`, …) on layer 5 with an
+`Interactable` node (`common/interaction/`, `[GlobalClass, Tool]`) as a **direct child**.
 
-- **Node metadata** (`interactable_kind`, `interactable_id`, `interactable_actions`,
-  `interactable_range`): set in code (scrolls spawned at runtime) or in a `.tscn`.
-- **glTF extras** in a `.glb`: Godot imports node extras as metadata, so an artist (or a mod
-  author) can mark a door in Blender without touching Godot. *Verify on 4.7 how extras land
-  (key layout) before relying on it.*
-- **An optional `[GlobalClass] Interactable` node** with inspector fields, for our own scenes.
-  It only writes the same metadata in `_Ready`; nothing ever checks for the class.
+- **Fields**: `Kind` ("scroll", "door", …), `Id` (unique within its kind), `Actions`
+  (flags, default Use) and `Range` (metres, default 3).
+- **Finding it**: `Interactable.FindOn(collider)` checks the hit collider's direct
+  children. Nothing walks the tree. An object of several parts (a door's frame and handle)
+  is one body with several `CollisionShape3D`s, so it still has one `Interactable`; for
+  separate bodies (static frame, moving leaf), usually only one part needs to be usable.
+- **Signal**: `Used(hitPoint)`, emitted by `UseRaycaster` (see *Who reacts*).
+- **Editor warnings** (`[Tool]`): empty Kind or Id, parent not a collider, parent not on
+  layer 5. Nothing else of it runs in the editor or the game.
+- **Code that spawns interactables** (scrolls) adds one as a child.
 
-Why data, not a component class every forest depends on:
-
-- **Mods.** Future game environments live in the notebook's `mods/`. A mod can't ship our C#
-  classes, and we don't want to run scripts from mods. Metadata and glTF extras are plain
-  data that a mod scene can carry.
-- **Behaviour stays with its owner.** A door's opening, animation and state belong in a
-  doors forest; a scroll's editing in the scrolls forest. The interactable is only an
-  address.
-- The key strings live in one place (`InteractableMetadata`), so "stringly typed" stays contained.
+*Superseded (2026-11-09):* the first version stored the fields as `interactable_*` node
+metadata, written by the node at game start and read back by the raycaster
+(`InteractableMetadata`), so that glTF extras and code could mark things without the node.
+Neither was needed yet (code can add the node; glTF extras unverified), and the round trip
+(write metadata, read it back, find the node again for the signal) cost more clarity than it
+bought. If marking in Blender becomes real, metadata comes back as a fallback in `FindOn`.
+The second version walked up from the hit to the nearest `Interactable` (for objects of
+several bodies); dropped the same day for the direct-child rule, which one node shows and
+one warning checks. Mods: a mod's `.tscn` can use the node by its `res://` path, which is
+data, not mod code.
 
 **Physics layer.** Interactables put their collider on a named layer `interactable`
 (layer 5; 3 is `scatter_blocker`, 4 is used by the water area). The use ray masks
@@ -94,7 +93,7 @@ scatter without collision never get in the way.
 
 ### Matter (blood, `Sanctuary.Blood.Interaction`)
 
-`InteractionActions` lives in `common/interaction/` next to `InteractableInfo`, because
+`InteractionActions` lives in `common/interaction/` next to `Interactable`, because
 `common` may not reference `blood`; `Interacted` uses it from there.
 
 ```csharp
@@ -164,8 +163,7 @@ Using a scroll makes the scroll take the `Scrolls` lease; from then on Freewalk 
 
 ## Layering
 
-- `common/interaction/` — `InteractableInfo`, `InteractableMetadata` (read/write), the
-  `Interactable` node.
+- `common/interaction/` — the `Interactable` node, `InteractionActions`.
 - `common/provenance/` — `Provenance`, `ProvenanceResolver`, manifest loading.
 - `blood/interaction/` — `Interacted`, `Scanned`.
 - `forest/interaction/` — the forest: listens for the actions, casts, publishes.
@@ -174,7 +172,7 @@ Using a scroll makes the scroll take the `Scrolls` lease; from then on Freewalk 
 
 ## Step 1 scope
 
-**In code (2026-11-04):** `common/interaction/` (`Interactable`, `InteractableMetadata`, `InteractableInfo`), `blood/interaction/Interacted.cs`,
+**In code (2026-11-04, simplified 2026-11-09):** `common/interaction/` (`Interactable`, `InteractionActions`), `blood/interaction/Interacted.cs`,
 `forest/interaction/UseRaycaster.cs` (a node in `Fillory.tscn`), the `interact_use` action
 and layer 5 `interactable`. `Interacted` is published through one Strand, so listeners have
 mana while the forest exists. Test object: `sandbox/research_interaction/interactable_box.tscn`.
@@ -195,10 +193,10 @@ shaped for them.
 - **Mixed assets**: a scene built from several packs (a house with third-party furniture)
   resolves to the nearest instanced scene, i.e. the piece hit. Good enough?
 - **Ids for interactables in static scenes** (doors): scene-unique node name, or an explicit
-  id in metadata? Matters once door state is persisted per notebook.
-- **glTF extras on 4.7**: confirm the metadata key layout before artists rely on it. Godot
-  (4.3+) is believed to import extras as one `extras` dictionary in metadata, not as
-  separate entries; if so, `InteractableMetadata.TryRead` must also look inside it.
+  `Id` set by hand? Matters once door state is persisted per notebook.
+- **Marking in Blender (glTF extras)**: not supported since the simplification. If wanted,
+  `FindOn` gains a metadata fallback. Godot (4.3+) is believed to import extras as one
+  `extras` dictionary in metadata, not as separate entries; confirm on 4.7 first.
 - **Eris and Godot types.** `Interacted.HitPoint` showed blank in Eris: `Vector3` keeps its
   data in fields, and the dev server only wrote properties. Fixed in the `rzeka` repo with
   `IncludeFields = true` (not committed yet; reaches Neo with the next Rzeka.Dev release).

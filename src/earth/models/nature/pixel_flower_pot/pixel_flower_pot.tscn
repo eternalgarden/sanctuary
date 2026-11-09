@@ -2,8 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://c2wokb67hqfc1" path="res://earth/models/nature/pixel_flower_pot/scene.gltf" id="1_2c31l"]
 [ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="2_7ixob"]
+[ext_resource type="Script" path="res://moon/vfx/scripts/InteractionHop.cs" id="3_hop"]
 
 [node name="PixelFlowerPot" type="Node3D" unique_id=1765967156]
+
+[node name="InteractionHop" type="Node" parent="."]
+script = ExtResource("3_hop")
 
 [node name="Sketchfab_Scene" parent="." unique_id=222470428 instance=ExtResource("1_2c31l")]
 transform = Transform3D(0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0)
@@ -16,5 +20,7 @@ script = ExtResource("2_7ixob")
 Kind = "flowerpot"
 Id = "meow"
 metadata/_custom_type_script = "uid://bdi2ouohtjxnm"
+
+[connection signal="Used" from="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4/StaticBody3D/Interactable" to="InteractionHop" method="Hop"]
 
 [editable path="Sketchfab_Scene"]
