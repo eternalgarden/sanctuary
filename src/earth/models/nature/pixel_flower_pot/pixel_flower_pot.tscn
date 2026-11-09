@@ -1,18 +1,29 @@
 [gd_scene format=3 uid="uid://750t2tx70o20"]
 
 [ext_resource type="PackedScene" uid="uid://c2wokb67hqfc1" path="res://earth/models/nature/pixel_flower_pot/scene.gltf" id="1_2c31l"]
+[ext_resource type="Script" uid="uid://dcvo5ah5yyltn" path="res://moon/vfx/sparkle_burst/SparkleSpawner.cs" id="2_3gedq"]
 [ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="2_7ixob"]
-[ext_resource type="Script" path="res://moon/vfx/scripts/InteractionHop.cs" id="3_hop"]
+[ext_resource type="Script" uid="uid://d2r3vygq0nql2" path="res://moon/vfx/scripts/InteractionHop.cs" id="3_hop"]
+[ext_resource type="PackedScene" uid="uid://ckqy3d8uruhoc" path="res://moon/vfx/sparkle_burst/sparkle_burst.tscn" id="3_yqdhq"]
 
 [node name="PixelFlowerPot" type="Node3D" unique_id=1765967156]
 
-[node name="InteractionHop" type="Node" parent="."]
+[node name="InteractionHop" type="Node" parent="." unique_id=1749959933]
 script = ExtResource("3_hop")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=950181361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040405273, 0.10639924, -0.122558594)
+size = Vector3(1.5, 0.1, 1.5)
+
+[node name="SparkleSpawner" type="Node3D" parent="." unique_id=2105408720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49719566, 0)
+script = ExtResource("2_3gedq")
+SparkleScene = ExtResource("3_yqdhq")
 
 [node name="Sketchfab_Scene" parent="." unique_id=222470428 instance=ExtResource("1_2c31l")]
 transform = Transform3D(0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0, 0.23562074, 0, 0, 0)
 
-[node name="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4" parent_id_path=PackedInt32Array(222470428, 1791623426) index="0" unique_id=242848272]
+[node name="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4" parent_id_path=PackedInt32Array(222470428, 784767457) index="0" unique_id=406226351]
 collision_layer = 17
 
 [node name="Interactable" type="Node" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4/StaticBody3D" index="0" unique_id=398393370]
@@ -22,5 +33,6 @@ Id = "meow"
 metadata/_custom_type_script = "uid://bdi2ouohtjxnm"
 
 [connection signal="Used" from="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4/StaticBody3D/Interactable" to="InteractionHop" method="Hop"]
+[connection signal="Used" from="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/pot_0/Object_4/StaticBody3D/Interactable" to="SparkleSpawner" method="SpawnSparkles"]
 
 [editable path="Sketchfab_Scene"]

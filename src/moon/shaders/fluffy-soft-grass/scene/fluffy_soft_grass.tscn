@@ -37,6 +37,7 @@
 [ext_resource type="ArrayMesh" uid="uid://yyslv3mjklwv" path="res://earth/models/nature/fir_tree_stylized/save_paths/fir_tree_stylized_fir_tree_stylized_003.res" id="33_fri7c"]
 [ext_resource type="PackedScene" uid="uid://bax2kgex72nup" path="res://earth/models/props/stylized_tent/scene.gltf" id="34_0xx2y"]
 [ext_resource type="PackedScene" uid="uid://750t2tx70o20" path="res://earth/models/nature/pixel_flower_pot/pixel_flower_pot.tscn" id="38_6m1jx"]
+[ext_resource type="Script" path="res://sandbox/research_interaction/FlowerPotHop.cs" id="39_iplxp"]
 [ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="39_vu088"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_3i5u1"]
@@ -53,47 +54,51 @@ ssao_enabled = true
 glow_enabled = true
 glow_bloom = 0.08
 glow_hdr_threshold = 0.0
-volumetric_fog_density = 0.0031
-volumetric_fog_sky_affect = 0.208
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.91931283, 0.7762769, 0.5708608, 1)
+volumetric_fog_anisotropy = 0.28
+volumetric_fog_length = 6.0
+volumetric_fog_sky_affect = 0.0
 
-[sub_resource type="Resource" id="Resource_6m1jx"]
+[sub_resource type="Resource" id="Resource_ydux4"]
 script = ExtResource("14_bf2p1")
 amount = 3500
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_vu088"]
+[sub_resource type="Resource" id="Resource_u2tbc"]
 script = ExtResource("15_bsind")
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_iplxp"]
+[sub_resource type="Resource" id="Resource_l4bny"]
 script = ExtResource("13_u2tbc")
 scale = Vector3(2, 3, 3)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_ydux4"]
+[sub_resource type="Resource" id="Resource_ycu6p"]
 script = ExtResource("16_ukswk")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale_range = Vector2(0.1, 1)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_u2tbc"]
+[sub_resource type="Resource" id="Resource_6ee0l"]
 script = ExtResource("17_awt07")
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
 restrict_height = true
 
-[sub_resource type="Resource" id="Resource_l4bny"]
+[sub_resource type="Resource" id="Resource_ru7l4"]
 script = ExtResource("18_ltsbh")
 ray_length = 5.0
 ray_offset = 5.0
 exclude_mask = 4
 
-[sub_resource type="Resource" id="Resource_ycu6p"]
+[sub_resource type="Resource" id="Resource_ic7gg"]
 script = ExtResource("12_v17n6")
-stack = Array[ExtResource("13_to860")]([SubResource("Resource_6m1jx"), SubResource("Resource_vu088"), SubResource("Resource_iplxp"), SubResource("Resource_ydux4"), SubResource("Resource_u2tbc"), SubResource("Resource_l4bny")])
+stack = Array[ExtResource("13_to860")]([SubResource("Resource_ydux4"), SubResource("Resource_u2tbc"), SubResource("Resource_l4bny"), SubResource("Resource_ycu6p"), SubResource("Resource_6ee0l"), SubResource("Resource_ru7l4")])
 
 [sub_resource type="Resource" id="Resource_khk62"]
 script = ExtResource("20_s2r6m")
@@ -169,10 +174,7 @@ material_override = ExtResource("2_ukswk")
 [node name="StaticBody3D" parent="Level/boxes" index="0" unique_id=1502241385]
 collision_layer = 5
 
-[node name="boxes_top" parent="Level" index="1" unique_id=974878270]
-layers = 0
-
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/boxes_top" index="0" unique_id=590255385]
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/boxes_top" parent_id_path=PackedInt32Array(1095057981, 974878270) index="0" unique_id=590255385]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
@@ -182,7 +184,7 @@ PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
 VisualLayers = 1
 
-[node name="StaticBody3D" parent="Level/boxes_top" index="1" unique_id=1514874787]
+[node name="StaticBody3D" parent="Level/boxes_top" parent_id_path=PackedInt32Array(1095057981, 974878270) index="1" unique_id=1514874787]
 collision_layer = 5
 
 [node name="grass_bed" parent="Level" index="3" unique_id=174935116]
@@ -207,10 +209,7 @@ material_override = ExtResource("2_ukswk")
 collision_layer = 5
 collision_mask = 0
 
-[node name="slope_top" parent="Level" index="6" unique_id=1975716149]
-layers = 0
-
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/slope_top" index="0" unique_id=274161026]
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/slope_top" parent_id_path=PackedInt32Array(1095057981, 1975716149) index="0" unique_id=274161026]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
@@ -220,16 +219,13 @@ PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
 VisualLayers = 1
 
-[node name="StaticBody3D" parent="Level/slope_top" index="1" unique_id=1784707253]
+[node name="StaticBody3D" parent="Level/slope_top" parent_id_path=PackedInt32Array(1095057981, 1975716149) index="1" unique_id=1784707253]
 collision_layer = 5
 
-[node name="sphere" parent="Level" index="7" unique_id=795213712]
-layers = 0
-
-[node name="StaticBody3D" parent="Level/sphere" index="0" unique_id=1363729174]
+[node name="StaticBody3D" parent="Level/sphere" parent_id_path=PackedInt32Array(1095057981, 795213712) index="0" unique_id=1363729174]
 collision_layer = 5
 
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/sphere" index="1" unique_id=970055510]
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/sphere" parent_id_path=PackedInt32Array(1095057981, 795213712) index="1" unique_id=970055510]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.6
 instance_shader_parameters/instance_count = 128
@@ -250,7 +246,7 @@ environment = SubResource("Environment_mcln6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=598191149]
 transform = Transform3D(0.09487448, -0.67509127, 0.7316082, -1.677306e-08, 0.7349233, 0.67815024, -0.9954893, -0.06433914, 0.069725424, 0, 0, 0)
-light_color = Color(0.99999934, 0.9532632, 0.9384676, 1)
+light_color = Color(1, 0.7963333, 0.53, 1)
 shadow_enabled = true
 
 [node name="FoliageScatter" type="Node3D" parent="." unique_id=1505169025]
@@ -258,7 +254,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65541, 0, -12.746761)
 script = ExtResource("11_52vyo")
 force_rebuild_on_load = false
 items_directory = "res://earth/models/nature/fantasia_grass/save_paths/cyrodiil_01/"
-modifier_stack = SubResource("Resource_ycu6p")
+modifier_stack = SubResource("Resource_ic7gg")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
@@ -495,12 +491,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.025585, 1.9073486e-06, 20.
 
 [node name="PixelFlowerPot" parent="Environment/flower pots" unique_id=1765967156 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.080776, 0.008226544, 3.1250746)
+script = ExtResource("39_iplxp")
+Height = null
 
 [node name="PixelFlowerPot2" parent="Environment/flower pots" unique_id=1482887837 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.939196, 0.008226544, 2.3051934)
+script = ExtResource("39_iplxp")
+Height = null
 
 [node name="PixelFlowerPot3" parent="Environment/flower pots" unique_id=1156587277 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 13.640428, 0.008226544, 1.4862882)
+script = ExtResource("39_iplxp")
+Height = null
 
 [editable path="Level"]
 [editable path="Environment/Sketchfab_Scene"]

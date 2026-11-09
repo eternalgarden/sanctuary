@@ -210,6 +210,15 @@ List of textures from ambient.cg:
 - **Changes:** 
     - Removed unused textures.
 
+### OpenGameArt - CC BY 3.0
+
+#### star_by_jeffshee
+- **Filename:** star_by_jeffshee (opengameart/star_by_jeffshee.png)
+- **Author:** jeffshee
+- **Source:** https://opengameart.org/content/a-star ("A Star")
+- **License:** [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- **Changes:** 
+
 ## Icons
 
 #### openmoji

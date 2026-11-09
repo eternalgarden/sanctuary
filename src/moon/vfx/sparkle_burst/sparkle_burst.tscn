@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ckqy3d8uruhoc"]
+
+[ext_resource type="Material" uid="uid://b71hb3w0c2dqx" path="res://moon/vfx/sparkle_burst/sparkle_burst_process.tres" id="1_81qwr"]
+[ext_resource type="Material" uid="uid://d18veqdok2s3l" path="res://moon/vfx/sparkle_burst/sparkle_burst_mat.tres" id="2_fyr35"]
+[ext_resource type="Script" uid="uid://b3eda3pdbvrs4" path="res://moon/vfx/common/SelfFreeOnFinished.cs" id="3_fyr35"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_48qbq"]
+material = ExtResource("2_fyr35")
+size = Vector2(0.1, 0.1)
+
+[node name="Sparkles" type="GPUParticles3D" unique_id=1815970812]
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = ExtResource("1_81qwr")
+draw_pass_1 = SubResource("QuadMesh_48qbq")
+script = ExtResource("3_fyr35")
