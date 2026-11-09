@@ -210,6 +210,15 @@ List of textures from ambient.cg:
 - **Changes:** 
     - Removed unused textures.
 
+## Icons
+
+#### openmoji
+- **Filename:** openmoji
+- **Author:** [OpenMoji](https://openmoji.org) – the open-source emoji and icon project (HfG Schwäbisch Gmünd)
+- **Source:** https://openmoji.org
+- **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Changes:** 
+
 ## Plugins
 
 #### CharacterControllerPlugin
