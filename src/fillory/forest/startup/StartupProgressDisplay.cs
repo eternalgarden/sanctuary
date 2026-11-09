@@ -5,7 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System.Reactive.Linq;
 using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Reactive;
 

@@ -7,7 +7,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using System;
 using System.Reactive;
-using System.Reactive.Linq;
 using Godot;
 
 namespace Sanctuary.Common.Reactive;

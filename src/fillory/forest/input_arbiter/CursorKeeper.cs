@@ -5,7 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Input;

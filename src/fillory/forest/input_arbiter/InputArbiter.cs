@@ -8,7 +8,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Input;

@@ -5,7 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using Godot;
 using Rzeka;

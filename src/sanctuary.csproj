@@ -12,6 +12,7 @@
     <Using Include="Godot.GD" Static="true" />
     <!-- call Print() etc. directly -->
     <Using Include="Rzeka" />
+    <Using Include="System.Reactive.Linq" />
   </ItemGroup>
   <!-- Packages -->
   <ItemGroup>
