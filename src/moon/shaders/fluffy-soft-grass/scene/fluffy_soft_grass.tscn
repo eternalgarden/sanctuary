@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://it6ja2wjneak" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="18_ltsbh"]
 [ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="19_7juky"]
 [ext_resource type="Script" uid="uid://ba7ljvtfgk4cp" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="20_s2r6m"]
+[ext_resource type="Script" uid="uid://cb6f7g4v0pr0j" path="res://fillory/forest/scroll/ScrollSpawnPoint.cs" id="20_vu088"]
 [ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="21_bsjkl"]
 [ext_resource type="Script" uid="uid://6mvg0gb77knh" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="22_v17n6"]
 [ext_resource type="PackedScene" uid="uid://e6b5sycbs5sq" path="res://earth/models/nature/blanket_phlox/scene.gltf" id="23_to860"]
@@ -37,7 +38,6 @@
 [ext_resource type="ArrayMesh" uid="uid://yyslv3mjklwv" path="res://earth/models/nature/fir_tree_stylized/save_paths/fir_tree_stylized_fir_tree_stylized_003.res" id="33_fri7c"]
 [ext_resource type="PackedScene" uid="uid://bax2kgex72nup" path="res://earth/models/props/stylized_tent/scene.gltf" id="34_0xx2y"]
 [ext_resource type="PackedScene" uid="uid://750t2tx70o20" path="res://earth/models/nature/pixel_flower_pot/pixel_flower_pot.tscn" id="38_6m1jx"]
-[ext_resource type="Script" path="res://sandbox/research_interaction/FlowerPotHop.cs" id="39_iplxp"]
 [ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="39_vu088"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_3i5u1"]
@@ -359,6 +359,14 @@ script = ExtResource("22_v17n6")
 cache_file = "res://moon/shaders/fluffy-soft-grass/scene/fluffy_soft_grass.scatter_cache.res"
 metadata/_custom_type_script = "uid://6mvg0gb77knh"
 
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1263893420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4085813, -0.66835487, 1.7751684)
+script = ExtResource("20_vu088")
+
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=1313558882]
+transform = Transform3D(0.34660596, 0, -0.9380108, 0, 1, 0, 0.9380108, 0, 0.34660596, 5.138907, -0.14783883, -3.087658)
+script = ExtResource("20_vu088")
+
 [node name="Environment" type="Node3D" parent="." unique_id=142608375]
 
 [node name="Sketchfab_Scene" parent="Environment" unique_id=1051161431 instance=ExtResource("6_fri7c")]
@@ -491,18 +499,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.025585, 1.9073486e-06, 20.
 
 [node name="PixelFlowerPot" parent="Environment/flower pots" unique_id=1765967156 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.080776, 0.008226544, 3.1250746)
-script = ExtResource("39_iplxp")
-Height = null
 
 [node name="PixelFlowerPot2" parent="Environment/flower pots" unique_id=1482887837 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 12.939196, 0.008226544, 2.3051934)
-script = ExtResource("39_iplxp")
-Height = null
 
 [node name="PixelFlowerPot3" parent="Environment/flower pots" unique_id=1156587277 instance=ExtResource("38_6m1jx")]
 transform = Transform3D(1.8026934, 0, 0, 0, 1.8026934, 0, 0, 0, 1.8026934, 13.640428, 0.008226544, 1.4862882)
-script = ExtResource("39_iplxp")
-Height = null
 
 [editable path="Level"]
 [editable path="Environment/Sketchfab_Scene"]
