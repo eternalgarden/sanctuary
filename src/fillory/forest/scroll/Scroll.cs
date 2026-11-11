@@ -5,6 +5,11 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
+using System.Reactive.Subjects;
+using Sanctuary.Blood.Input;
+using Sanctuary.Blood.Interaction;
+using Sanctuary.Blood.Notes;
+using Sanctuary.Blood.Scrolls;
 using Sanctuary.Common.Browser;
 using Sanctuary.Common.Extensions;
 using Sanctuary.Common.Reactive;
@@ -12,11 +17,13 @@ using Sanctuary.Forest.Scroll.Browser;
 
 namespace Sanctuary.Forest.Scroll;
 
-// One scroll in the world (the root of scroll_plane.tscn). For now it shows a debug note in
-// its own browser; editing, the note itself and saving come in the next steps.
+// One scroll in the world (the root of scroll_plane.tscn): a note shown in its own browser.
+// ScrollKeeper calls BeginEditing when the player uses it; Escape or a click off it ends
+// editing. A debug note for now; the real note and saving come next.
 public partial class Scroll : Node3D
 {
     static IRzeka rzeka => Ursprung.Rzeka;
+    CollectibleDisposable Q { get; set; } = new();
 
     // Not pixel-perfect yet: that size comes from ScrollFramingSolver.SolveCefSize, which
     // lives in the camera forest and has to move to common before a scroll can use it.
@@ -26,12 +33,29 @@ public partial class Scroll : Node3D
     // Fills the note with lorem ipsum, since no note data is sent yet.
     const string DebugFragment = "#debug";
 
+    // Set by ScrollKeeper before the scroll enters the tree.
+    public NoteId NoteId { get; set; }
+
+    // Strands, not a Pluck per edit: listeners keep mana while the scroll exists.
+    readonly Subject<ScrollEditingStarted> _started = new();
+    readonly Subject<ScrollEditingEnded> _ended = new();
+
+    MeshInstance3D? _mesh;
     IBrowser? _browser;
+
+    // Everything an editing session holds (the Scrolls lease, the mode Weave). Null when idle;
+    // disposing it releases the lease.
+    CollectibleDisposable? _editing;
+    InputMode _mode = InputMode.Disabled;
 
     public override void _Ready()
     {
-        MeshInstance3D? mesh = this.GetAllNodesOfType<MeshInstance3D>().FirstOrDefault();
-        if (mesh is null)
+        SetProcessInput(false);
+        Q += rzeka.Strand(this, _started.AsObservable());
+        Q += rzeka.Strand(this, _ended.AsObservable());
+
+        _mesh = this.GetAllNodesOfType<MeshInstance3D>().FirstOrDefault();
+        if (_mesh is null)
         {
             PushError($"Scroll '{Name}' has no mesh to show the note on.");
             return;
@@ -49,10 +73,10 @@ public partial class Scroll : Node3D
         // The scene's material is a shared .tres, so setting its texture would put this
         // browser on every scroll. Each scroll gets its own copy instead.
         StandardMaterial3D material =
-            mesh.GetActiveMaterial(0)?.Duplicate() as StandardMaterial3D
+            _mesh.GetActiveMaterial(0)?.Duplicate() as StandardMaterial3D
             ?? new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
         material.AlbedoTexture = browser.Texture;
-        mesh.SetSurfaceOverrideMaterial(0, material);
+        _mesh.SetSurfaceOverrideMaterial(0, material);
 
         browser.LoadFinished += (url, status) => Log($"loaded {status} {url}");
         browser.LoadError += (url, code, text) => Log($"!! load error {code} {text} {url}");
@@ -61,6 +85,142 @@ public partial class Scroll : Node3D
         browser.Message += message => Log($"message {Clip(message, 80)}");
         _browser = browser;
     }
+
+    public override void _ExitTree()
+    {
+        _editing?.Dispose();
+        Q.Dispose();
+        _started.Dispose();
+        _ended.Dispose();
+    }
+
+    // ───────────────────────────── editing
+
+    public void BeginEditing(Interacted because)
+    {
+        if (_editing is not null || _browser is null)
+            return;
+
+        // The lease is taken first, so the mode Weave below starts out seeing Scrolls (the
+        // whole chain runs synchronously). Stamped with the use that caused it.
+        CollectibleDisposable editing = new();
+        InputModeRequested request = new(InputMode.Scrolls);
+        editing += rzeka.Lease(this, request, () => new InputModeReleased(request.LeaseId), because);
+        editing += rzeka.Weave<InputModeState>(
+            this,
+            states =>
+                states.Subscribe(
+                    onNext: s => _mode = s.Current,
+                    onError: err => rzeka.Whisper(err)
+                )
+        );
+        _editing = editing;
+
+        _browser.SetFocused(true);
+        _browser.Call(new SetNoteEditable(true));
+        SetProcessInput(true);
+
+        Log("editing");
+        _started.OnNext(new ScrollEditingStarted(NoteId).WithCircumstances(because));
+    }
+
+    void EndEditing(string why)
+    {
+        if (_editing is null)
+            return;
+
+        SetProcessInput(false);
+        _browser?.Call(new SetNoteEditable(false));
+        _browser?.SetFocused(false);
+        _editing.Dispose();
+        _editing = null;
+
+        Log($"editing ended ({why})");
+        _ended.OnNext(new ScrollEditingEnded(NoteId));
+    }
+
+    // ───────────────────────────── input while editing
+
+    // _Input, not _UnhandledInput: while editing, the scroll gets every event first. Each one
+    // it acts on is marked handled at once, because ending editing changes the mode during
+    // this same event and the next listener would otherwise see Freewalk (input_module.md).
+    public override void _Input(InputEvent @event)
+    {
+        // A higher lease (a menu, the console) can take over without editing ending.
+        if (_mode != InputMode.Scrolls || _browser is null)
+            return;
+
+        switch (@event)
+        {
+            // Escape is never forwarded to the page: it's how you leave.
+            case InputEventKey { Pressed: true, Keycode: Key.Escape }:
+                GetViewport().SetInputAsHandled();
+                EndEditing("escape");
+                break;
+
+            case InputEventKey key:
+                GetViewport().SetInputAsHandled();
+                _browser.ForwardInput(key);
+                break;
+
+            case InputEventMouse mouse:
+                ForwardMouse(mouse, _browser);
+                break;
+        }
+    }
+
+    void ForwardMouse(InputEventMouse mouse, IBrowser browser)
+    {
+        bool hit = TryMapToPixel(mouse.Position, browser.Size, out Vector2 pixel);
+
+        if (!hit && mouse is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+        {
+            GetViewport().SetInputAsHandled();
+            EndEditing("clicked off");
+            return;
+        }
+
+        // Releases always go through, so a drag-select can end off the scroll.
+        if (!hit && mouse is not InputEventMouseButton { Pressed: false })
+            return;
+
+        InputEventMouse copy = (InputEventMouse)mouse.Duplicate();
+        copy.Position = pixel.Clamp(Vector2.Zero, (Vector2)browser.Size - Vector2.One);
+        copy.GlobalPosition = copy.Position;
+        GetViewport().SetInputAsHandled();
+        browser.ForwardInput(copy);
+    }
+
+    // The ray from the camera through the screen point, met with the note's plane in the
+    // mesh's own space (the plane is local XY, at the middle of the thin Z axis), then turned
+    // into a browser pixel: top-left is (0, 0). Works from any angle, not only front-on.
+    bool TryMapToPixel(Vector2 screen, Vector2I size, out Vector2 pixel)
+    {
+        pixel = Vector2.Zero;
+        Camera3D? camera = GetViewport().GetCamera3D();
+        if (camera is null || _mesh is null)
+            return false;
+
+        Transform3D toLocal = _mesh.GlobalTransform.AffineInverse();
+        Vector3 origin = toLocal * camera.ProjectRayOrigin(screen);
+        Vector3 direction = toLocal.Basis * camera.ProjectRayNormal(screen);
+        Aabb box = _mesh.GetAabb();
+        float planeZ = box.Position.Z + box.Size.Z / 2;
+
+        if (Mathf.Abs(direction.Z) < 1e-6f)
+            return false;
+        float t = (planeZ - origin.Z) / direction.Z;
+        if (t <= 0)
+            return false;
+
+        Vector3 p = origin + direction * t;
+        float u = (p.X - box.Position.X) / box.Size.X;
+        float v = (box.End.Y - p.Y) / box.Size.Y;
+        pixel = new Vector2(u * size.X, v * size.Y);
+        return u is >= 0 and <= 1 && v is >= 0 and <= 1;
+    }
+
+    // ───────────────────────────── helpers
 
     void Log(string message)
     {

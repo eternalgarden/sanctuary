@@ -7,6 +7,8 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using Godot;
 using Rzeka;
+using Sanctuary.Blood.Interaction;
+using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Extensions;
 using Sanctuary.Common.Interaction;
@@ -14,19 +16,22 @@ using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Scroll;
 
-// Slice 4a: puts one scroll on every ScrollSpawnPoint once the starting scene is in the tree,
-// and marks it interactable. Made-up ids, no note and no browser yet: this only makes the
-// scroll exist and be usable (UseRaycaster logs the use).
-public partial class ScrollSpawner : Node
+// The scroll forest's one node. Puts a scroll on every ScrollSpawnPoint once the starting
+// scene is in the tree, and routes uses of scrolls to them: one Weave for all scrolls, then a
+// lookup by id (interaction.md). Made-up notes for now; they come from the notebook later.
+public partial class ScrollKeeper : Node
 {
     static IRzeka rzeka => Ursprung.Rzeka;
     CollectibleDisposable Q { get; set; } = new();
 
-    // The Interactable kind the scrolls forest reacts to.
+    // The Interactable kind this forest reacts to.
     public const string ScrollKind = "scroll";
 
     [Export]
     public PackedScene? ScrollScene { get; set; }
+
+    // Keyed by the Interactable's Id, which is the note id as text.
+    readonly Dictionary<string, Scroll> _scrolls = [];
 
     public override void _Ready()
     {
@@ -40,46 +45,63 @@ public partial class ScrollSpawner : Node
                     .Take(1)
                     .Subscribe(onNext: _ => SpawnAll(), onError: err => rzeka.Whisper(err))
         );
+
+        Q += rzeka.Weave<Interacted>(
+            this,
+            uses =>
+                uses.Where(u => u.Kind == ScrollKind && u.Action == InteractionActions.Use)
+                    .Subscribe(onNext: OnUsed, onError: err => rzeka.Whisper(err))
+        );
     }
 
     public override void _ExitTree() => Q.Dispose();
+
+    void OnUsed(Interacted use)
+    {
+        if (_scrolls.TryGetValue(use.Id, out Scroll? scroll) && IsInstanceValid(scroll))
+            scroll.BeginEditing(use);
+        else
+            rzeka.Whisper($"scrolls: used '{use.Id}', which isn't one of ours");
+    }
 
     void SpawnAll()
     {
         if (ScrollScene is null)
         {
-            GD.PushError("ScrollSpawner: ScrollScene isn't set.");
+            GD.PushError("ScrollKeeper: ScrollScene isn't set.");
             return;
         }
 
-        int count = 0;
         foreach (Node node in GetTree().GetNodesInGroup(ScrollSpawnPoint.Group))
         {
             if (node is not ScrollSpawnPoint point)
                 continue;
 
+            Scroll scroll = ScrollScene.Instantiate<Scroll>();
+            scroll.NoteId = new NoteId(Guid.NewGuid());
+            string id = scroll.NoteId.Value.ToString();
             // A child of the point, so it takes the point's position and facing.
-            Node3D scroll = ScrollScene.Instantiate<Node3D>();
             point.AddChild(scroll);
-            count++;
-            MarkInteractable(scroll, $"debug-{count}");
+            if (MarkInteractable(scroll, id))
+                _scrolls[id] = scroll;
         }
 
-        rzeka.Whisper($"scrolls: spawned {count}");
+        rzeka.Whisper($"scrolls: spawned {_scrolls.Count}");
     }
 
     // The collider comes with the scroll scene; the Interactable is added here because its Id
-    // will come from the note (a NoteId), which a scene file can't know.
-    static void MarkInteractable(Node3D scroll, string id)
+    // is the note's, which a scene file can't know.
+    static bool MarkInteractable(Scroll scroll, string id)
     {
         List<CollisionObject3D> bodies = scroll.GetAllNodesOfType<CollisionObject3D>();
         if (bodies.Count == 0)
         {
-            GD.PushError($"ScrollSpawner: '{scroll.Name}' has no collider, so it can't be used.");
-            return;
+            GD.PushError($"ScrollKeeper: '{scroll.Name}' has no collider, so it can't be used.");
+            return false;
         }
 
         bodies[0].AddChild(new Interactable { Name = "Interactable", Kind = ScrollKind, Id = id });
+        return true;
     }
 }
 

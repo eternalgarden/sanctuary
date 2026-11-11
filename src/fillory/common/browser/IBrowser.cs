@@ -28,6 +28,9 @@ public interface IBrowser
     // An event whose Position is already in browser pixels.
     void ForwardInput(InputEvent atPixel);
 
+    // Forwarded keys reach the page only while it has focus.
+    void SetFocused(bool focused);
+
     // window.sendIpcMessage on the page: JSON {name, args} from the preload shim.
     event Action<string>? Message;
 

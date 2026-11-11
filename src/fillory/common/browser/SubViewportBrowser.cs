@@ -95,6 +95,15 @@ public partial class SubViewportBrowser : SubViewport, IBrowser
 
     // Viewport already has a PushInput, hence the different name.
     public void ForwardInput(InputEvent atPixel) => PushInput(atPixel, true);
+
+    // Focus inside this SubViewport only: it doesn't take focus from the game's own UI.
+    public void SetFocused(bool focused)
+    {
+        if (focused)
+            _browser?.GrabFocus();
+        else
+            _browser?.ReleaseFocus();
+    }
 }
 
 /* created at 2026-11-11, Wed, 06:45 🌊 */
