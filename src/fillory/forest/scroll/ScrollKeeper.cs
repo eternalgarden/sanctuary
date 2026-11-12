@@ -30,6 +30,9 @@ public partial class ScrollKeeper : Node
     [Export]
     public PackedScene? ScrollScene { get; set; }
 
+    // Every spawned scroll starts with this until notes come from the notebook.
+    const string DebugBody = "<h1>A scroll</h1><p>Use it, write, then press Escape.</p>";
+
     // Keyed by the Interactable's Id, which is the note id as text.
     readonly Dictionary<string, Scroll> _scrolls = [];
 
@@ -78,8 +81,8 @@ public partial class ScrollKeeper : Node
                 continue;
 
             Scroll scroll = ScrollScene.Instantiate<Scroll>();
-            scroll.NoteId = new NoteId(Guid.NewGuid());
-            string id = scroll.NoteId.Value.ToString();
+            scroll.Note = Note.Create(DateTimeOffset.Now).With(new Body(DebugBody));
+            string id = scroll.NoteId.ToString();
             // A child of the point, so it takes the point's position and facing.
             point.AddChild(scroll);
             if (MarkInteractable(scroll, id))

@@ -21,7 +21,8 @@ namespace Sanctuary.Forest.Scroll;
 
 // One scroll in the world (the root of scroll_plane.tscn): a note shown in its own browser.
 // ScrollKeeper calls BeginEditing when the player uses it; Escape or a click off it ends
-// editing. A debug note for now; the real note and saving come next.
+// editing. While editing, every change the page reports updates its Note and is published as
+// NoteChanged; nothing saves it yet.
 public partial class Scroll : Node3D
 {
     static IRzeka rzeka => Ursprung.Rzeka;
@@ -32,15 +33,16 @@ public partial class Scroll : Node3D
     [Export]
     public ScrollDisplaySettings DisplaySettings { get; set; } = new();
 
-    // Fills the note with lorem ipsum, since no note data is sent yet.
-    const string DebugFragment = "#debug";
+    // The note as it is now: set by ScrollKeeper before the scroll enters the tree, then
+    // replaced (never changed in place) on every edit.
+    public Note Note { get; set; } = Note.Create(DateTimeOffset.Now);
 
-    // Set by ScrollKeeper before the scroll enters the tree.
-    public NoteId NoteId { get; set; }
+    public NoteId NoteId => Note.Id;
 
     // Strands, not a Pluck per edit: listeners keep mana while the scroll exists.
     readonly Subject<ScrollEditingStarted> _started = new();
     readonly Subject<ScrollEditingEnded> _ended = new();
+    readonly Subject<NoteChanged> _changed = new();
 
     MeshInstance3D? _mesh;
     IBrowser? _browser;
@@ -55,6 +57,7 @@ public partial class Scroll : Node3D
         SetProcessInput(false);
         Q += rzeka.Strand(this, _started.AsObservable());
         Q += rzeka.Strand(this, _ended.AsObservable());
+        Q += rzeka.Strand(this, _changed.AsObservable());
 
         _mesh = this.GetAllNodesOfType<MeshInstance3D>().FirstOrDefault();
         if (_mesh is null)
@@ -71,7 +74,7 @@ public partial class Scroll : Node3D
         );
         SubViewportBrowser? browser = SubViewportBrowser.Create(
             size,
-            NotePage.Url(DebugFragment),
+            NotePage.Url(),
             NotePage.PreloadScript()
         );
         if (browser is null)
@@ -84,13 +87,16 @@ public partial class Scroll : Node3D
             _mesh.GetActiveMaterial(0)?.Duplicate() as StandardMaterial3D
             ?? new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
         material.AlbedoTexture = browser.Texture;
+        // Themes often fade their background out towards the edges, so the page's alpha is
+        // blended rather than cut. Alpha-blended surfaces don't cast shadows.
+        material.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
         _mesh.SetSurfaceOverrideMaterial(0, material);
 
-        browser.LoadFinished += (url, status) => Log($"loaded {status} {url}");
+        browser.LoadFinished += (url, status) => OnLoaded(url, status);
         browser.LoadError += (url, code, text) => Log($"!! load error {code} {text} {url}");
         browser.Crashed += (status, message) => Log($"!! browser crashed {status} {message}");
         browser.Console += (level, message) => Log($"console[{level}] {Clip(message, 160)}");
-        browser.Message += message => Log($"message {Clip(message, 80)}");
+        browser.Message += OnPageMessage;
         _browser = browser;
     }
 
@@ -100,6 +106,47 @@ public partial class Scroll : Node3D
         Q.Dispose();
         _started.Dispose();
         _ended.Dispose();
+        _changed.Dispose();
+    }
+
+    // ───────────────────────────── the note and the page
+
+    void OnLoaded(string url, int status)
+    {
+        Log($"loaded {status} {url}");
+        // A note without a Body (new, or only placed) starts empty.
+        _browser?.Call(new SetNoteContent(Note.Get<Body>()?.Html ?? ""));
+    }
+
+    void OnPageMessage(string json)
+    {
+        if (!PageMessage.TryParse(json, out PageMessage message))
+        {
+            Log($"!! unreadable page message {Clip(json, 80)}");
+            return;
+        }
+
+        switch (message.Name)
+        {
+            case "OnNoteContentUpdated":
+                // Only while editing: the page also reports content Godot itself just set.
+                if (_editing is not null && message.StringArg(0) is { } html)
+                    OnContentEdited(html);
+                break;
+
+            // The rest arrive with the features that need them.
+            default:
+                Log($"page: {message.Name} (not handled yet)");
+                break;
+        }
+    }
+
+    void OnContentEdited(string html)
+    {
+        if (Note.Get<Body>()?.Html == html)
+            return;
+        Note = Note.With(new Body(html));
+        _changed.OnNext(new NoteChanged(Note));
     }
 
     // ───────────────────────────── editing

@@ -43,6 +43,9 @@ public partial class SubViewportBrowser : SubViewport, IBrowser
             RenderTargetUpdateMode = UpdateMode.Always,
             // Input only arrives through ForwardInput, never from the window.
             HandleInputLocally = true,
+            // Keeps the page's own transparency (soft, semi-transparent note backgrounds)
+            // instead of filling behind it with an opaque colour.
+            TransparentBg = true,
         };
 
         // Properties first: the addon creates the browser when the node enters the tree.
