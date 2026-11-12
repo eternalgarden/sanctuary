@@ -5,6 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
+using Sanctuary.Common.Framing;
 using Sanctuary.Forest.Camera.ScrollInteraction;
 using Sanctuary.Forest.Scroll.GdcefBridge;
 
@@ -36,15 +37,14 @@ public partial class CameraPositioningSandbox : Node3D
 
     public override void _Ready()
     {
-        _mover = new ScrollCameraMover(WorldCamera, FocusCamera, this);
+        _mover = new ScrollCameraMover(FocusCamera, this);
 
         // Build the browser ONCE at its pixel-perfect size. Done here (parent _Ready,
         // which runs after the child's) so the size is known before the browser is
         // created — the browser is never resized live (see PlaneMeshGdcef.Initialize).
         int viewportHeight = (int)GetViewport().GetVisibleRect().Size.Y;
         Vector2I cefSize = ScrollFramingSolver.SolveCefSize(
-            Note,
-            ScrollDisplaySettings.FillFraction,
+            ScrollFrame.Of(Note, ScrollDisplaySettings.FillFraction),
             viewportHeight
         );
         NoteBrowser.Initialize(cefSize);
@@ -60,11 +60,10 @@ public partial class CameraPositioningSandbox : Node3D
             if (_focused)
             {
                 Transform3D pose = ScrollFramingSolver.SolvePose(
-                    Note,
-                    WorldCamera.Fov,
-                    ScrollDisplaySettings.FillFraction
+                    ScrollFrame.Of(Note, ScrollDisplaySettings.FillFraction),
+                    WorldCamera.Fov
                 );
-                _mover.BlendToNote(pose, CameraBlendSettings);
+                _mover.BlendToNote(WorldCamera, pose, CameraBlendSettings);
             }
             else
                 _mover.BlendBackToPlayer(CameraBlendSettings);

@@ -1,8 +1,4 @@
 
-# core scripts
-
-- `Common.Interaction.Interactable`
-- `Common`
 
 # adding interaction to an element
 
@@ -11,9 +7,9 @@
 		- otherwise the ray treats it as a wall
 	- an object of several parts (a door's frame and handle) is one body with several `CollisionShape3D`s, so it still needs only one `Interactable`
 - 2. set `Kind` and `Id` in the inspector (the yellow warning triangle shows what's missing)
-	- most importantly:
-	- `Actions` (default Use)
-	- `Range` (default 3 m)
+	- also:
+		- `Actions` (default Use)
+		- `Range` (default 3 m)
 - 3.(*optional*) for a self-contained reaction (a door opening, `InteractionHop`): 
 	- connect the `Interactable`'s `Used` signal to it in the Node panel » Signals
 	- *things that involve other systems (ie. scrolls) don't use the signal*: their forest reacts to `Interacted` matter filtered on its kind

@@ -12,8 +12,10 @@ using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Scrolls;
 using Sanctuary.Common.Browser;
 using Sanctuary.Common.Extensions;
+using Sanctuary.Common.Framing;
 using Sanctuary.Common.Reactive;
 using Sanctuary.Forest.Scroll.Browser;
+using Sanctuary.Forest.Scroll.GdcefBridge;
 
 namespace Sanctuary.Forest.Scroll;
 
@@ -25,10 +27,10 @@ public partial class Scroll : Node3D
     static IRzeka rzeka => Ursprung.Rzeka;
     CollectibleDisposable Q { get; set; } = new();
 
-    // Not pixel-perfect yet: that size comes from ScrollFramingSolver.SolveCefSize, which
-    // lives in the camera forest and has to move to common before a scroll can use it.
+    // How much of the screen the note fills when framed. The browser is built for exactly
+    // that size (pixel-perfect), and the camera frames it to match.
     [Export]
-    public Vector2I BrowserSize { get; set; } = new(800, 1280);
+    public ScrollDisplaySettings DisplaySettings { get; set; } = new();
 
     // Fills the note with lorem ipsum, since no note data is sent yet.
     const string DebugFragment = "#debug";
@@ -61,8 +63,14 @@ public partial class Scroll : Node3D
             return;
         }
 
+        // Built once at the window's current height; resizing the window later makes it
+        // slightly off pixel-perfect until the scroll is rebuilt.
+        Vector2I size = ScrollFramingSolver.SolveCefSize(
+            Frame(),
+            (int)GetViewport().GetVisibleRect().Size.Y
+        );
         SubViewportBrowser? browser = SubViewportBrowser.Create(
-            BrowserSize,
+            size,
             NotePage.Url(DebugFragment),
             NotePage.PreloadScript()
         );
@@ -121,7 +129,7 @@ public partial class Scroll : Node3D
         SetProcessInput(true);
 
         Log("editing");
-        _started.OnNext(new ScrollEditingStarted(NoteId).WithCircumstances(because));
+        _started.OnNext(new ScrollEditingStarted(NoteId, Frame()).WithCircumstances(because));
     }
 
     void EndEditing(string why)
@@ -221,6 +229,8 @@ public partial class Scroll : Node3D
     }
 
     // ───────────────────────────── helpers
+
+    ScrollFrame Frame() => ScrollFrame.Of(_mesh!, DisplaySettings.FillFraction);
 
     void Log(string message)
     {
