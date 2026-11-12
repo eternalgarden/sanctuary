@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://sl5foi5x3y6m" path="res://moon/shaders/fluffy-soft-grass/scripts/GrassShells.cs" id="2_bsind"]
 [ext_resource type="Material" uid="uid://b4icman6rxg8f" path="res://moon/shaders/fluffy-soft-grass/scene/materials/fluff_soft_walls.tres" id="2_ukswk"]
 [ext_resource type="Material" uid="uid://bcx122acubtym" path="res://moon/shaders/fluffy-soft-grass/scene/materials/fluff_soft_mat.tres" id="3_bsind"]
-[ext_resource type="Texture2D" uid="uid://c0dl314ri8a3y" path="res://earth/textures/by_author/kenney/kenney_skyboxes/Skyboxes/skybox-morning.png" id="3_w0i8f"]
 [ext_resource type="PackedScene" uid="uid://e5slxacys3kp" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_big_001.tscn" id="4_vnm4t"]
 [ext_resource type="PackedScene" uid="uid://buave1lvng38t" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_big_002.tscn" id="5_0jutr"]
 [ext_resource type="PackedScene" uid="uid://dbqcm314ewwof" path="res://earth/models/props/stylized_startrek_tricorder/scene.gltf" id="6_fri7c"]
+[ext_resource type="Texture2D" uid="uid://c0dl314ri8a3y" path="res://earth/textures/by_author/kenney/kenney_skyboxes/Skyboxes/skybox-morning.png" id="6_vu088"]
 [ext_resource type="PackedScene" uid="uid://dt5a8q1j3w0ha" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_big_003.tscn" id="6_y48a6"]
 [ext_resource type="PackedScene" uid="uid://dbolxncuxwquf" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_medium_001.tscn" id="7_tuo50"]
 [ext_resource type="PackedScene" uid="uid://dtbvuy025msrq" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/scenes/redwood_small_001.tscn" id="8_7a5rk"]
@@ -41,7 +41,7 @@
 [ext_resource type="Script" uid="uid://bdi2ouohtjxnm" path="res://fillory/common/interaction/Interactable.cs" id="39_vu088"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_3i5u1"]
-panorama = ExtResource("3_w0i8f")
+panorama = ExtResource("6_vu088")
 
 [sub_resource type="Sky" id="Sky_weyyo"]
 sky_material = SubResource("PanoramaSkyMaterial_3i5u1")
@@ -49,14 +49,13 @@ sky_material = SubResource("PanoramaSkyMaterial_3i5u1")
 [sub_resource type="Environment" id="Environment_mcln6"]
 background_mode = 2
 sky = SubResource("Sky_weyyo")
-ambient_light_sky_contribution = 0.11
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.08
 ssao_enabled = true
 glow_enabled = true
 glow_bloom = 0.08
 glow_hdr_threshold = 0.0
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.025
-volumetric_fog_albedo = Color(0.91931283, 0.7762769, 0.5708608, 1)
 volumetric_fog_anisotropy = 0.28
 volumetric_fog_length = 6.0
 volumetric_fog_sky_affect = 0.0
@@ -160,10 +159,6 @@ radius = 5.575509
 script = ExtResource("20_s2r6m")
 radius = 7.2222176
 
-[sub_resource type="BoxMesh" id="BoxMesh_48qbq"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_48qbq"]
-
 [node name="FluffySoftGrass" type="Node3D" unique_id=1276029772]
 
 [node name="Level" parent="." unique_id=1095057981 instance=ExtResource("1_scac7")]
@@ -246,7 +241,7 @@ environment = SubResource("Environment_mcln6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=598191149]
 transform = Transform3D(0.09487448, -0.67509127, 0.7316082, -1.677306e-08, 0.7349233, 0.67815024, -0.9954893, -0.06433914, 0.069725424, 0, 0, 0)
-light_color = Color(1, 0.7963333, 0.53, 1)
+light_color = Color(0.92494494, 0.93210465, 0.9715554, 1)
 shadow_enabled = true
 
 [node name="FoliageScatter" type="Node3D" parent="." unique_id=1505169025]
@@ -432,24 +427,6 @@ light_color = Color(0.9418825, 0.6096858, 0, 1)
 light_energy = 3.6
 shadow_enabled = true
 omni_range = 11.387
-
-[node name="box" type="MeshInstance3D" parent="Environment" unique_id=797738654]
-transform = Transform3D(0.96354514, 0, -0.26754582, 0, 1, 0, 0.26754582, 0, 0.96354514, 13.62083, 1.0496316, -2.4930215)
-mesh = SubResource("BoxMesh_48qbq")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/box" unique_id=1359516791]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/box/StaticBody3D" unique_id=1922557230]
-shape = SubResource("BoxShape3D_48qbq")
-
-[node name="box2" type="MeshInstance3D" parent="Environment" unique_id=686171267]
-transform = Transform3D(0.96354514, 0, -0.26754582, 0, 1, 0, 0.26754582, 0, 0.96354514, 13.118909, 1.0496316, -0.6853967)
-mesh = SubResource("BoxMesh_48qbq")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/box2" unique_id=901424290]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/box2/StaticBody3D" unique_id=1326328082]
-shape = SubResource("BoxShape3D_48qbq")
 
 [node name="Node3D" type="Node3D" parent="Environment" unique_id=604851577]
 
