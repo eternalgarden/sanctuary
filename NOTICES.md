@@ -169,6 +169,17 @@ Sanctuary's own license does not cover the third-party assets, plugins and fonts
     - Removed the normal maps, which did nothing on the emission-only materials, and downscaled the textures (lamp and branch 2048, candle 1024, glass 512).
     - Made the lamp and branch materials unshaded in Godot; the candle and glass keep their glow.
 
+#### desert_ruins
+- **Filename:** desert_ruins (desert_ruins.blend)
+- **Author:** [Inknot](https://sketchfab.com/Inknot)
+- **Source:** https://sketchfab.com/3d-models/desert-ruins-08218d9991f04ba9a187df624c07acbe ("Desert Ruins")
+- **License:** [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)
+- **Changes:** 
+    - Converted to a `.blend` file, removed the imported empty hierarchy and scaled up 7.46× to real-world size.
+    - Regrouped the geometry into separate pieces (towers, wall fragments, columns, plinths, rubble), with the origin at each piece's centre of mass on its bottom.
+    - Renamed the pieces and added Godot `-col` import suffixes for collision.
+    - Removed the original textures (base colour, metallic-roughness, normal) and replaced them with new PSX-style textures.
+
 ## Textures
 
 ### ambient.cg - CC0

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b1e0nftc8tq8e"]
+
+[ext_resource type="Texture2D" uid="uid://cds2gkvffmkyu" path="res://earth/models/environment/desert_ruins/textures/Fbx_Default_Material_baseColor_psx_128x128.png" id="1_uvkpj"]
+
+[resource]
+resource_name = "Fbx_Default_Material"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_uvkpj")
+roughness = 0.8773137

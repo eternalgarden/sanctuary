@@ -1,0 +1,11 @@
+Model Information:
+* title:	Desert Ruins
+* source:	https://sketchfab.com/3d-models/desert-ruins-08218d9991f04ba9a187df624c07acbe
+* author:	Inknot (https://sketchfab.com/Inknot)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Desert Ruins" (https://sketchfab.com/3d-models/desert-ruins-08218d9991f04ba9a187df624c07acbe) by Inknot (https://sketchfab.com/Inknot) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
