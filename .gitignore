@@ -53,3 +53,6 @@ py-tools/__pycache__/
 .claude/
 CLAUDE.md
 Rzeka-Agent-Primer.md
+
+# 🐖 Migration notes (local working notes for the Source → Neo port)
+docs/sanctuary/migration_notes/
