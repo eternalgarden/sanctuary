@@ -16,9 +16,9 @@ using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Scroll;
 
-// The scroll forest's one node. Puts a scroll on every ScrollSpawnPoint once the starting
-// scene is in the tree, and routes uses of scrolls to them: one Weave for all scrolls, then a
-// lookup by id (interaction.md). Made-up notes for now; they come from the notebook later.
+// The scroll forest's one node. Once the starting scene is in the tree and the notebook is
+// open, it spawns a scroll for every note that has a place in the world, and routes uses of
+// scrolls to them: one Weave for all scrolls, then a lookup by id (interaction.md).
 public partial class ScrollKeeper : Node
 {
     static IRzeka rzeka => Ursprung.Rzeka;
@@ -30,23 +30,48 @@ public partial class ScrollKeeper : Node
     [Export]
     public PackedScene? ScrollScene { get; set; }
 
-    // Every spawned scroll starts with this until notes come from the notebook.
+    // A fresh note on a ScrollSpawnPoint starts with this.
     const string DebugBody = "<h1>A scroll</h1><p>Use it, write, then press Escape.</p>";
 
     // Keyed by the Interactable's Id, which is the note id as text.
     readonly Dictionary<string, Scroll> _scrolls = [];
 
+    // All scrolls live under this, at their note's Placement. A Node3D under a plain Node sits
+    // at the world origin, so a scroll's local transform is its world transform.
+    Node3D _placed = null!;
+
     public override void _Ready()
     {
-        // CanPlayerSpawn means the starting scene is attached, so its spawn points are in the
-        // tree. FilloryLoadState is [HasState], so this also works if it already happened.
-        Q += rzeka.Weave<FilloryLoadState>(
+        _placed = new Node3D { Name = "placed_scrolls" };
+        AddChild(_placed);
+
+        // A startup step: the player spawns only after it clears, so scrolls never pop in
+        // around them. Needs the starting scene (CanScrollsSpawn: its spawn points are in the
+        // tree) and an open notebook, then asks the notebook for its placed notes. "Ready"
+        // only means placed; browsers load lazily later. Both inputs are [HasState], so this
+        // works whichever arrives first.
+        Q += rzeka.Loom<FilloryLoadState, NotebookOpened, StartupStepReached>(
             this,
-            states =>
+            (states, opened) =>
                 states
-                    .Where(s => s.LoadInfo.CanPlayerSpawn)
+                    .Where(s => s.LoadInfo.CanScrollsSpawn)
+                    .CombineLatestMatter(opened)
                     .Take(1)
-                    .Subscribe(onNext: _ => SpawnAll(), onError: err => rzeka.Whisper(err))
+                    .SelectMany(t =>
+                        rzeka.Ask<PlacedNotesRequest, PlacedNotesResponse>(
+                            this,
+                            new PlacedNotesRequest().WithCircumstances(t.Item2)
+                        )
+                    )
+                    // An Ask's response isn't stamped automatically (only the Loom's own
+                    // inputs are), so it's stamped here.
+                    .Select(placed =>
+                        (
+                            SpawnAll(placed) is string problem
+                                ? new StartupStepReached(StartupStep.Scrolls, false, problem)
+                                : new StartupStepReached(StartupStep.Scrolls, true)
+                        ).WithCircumstances(placed)
+                    )
         );
 
         Q += rzeka.Weave<Interacted>(
@@ -67,29 +92,47 @@ public partial class ScrollKeeper : Node
             rzeka.Whisper($"scrolls: used '{use.Id}', which isn't one of ours");
     }
 
-    void SpawnAll()
+    // Null when it went fine, otherwise what went wrong (shown on the startup screen).
+    string? SpawnAll(PlacedNotesResponse placed)
     {
         if (ScrollScene is null)
-        {
-            GD.PushError("ScrollKeeper: ScrollScene isn't set.");
-            return;
-        }
+            return "ScrollKeeper: ScrollScene isn't set.";
 
-        foreach (Node node in GetTree().GetNodesInGroup(ScrollSpawnPoint.Group))
-        {
-            if (node is not ScrollSpawnPoint point)
-                continue;
+        foreach (Note note in placed.Notes)
+            Spawn(note);
 
-            Scroll scroll = ScrollScene.Instantiate<Scroll>();
-            scroll.Note = Note.Create(DateTimeOffset.Now).With(new Body(DebugBody));
-            string id = scroll.NoteId.ToString();
-            // A child of the point, so it takes the point's position and facing.
-            point.AddChild(scroll);
-            if (MarkInteractable(scroll, id))
-                _scrolls[id] = scroll;
-        }
+        // An empty notebook (the first run) gets a fresh note on every spawn point. It's only
+        // written once edited, so until then each start offers new ones.
+        if (_scrolls.Count == 0)
+            foreach (Node node in GetTree().GetNodesInGroup(ScrollSpawnPoint.Group))
+                if (node is ScrollSpawnPoint point)
+                    Spawn(
+                        Note.Create(DateTimeOffset.Now)
+                            .With(new Body(DebugBody))
+                            .With(
+                                new Placement(
+                                    point.GlobalPosition,
+                                    point.GlobalBasis.GetRotationQuaternion()
+                                )
+                            )
+                    );
 
-        rzeka.Whisper($"scrolls: spawned {_scrolls.Count}");
+        rzeka.Whisper($"scrolls: spawned {_scrolls.Count}, {placed.UnplacedCount} notes have no place yet");
+        return null;
+    }
+
+    void Spawn(Note note)
+    {
+        Placement placement = note.Get<Placement>()!;
+        Scroll scroll = ScrollScene!.Instantiate<Scroll>();
+        scroll.Note = note;
+        // Before AddChild, so the scroll is already in place when its _Ready runs.
+        scroll.Transform = new Transform3D(new Basis(placement.Rotation), placement.Position);
+        _placed.AddChild(scroll);
+
+        string id = note.Id.ToString();
+        if (MarkInteractable(scroll, id))
+            _scrolls[id] = scroll;
     }
 
     // The collider comes with the scroll scene; the Interactable is added here because its Id

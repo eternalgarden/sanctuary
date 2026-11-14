@@ -169,7 +169,10 @@ material_override = ExtResource("2_ukswk")
 [node name="StaticBody3D" parent="Level/boxes" index="0" unique_id=1502241385]
 collision_layer = 5
 
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/boxes_top" parent_id_path=PackedInt32Array(1095057981, 974878270) index="0" unique_id=590255385]
+[node name="boxes_top" parent="Level" index="1" unique_id=974878270]
+layers = 0
+
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/boxes_top" index="0" unique_id=590255385]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
@@ -179,7 +182,7 @@ PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
 VisualLayers = 1
 
-[node name="StaticBody3D" parent="Level/boxes_top" parent_id_path=PackedInt32Array(1095057981, 974878270) index="1" unique_id=1514874787]
+[node name="StaticBody3D" parent="Level/boxes_top" index="1" unique_id=1514874787]
 collision_layer = 5
 
 [node name="grass_bed" parent="Level" index="3" unique_id=174935116]
@@ -204,7 +207,10 @@ material_override = ExtResource("2_ukswk")
 collision_layer = 5
 collision_mask = 0
 
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/slope_top" parent_id_path=PackedInt32Array(1095057981, 1975716149) index="0" unique_id=274161026]
+[node name="slope_top" parent="Level" index="6" unique_id=1975716149]
+layers = 0
+
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/slope_top" index="0" unique_id=274161026]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.287
 instance_shader_parameters/instance_count = 32
@@ -214,13 +220,16 @@ PileHeight = 0.287
 GrassMaterial = ExtResource("3_bsind")
 VisualLayers = 1
 
-[node name="StaticBody3D" parent="Level/slope_top" parent_id_path=PackedInt32Array(1095057981, 1975716149) index="1" unique_id=1784707253]
+[node name="StaticBody3D" parent="Level/slope_top" index="1" unique_id=1784707253]
 collision_layer = 5
 
-[node name="StaticBody3D" parent="Level/sphere" parent_id_path=PackedInt32Array(1095057981, 795213712) index="0" unique_id=1363729174]
+[node name="sphere" parent="Level" index="7" unique_id=795213712]
+layers = 0
+
+[node name="StaticBody3D" parent="Level/sphere" index="0" unique_id=1363729174]
 collision_layer = 5
 
-[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/sphere" parent_id_path=PackedInt32Array(1095057981, 795213712) index="1" unique_id=970055510]
+[node name="grass_shells" type="MultiMeshInstance3D" parent="Level/sphere" index="1" unique_id=970055510]
 material_override = ExtResource("3_bsind")
 extra_cull_margin = 0.6
 instance_shader_parameters/instance_count = 128
@@ -362,6 +371,10 @@ script = ExtResource("20_vu088")
 transform = Transform3D(0.34660596, 0, -0.9380108, 0, 1, 0, 0.9380108, 0, 0.34660596, 5.138907, -0.14783883, -3.087658)
 script = ExtResource("20_vu088")
 
+[node name="Marker3D3" type="Marker3D" parent="." unique_id=1954744380]
+transform = Transform3D(0.8898746, 0, -0.45620534, 0, 1, 0, 0.45620534, 0, 0.8898746, 3.2701685, -0.14783883, -6.798154)
+script = ExtResource("20_vu088")
+
 [node name="Environment" type="Node3D" parent="." unique_id=142608375]
 
 [node name="Sketchfab_Scene" parent="Environment" unique_id=1051161431 instance=ExtResource("6_fri7c")]
@@ -374,19 +387,19 @@ Id = "tricoder"
 metadata/_custom_type_script = "uid://bdi2ouohtjxnm"
 
 [node name="Sketchfab_Scene2" parent="Environment" unique_id=2132437677 instance=ExtResource("23_to860")]
-transform = Transform3D(6.914019, 0, 0, 0, 6.914019, 0, 0, 0, 6.914019, -3.3140607, -0.6118051, 6.6924033)
+transform = Transform3D(6.914019, 0, 0, 0, 6.914019, 0, 0, 0, 6.914019, -3.3706958, -0.6118051, -1.2733655)
 
 [node name="Sketchfab_Scene3" parent="Environment" unique_id=588122554 instance=ExtResource("28_s2r6m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1942043, -0.66835487, 6.096213)
 
 [node name="Sketchfab_Scene4" parent="Environment" unique_id=461358834 instance=ExtResource("28_s2r6m")]
-transform = Transform3D(0.62834924, 0, 0.7779314, 0, 1, 0, -0.7779314, 0, 0.62834924, -8.8506775, -0.66835487, -2.8127074)
+transform = Transform3D(0.62834924, 0, 0.7779314, 0, 1, 0, -0.7779314, 0, 0.62834924, -8.407869, -0.66835487, -1.7991817)
 
 [node name="Sketchfab_Scene5" parent="Environment" unique_id=1597085017 instance=ExtResource("28_s2r6m")]
 transform = Transform3D(-0.32363513, 0, 0.946182, 0, 1, 0, -0.946182, 0, -0.32363513, 1.9120035, -0.66835487, -7.988937)
 
 [node name="Sketchfab_Scene6" parent="Environment" unique_id=1760576786 instance=ExtResource("29_bsjkl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.40449, -1.2773914, 5.854376)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.855151, -1.277391, 3.5772614)
 
 [node name="Sketchfab_Scene7" parent="Environment" unique_id=484859422 instance=ExtResource("30_osngv")]
 transform = Transform3D(-0.84669787, 2.8876395, -2.1314235, -0.030521246, 2.184059, 2.9710743, 3.5889406, 0.69982153, -0.47757563, -6.2950726, 0.74562436, -2.3142958)
@@ -396,11 +409,11 @@ transform = Transform3D(3.2700682, 0, 0, 0, 3.2700682, 0, 0, 0, 3.2700682, 1.231
 mesh = ExtResource("31_hrx1v")
 
 [node name="FirTreeStylizedFirTreeStylized002" type="MeshInstance3D" parent="Environment" unique_id=1882530151]
-transform = Transform3D(2.9651375, 0, 0, 0, 2.9651375, 0, 0, 0, 2.9651375, -5.4576855, -0.66835594, -5.8362164)
+transform = Transform3D(2.9651375, 0, 0, 0, 2.9651375, 0, 0, 0, 2.9651375, -6.1854506, -0.66835594, -7.457645)
 mesh = ExtResource("32_0xx2y")
 
 [node name="FirTreeStylizedFirTreeStylized003" type="MeshInstance3D" parent="Environment" unique_id=2092352155]
-transform = Transform3D(3.2005596, 0, 0, 0, 3.2005596, 0, 0, 0, 3.2005596, -2.7068777, -0.66835594, -7.8290734)
+transform = Transform3D(3.2005596, 0, 0, 0, 3.2005596, 0, 0, 0, 3.2005596, -1.7358408, -0.66835594, 7.772492)
 mesh = ExtResource("33_fri7c")
 
 [node name="Sketchfab_Scene8" parent="Environment" unique_id=410342126 instance=ExtResource("34_0xx2y")]
@@ -412,6 +425,16 @@ transform = Transform3D(10.45019, 0, 10.693052, 0, 14.951516, 0, -10.693052, 0, 
 transform = Transform3D(-0.4887794, 0, -0.3106316, 0, 0.57913494, 0, 0.3106316, 0, -0.4887794, 20.561941, 2.182941, 6.327419)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Environment/lamps/hand_painted_lamp2" unique_id=1778197196]
+transform = Transform3D(1, 0, 3.4519136e-08, 0, 1, 0, -3.4519136e-08, 0, 1, 1.1414242, 3.319585, 0.2684021)
+light_color = Color(0.9418825, 0.6096858, 0, 1)
+light_energy = 3.6
+shadow_enabled = true
+omni_range = 11.387
+
+[node name="hand_painted_lamp4" parent="Environment/lamps" unique_id=220898892 instance=ExtResource("9_cpveg")]
+transform = Transform3D(-0.4887794, 0, -0.3106316, 0, 0.57913494, 0, 0.3106316, 0, -0.4887794, 11.088123, 2.182941, -5.211603)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Environment/lamps/hand_painted_lamp4" unique_id=1662469441]
 transform = Transform3D(1, 0, 3.4519136e-08, 0, 1, 0, -3.4519136e-08, 0, 1, 1.1414242, 3.319585, 0.2684021)
 light_color = Color(0.9418825, 0.6096858, 0, 1)
 light_energy = 3.6

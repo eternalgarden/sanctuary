@@ -29,6 +29,9 @@ public record StepStatus(StepState State, string Reason = null)
 public enum StartupStep
 {
     StartingScene,
+
+    // The scroll nodes exist and are placed. Their browsers load later, lazily.
+    Scrolls,
     UserControllerLoad,
 }
 
@@ -115,7 +118,12 @@ public record FilloryLoadInfo
     //    `------'    `--' `--'   `--'   `------' `-----'
     //
     public bool CanSceneSpawn => true;
-    public bool CanPlayerSpawn => Steps[StartupStep.StartingScene].State == StepState.Cleared;
+    public bool CanScrollsSpawn => Steps[StartupStep.StartingScene].State == StepState.Cleared;
+
+    // After the scrolls, so the player never sees them pop in.
+    public bool CanPlayerSpawn =>
+        Steps[StartupStep.StartingScene].State == StepState.Cleared
+        && Steps[StartupStep.Scrolls].State == StepState.Cleared;
     public bool IsLoadComplete => Steps.Values.All(status => status.State is StepState.Cleared);
     public bool IsLoadFailed => Steps.Values.Any(status => status.State is StepState.Failed);
 

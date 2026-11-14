@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://ppa70qdc3qxn" path="res://fillory/forest/startup/StartupPlayerSpawner.cs" id="7_ks744"]
 [ext_resource type="Script" path="res://fillory/forest/interaction/UseRaycaster.cs" id="8_intr"]
 [ext_resource type="Script" path="res://fillory/forest/scroll/ScrollKeeper.cs" id="9_scrl"]
+[ext_resource type="Script" path="res://fillory/forest/notebook/NotebookKeeper.cs" id="9_nbk"]
 [ext_resource type="Script" path="res://fillory/forest/camera/scroll_interaction/ScrollCameraDirector.cs" id="9_scam"]
 [ext_resource type="PackedScene" uid="uid://d0b8f2q3myswe" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.tscn" id="9_scrp"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
@@ -44,6 +45,11 @@ script = ExtResource("6_weyyo")
 
 [node name="use_raycaster" type="Node" parent="interaction"]
 script = ExtResource("8_intr")
+
+[node name="notebook" type="Node" parent="."]
+
+[node name="notebook_keeper" type="Node" parent="notebook"]
+script = ExtResource("9_nbk")
 
 [node name="scrolls" type="Node" parent="."]
 
