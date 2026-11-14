@@ -12,10 +12,10 @@
 [ext_resource type="Script" uid="uid://bbho1qj7b0g2n" path="res://fillory/forest/startup/StartupSceneSpawner.cs" id="6_oqecv"]
 [ext_resource type="Script" uid="uid://bxsn276vthmrt" path="res://fillory/forest/input_arbiter/CursorKeeper.cs" id="6_weyyo"]
 [ext_resource type="Script" uid="uid://ppa70qdc3qxn" path="res://fillory/forest/startup/StartupPlayerSpawner.cs" id="7_ks744"]
-[ext_resource type="Script" path="res://fillory/forest/interaction/UseRaycaster.cs" id="8_intr"]
-[ext_resource type="Script" path="res://fillory/forest/scroll/ScrollKeeper.cs" id="9_scrl"]
-[ext_resource type="Script" path="res://fillory/forest/notebook/NotebookKeeper.cs" id="9_nbk"]
-[ext_resource type="Script" path="res://fillory/forest/camera/scroll_interaction/ScrollCameraDirector.cs" id="9_scam"]
+[ext_resource type="Script" uid="uid://cgduw6dtddo0m" path="res://fillory/forest/interaction/UseRaycaster.cs" id="8_intr"]
+[ext_resource type="Script" uid="uid://c6tgshv5bqfyg" path="res://fillory/forest/notebook/NotebookKeeper.cs" id="9_nbk"]
+[ext_resource type="Script" uid="uid://dgetb8fj0gbeu" path="res://fillory/forest/camera/scroll_interaction/ScrollCameraDirector.cs" id="9_scam"]
+[ext_resource type="Script" uid="uid://bsd7tpndmuqka" path="res://fillory/forest/scroll/ScrollKeeper.cs" id="9_scrl"]
 [ext_resource type="PackedScene" uid="uid://d0b8f2q3myswe" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.tscn" id="9_scrp"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
 [ext_resource type="FontFile" uid="uid://b77j6rf8cw0ao" path="res://earth/fonts/typographer_mediengestaltung/Medici_Text.ttf" id="11_e3por"]
@@ -41,25 +41,25 @@ script = ExtResource("5_mcln6")
 [node name="cursor_keeper" type="Node3D" parent="input_system" unique_id=1776438220]
 script = ExtResource("6_weyyo")
 
-[node name="interaction" type="Node" parent="."]
+[node name="interaction" type="Node" parent="." unique_id=986128560]
 
-[node name="use_raycaster" type="Node" parent="interaction"]
+[node name="use_raycaster" type="Node" parent="interaction" unique_id=1354456702]
 script = ExtResource("8_intr")
 
-[node name="notebook" type="Node" parent="."]
+[node name="notebook" type="Node" parent="." unique_id=1932172047]
 
-[node name="notebook_keeper" type="Node" parent="notebook"]
+[node name="notebook_keeper" type="Node" parent="notebook" unique_id=1764031623]
 script = ExtResource("9_nbk")
 
-[node name="scrolls" type="Node" parent="."]
+[node name="scrolls" type="Node" parent="." unique_id=367656336]
 
-[node name="scroll_keeper" type="Node" parent="scrolls"]
+[node name="scroll_keeper" type="Node" parent="scrolls" unique_id=1763110228]
 script = ExtResource("9_scrl")
 ScrollScene = ExtResource("9_scrp")
 
-[node name="camera" type="Node" parent="."]
+[node name="camera" type="Node" parent="." unique_id=2105671700]
 
-[node name="scroll_camera_director" type="Node" parent="camera"]
+[node name="scroll_camera_director" type="Node" parent="camera" unique_id=233677728]
 script = ExtResource("9_scam")
 
 [node name="world" type="Node3D" parent="." unique_id=1090028315]
@@ -95,8 +95,8 @@ script = ExtResource("5_ccn50")
 StepsContainer = NodePath("steps_cleared_container")
 TimeCol = Color(0.9137255, 0.627451, 0.5529412, 1)
 PassedCol = Color(0, 1, 0.25490198, 1)
-FailedCol = Color(1, 0.1764706, 0.1764706, 1)
-WarningCol = Color(1, 0.81960785, 0, 1)
+FailedCol = Color(1, 0.38549894, 0.34039617, 1)
+WarningCol = Color(0.9999997, 0.8124457, 0.24378705, 1)
 MonoFont = ExtResource("10_ks744")
 VerdictFont = ExtResource("11_e3por")
 
@@ -112,7 +112,8 @@ texture = ExtResource("6_ng7ke")
 
 [node name="steps_cleared_container" type="VBoxContainer" parent="startup/startup_progress_display" unique_id=1164115088]
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 650.0
+grow_horizontal = 2
 grow_vertical = 2

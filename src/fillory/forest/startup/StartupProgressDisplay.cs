@@ -39,16 +39,21 @@ public partial class StartupProgressDisplay : Node
     [Export]
     int RowFontSize { get; set; } = 18;
 
+    // Detail lines shown under a step, past which the rest is only counted (the log and
+    // Eris have all of them).
+    [Export]
+    int MaxDetailLines { get; set; } = 8;
+
     readonly Dictionary<StartupStep, RichTextLabel> _rows = new();
 
     public override void _EnterTree() { }
 
     public override void _Ready()
     {
-        // var step = StartupStep.StartingScene;
+        // var step = StartupStep.StartingSceneLoaded;
         // var status = new StepStatus(StepState.Failed, "CRITICAL ERROR");
         // RenderStep(step, status, TimeSpan.Zero);
-        // step = StartupStep.UserControllerLoad;
+        // step = StartupStep.UserControllerLoaded;
         // status = new StepStatus(StepState.Aborted, "All else drops.");
         // RenderStep(step, status, TimeSpan.Zero);
 
@@ -72,6 +77,39 @@ public partial class StartupProgressDisplay : Node
         );
     }
 
+    // A step's details, coloured by level, at most MaxDetailLines. Knows nothing about which
+    // step they belong to: the step's owner worded them.
+    string DetailLines(StepStatus status)
+    {
+        string text = "";
+        foreach (StepDetail detail in status.Details.Take(MaxDetailLines))
+        {
+            string moji = detail.Level switch
+            {
+                StepDetailLevel.Problem => "🧨",
+                StepDetailLevel.Warning => "🎲",
+                _ => "🐑",
+            };
+
+            Color colour = detail.Level switch
+            {
+                StepDetailLevel.Problem => FailedCol,
+                StepDetailLevel.Warning => WarningCol,
+                _ => TimeCol,
+            };
+            text += $"\n   {moji} [color={colour.ToHtml(false)}]{Escape(detail.Text)}[/color]";
+        }
+
+        if (status.Details.Length > MaxDetailLines)
+            text +=
+                $"\n   [color={TimeCol.ToHtml(false)}]… and {status.Details.Length - MaxDetailLines}"
+                + " more, see the log[/color]";
+        return text;
+    }
+
+    // A '[' in a path or message would otherwise start a BBCode tag.
+    static string Escape(string s) => s.Replace("[", "[lb]");
+
     public override void _Process(double delta) { }
 
     public override void _ExitTree()
@@ -81,8 +119,13 @@ public partial class StartupProgressDisplay : Node
 
     void RenderStep(StartupStep step, StepStatus status, TimeSpan elapsed)
     {
+        // A step that cleared with problems in its details (skipped notes, …) stands out
+        // without its owner having to say so.
+        bool clearedWithProblems = status.Details.Any(d => d.Level is StepDetailLevel.Problem);
+
         (string colour, string verdict) = status.State switch
         {
+            StepState.Cleared when clearedWithProblems => (WarningCol.ToHtml(false), "CLEARED"),
             StepState.Cleared => (PassedCol.ToHtml(false), "CLEARED"),
             StepState.Failed => (FailedCol.ToHtml(false), "FAILED"),
             StepState.Aborted => (WarningCol.ToHtml(false), "ABORTED"),
@@ -97,6 +140,8 @@ public partial class StartupProgressDisplay : Node
         {
             text += $" [color={TimeCol.ToHtml(false)}]- {status.Reason}[/color]";
         }
+
+        text += DetailLines(status);
 
         if (_rows.TryGetValue(step, out RichTextLabel existing))
         {

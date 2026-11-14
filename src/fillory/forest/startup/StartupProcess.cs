@@ -69,7 +69,8 @@ public partial class StartupProcess : Node
                         x.loadInfo.WithStep(
                             x.stepStatus.StartupStep,
                             x.stepStatus.WasSuccessful ? StepState.Cleared : StepState.Failed,
-                            x.stepStatus.Reason
+                            x.stepStatus.Reason,
+                            x.stepStatus.Details
                         )
                     ))
         );

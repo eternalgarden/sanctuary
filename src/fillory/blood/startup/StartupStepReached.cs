@@ -6,22 +6,23 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using Rzeka;
+using System.Collections.Immutable;
 
 namespace Sanctuary.Blood.Startup;
 
-public class StartupStepReached : Matter
+public class StartupStepReached(
+    StartupStep startupStep,
+    bool wasSuccessful,
+    string? reason = null,
+    ImmutableArray<StepDetail> details = default
+    ) : Matter
 {
-    public StartupStep StartupStep { get; }
-    public bool WasSuccessful { get; }
-    public string Reason { get; }
+    public StartupStep StartupStep { get; } = startupStep;
+    public bool WasSuccessful { get; } = wasSuccessful;
+    public string? Reason { get; } = reason;
 
-    public StartupStepReached(StartupStep startupStep, bool wasSuccessful, string reason = null)
-    {
-        StartupStep = startupStep;
-        WasSuccessful = wasSuccessful;
-        Reason = reason;
-    }
+    // Lines shown under the step, worded by whoever reached it. Empty when there's nothing.
+    public ImmutableArray<StepDetail> Details { get; } = details.IsDefault ? [] : details;
 }
 
 /* created at 2026-08-15, Sat, 09:48 🌊 */

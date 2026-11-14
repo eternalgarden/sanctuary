@@ -5,9 +5,11 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
+using System.Collections.Immutable;
 using Rzeka;
 using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Scrolls;
+using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Notebook;
@@ -34,9 +36,30 @@ public partial class NotebookKeeper : Node
 
     public override void _Ready()
     {
-        OpenedNotebook? notebook = OpenOrCreate(ProjectSettings.GlobalizePath(DebugNotebook));
+        // A startup step, so a notebook that can't be opened shows on the startup screen (and
+        // the steps that need it as aborted) instead of startup waiting forever. Waits for
+        // FilloryLoadState: this node is ready before the startup process seeds it, and a
+        // step reached before that would be lost.
+        Q += rzeka.Loom<FilloryLoadState, StartupStepReached>(
+            this,
+            states =>
+                states
+                    .Where(s => s.LoadInfo.CanNotebookOpen)
+                    .Take(1)
+                    .Select(Open)
+        );
+    }
+
+    // Fails only when the notebook itself can't be opened. Skipped notes still clear the step,
+    // but are listed under it on the startup screen, where a log line is easy to miss.
+    StartupStepReached Open(FilloryLoadState because)
+    {
+        OpenedNotebook? notebook = OpenOrCreate(
+            ProjectSettings.GlobalizePath(DebugNotebook),
+            out string? problem
+        );
         if (notebook is null)
-            return;
+            return new StartupStepReached(StartupStep.NotebookLoaded, false, problem);
 
         _root = notebook.Root;
         foreach ((NoteId id, NoteFile file) in notebook.Notes)
@@ -66,8 +89,42 @@ public partial class NotebookKeeper : Node
             requests => requests.Select(AnswerPlacedNotes)
         );
 
-        rzeka.Pluck(this, new NotebookOpened(notebook.Info.Name));
+        rzeka.Pluck(this, new NotebookOpened(notebook.Info.Name).WithCircumstances(because));
+
+        // Nothing listens to this yet: the startup screen gets the same problems as step
+        // details. It becomes useful once notebooks can be switched and loaded in-game, where
+        // a picker or notebook view shows a notebook's problems without a startup step.
+        // Always published, empty when all is well, so a display never waits for it.
+        rzeka.Pluck(
+            this,
+            new NotebookProblems([.. notebook.Skipped], [.. notebook.Warnings]).WithCircumstances(
+                because
+            )
+        );
+        // No reason: that's for failures. Skipped notes are in the details.
+        return new StartupStepReached(
+            StartupStep.NotebookLoaded,
+            true,
+            details: StepDetails(notebook.Skipped, notebook.Warnings)
+        );
     }
+
+    // One line per problem for the startup screen, skipped notes first. NotebookProblems
+    // carries the same as structured data, for anything that wants to show it differently.
+    static ImmutableArray<StepDetail> StepDetails(
+        IReadOnlyList<NoteProblem> skipped,
+        IReadOnlyList<NoteProblem> warnings
+    ) =>
+        [
+            .. skipped.Select(p => new StepDetail(
+                StepDetailLevel.Problem,
+                $"skipped: {p.Path} ({p.Kind}) {p.Message}"
+            )),
+            .. warnings.Select(p => new StepDetail(
+                StepDetailLevel.Warning,
+                $"warning: {p.Path} ({p.Kind}) {p.Message}"
+            )),
+        ];
 
     // Quitting frees the tree, so this is also the "save on quit".
     public override void _ExitTree()
@@ -77,8 +134,9 @@ public partial class NotebookKeeper : Node
         Q.Dispose();
     }
 
-    OpenedNotebook? OpenOrCreate(string root)
+    OpenedNotebook? OpenOrCreate(string root, out string? problem)
     {
+        problem = null;
         try
         {
             return File.Exists(Path.Combine(root, NotebookFolder.MarkerFile))
@@ -88,7 +146,8 @@ public partial class NotebookKeeper : Node
         catch (Exception e)
             when (e is NotebookException or IOException or UnauthorizedAccessException)
         {
-            PushError($"📓 Couldn't open the notebook at {root}: {e.Message}");
+            problem = $"Couldn't open the notebook at {root}: {e.Message}";
+            PushError($"📓 {problem}");
             rzeka.Whisper(e);
             return null;
         }

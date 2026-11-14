@@ -5,11 +5,8 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
-using Rzeka;
+using System.Collections.Immutable;
+using System.Text.Json.Serialization;
 
 namespace Sanctuary.Blood.Startup;
 
@@ -24,18 +21,26 @@ public class FilloryLoadState : Matter
 public record StepStatus(StepState State, string Reason = null)
 {
     public static readonly StepStatus Pending = new(StepState.Pending);
+
+    public ImmutableArray<StepDetail> Details { get; init; } = [];
 }
 
+// Shown by name in Eris rather than as a number.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum StartupStep
 {
-    StartingScene,
+    StartingSceneLoaded,
+
+    // The notebook is open (or was created on first run).
+    NotebookLoaded,
 
     // The scroll nodes exist and are placed. Their browsers load later, lazily.
-    Scrolls,
-    UserControllerLoad,
+    ScrollsPlaced,
+    UserControllerLoaded,
 }
 
 // Notice Aborted is never written, it is only derived.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum StepState
 {
     Pending,
@@ -101,10 +106,18 @@ public record FilloryLoadInfo
     IReadOnlyDictionary<StartupStep, StepStatus> Steps { get; init; } =
         Enum.GetValues<StartupStep>().ToDictionary(s => s, _ => StepStatus.Pending);
 
-    public FilloryLoadInfo WithStep(StartupStep step, StepState state, string reason) =>
+    public FilloryLoadInfo WithStep(
+        StartupStep step,
+        StepState state,
+        string reason,
+        ImmutableArray<StepDetail> details = default
+    ) =>
         this with
         {
-            Steps = new Dictionary<StartupStep, StepStatus>(Steps) { [step] = new(state, reason) },
+            Steps = new Dictionary<StartupStep, StepStatus>(Steps)
+            {
+                [step] = new(state, reason) { Details = details.IsDefault ? [] : details },
+            },
         };
 
     //                     ('-.     .-') _     ('-.    .-')
@@ -118,12 +131,13 @@ public record FilloryLoadInfo
     //    `------'    `--' `--'   `--'   `------' `-----'
     //
     public bool CanSceneSpawn => true;
-    public bool CanScrollsSpawn => Steps[StartupStep.StartingScene].State == StepState.Cleared;
+    public bool CanNotebookOpen => true;
+    public bool CanScrollsSpawn => Steps[StartupStep.StartingSceneLoaded].State == StepState.Cleared;
 
     // After the scrolls, so the player never sees them pop in.
     public bool CanPlayerSpawn =>
-        Steps[StartupStep.StartingScene].State == StepState.Cleared
-        && Steps[StartupStep.Scrolls].State == StepState.Cleared;
+        Steps[StartupStep.StartingSceneLoaded].State == StepState.Cleared
+        && Steps[StartupStep.ScrollsPlaced].State == StepState.Cleared;
     public bool IsLoadComplete => Steps.Values.All(status => status.State is StepState.Cleared);
     public bool IsLoadFailed => Steps.Values.Any(status => status.State is StepState.Failed);
 

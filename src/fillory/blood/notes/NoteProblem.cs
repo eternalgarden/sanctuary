@@ -5,7 +5,10 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Notebook;
+namespace Sanctuary.Blood.Notes;
+
+// What was wrong with a note file when the notebook opened. Plain data in blood, so the
+// problems can travel as matter (NotebookProblems) to whoever shows them.
 
 public enum NoteProblemKind
 {
@@ -26,11 +29,6 @@ public enum NoteProblemKind
 // Path is relative to the notebook root. The codec doesn't know paths and leaves it empty;
 // the notebook fills it in.
 public sealed record NoteProblem(string Path, NoteProblemKind Kind, string Message);
-
-public sealed class NoteFormatException(NoteProblemKind kind, string message) : Exception(message)
-{
-    public NoteProblemKind Kind { get; } = kind;
-}
 
 /* created at 2026-11-04, Wed, 08:52 🌊 */
 /* dreamy guardian ASCII kitty by Felix Lee, found at asciiart.eu 🐱‍👤 */

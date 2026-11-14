@@ -5,12 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System;
-using System.Reactive.Disposables;
-using System.Reactive.Threading.Tasks;
-using System.Threading.Tasks;
-using Godot;
-using Rzeka;
 using Sanctuary.Blood.SceneLoader;
 using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Reactive;
@@ -64,11 +58,11 @@ public partial class StartupSceneSpawner : Node
                                 res.WasSuccessful && res.PackedScene is not null
                                     ? Observable.FromAsync(() => AttachStartingScene(res))
                                         .Select(_ =>
-                                            Cleared(StartupStep.StartingScene, y, res)
+                                            Cleared(StartupStep.StartingSceneLoaded, y, res)
                                         )
                                     : Observable.Return(
                                         Failed(
-                                            StartupStep.StartingScene,
+                                            StartupStep.StartingSceneLoaded,
                                             $"LoadSceneRequest for {scenePath} failed.",
                                             y,
                                             res
@@ -79,7 +73,7 @@ public partial class StartupSceneSpawner : Node
                             {
                                 rzeka.Whisper(ex, y);
                                 return Observable.Return(
-                                    Failed(StartupStep.StartingScene, ex.Message, y)
+                                    Failed(StartupStep.StartingSceneLoaded, ex.Message, y)
                                 );
                             })
                     )

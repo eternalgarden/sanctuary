@@ -5,10 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System;
-using System.Reactive.Disposables;
-using Godot;
-using Rzeka;
 using Sanctuary.Blood.Player;
 using Sanctuary.Blood.Startup;
 using Sanctuary.Common.Reactive;
@@ -57,11 +53,11 @@ public partial class StartupPlayerSpawner : Node
                                 if (response.WasSuccessful && response.Player is not null)
                                 {
                                     PlacePlayer(response.Player);
-                                    return Cleared(StartupStep.UserControllerLoad, x, response);
+                                    return Cleared(StartupStep.UserControllerLoaded, x, response);
                                 }
 
                                 return Failed(
-                                    StartupStep.UserControllerLoad,
+                                    StartupStep.UserControllerLoaded,
                                     "PlayedLoadRequest failed.",
                                     x,
                                     response

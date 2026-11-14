@@ -5,8 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using Godot;
-using Rzeka;
 using Sanctuary.Blood.Interaction;
 using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Startup;
@@ -68,8 +66,8 @@ public partial class ScrollKeeper : Node
                     .Select(placed =>
                         (
                             SpawnAll(placed) is string problem
-                                ? new StartupStepReached(StartupStep.Scrolls, false, problem)
-                                : new StartupStepReached(StartupStep.Scrolls, true)
+                                ? new StartupStepReached(StartupStep.ScrollsPlaced, false, problem)
+                                : new StartupStepReached(StartupStep.ScrollsPlaced, true)
                         ).WithCircumstances(placed)
                     )
         );
@@ -126,6 +124,9 @@ public partial class ScrollKeeper : Node
         Placement placement = note.Get<Placement>()!;
         Scroll scroll = ScrollScene!.Instantiate<Scroll>();
         scroll.Note = note;
+        // After its note, so the Remote tree and the logs say which note each scroll is:
+        // scroll_3f2a91c4, the start of the id Eris and the Interactable show.
+        scroll.Name = $"scroll_{note.Id.ToString()[..8]}";
         // Before AddChild, so the scroll is already in place when its _Ready runs.
         scroll.Transform = new Transform3D(new Basis(placement.Rotation), placement.Position);
         _placed.AddChild(scroll);
