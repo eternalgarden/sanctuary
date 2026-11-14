@@ -32,7 +32,7 @@ export default defineConfig({
             input: {
                 note: resolve(__dirname, "src/components/note/note.html"),
                 // Neo: not migrated yet, only the note is wired into Godot
-                // eris: resolve(__dirname, "src/eris/eris.html"),
+                // Eris lives in the rzeka repo (rzeka/ui), not here.
                 // editorFairy: resolve(__dirname, "src/components/editor-fairy/editor-fairy.html"),
                 // gbob: resolve(__dirname, "src/components/gbob/gbob.html"),
                 // fullscreenViewer: resolve(__dirname, "src/components/fullscreenViewer/fullscreenViewer.html"),

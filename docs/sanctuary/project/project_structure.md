@@ -83,8 +83,18 @@
 		- player `Sanctuary.Fairies.Player`
 			- exposing: `IPlayerLocatorFairy`
 - blood `Sanctuary.Blood`
-	- subdirectories are flattened, rzeka's *matter* is the bloodsystem of the entire organism, hence *blood*
-	- holds matter and the plain data it carries (records, enums, pure reducers like `FilloryLoadInfo.WithStep`). No helpers that act on the river; those go to `common`.
+	- rzeka's *matter* is the bloodsystem of the entire organism, hence *blood*
+	- **allowed to reference**: `common and other blood`. 
+		- never `forest or fairies`: 
+			- matter is the contract between them, so it can't lean on either side
+		- from `common`: 
+			- only plain data (enums, records like `InteractionActions`, `ScrollFrame`), never services
+		- from `blood`:
+			- acyclically
+	- subdirectories of fairies and forest are flattened in `blood`
+	- holds matter and the plain data it carries 
+		- records, enums, pure reducers like `FilloryLoadInfo.WithStep`
+		- no helpers that act on the river – those go to `common`
 	- examples:
 		- portals `Sanctuary.Blood.Portals`
 		- data `Sanctuary.Blood.Data`
