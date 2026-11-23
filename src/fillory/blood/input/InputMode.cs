@@ -14,6 +14,8 @@ public enum InputMode
     Disabled,
     Freewalk,
     Scrolls,
+    // Placing a scroll: the player still walks and looks (to aim), clicks place.
+    Planter,
     UI,
 }
 

@@ -73,7 +73,8 @@ public partial class Player : FPSController3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_mode == InputMode.Freewalk)
+        // Planting needs walking and looking too: that's how the player aims the ghost.
+        if (_mode is InputMode.Freewalk or InputMode.Planter)
         {
             if (Input.IsActionJustPressed(InputFlyModeActionName))
             {
@@ -104,8 +105,11 @@ public partial class Player : FPSController3D
 
     public override void _Input(InputEvent @event)
     {
-        // Mouse look, only in Freewalk.
-        if (@event is InputEventMouseMotion eventMouseMotion && _mode == InputMode.Freewalk)
+        // Mouse look, in Freewalk and while planting.
+        if (
+            @event is InputEventMouseMotion eventMouseMotion
+            && _mode is InputMode.Freewalk or InputMode.Planter
+        )
         {
             RotateHead(eventMouseMotion.Relative);
         }

@@ -28,6 +28,7 @@ public partial class InputArbiter : Node
     [
         InputMode.UI,
         InputMode.Scrolls,
+        InputMode.Planter,
         InputMode.Freewalk,
         InputMode.Disabled,
     ];
