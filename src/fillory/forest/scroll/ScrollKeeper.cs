@@ -5,7 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System.Reactive.Subjects;
 using Sanctuary.Blood.Interaction;
 using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Startup;
@@ -29,10 +28,6 @@ public partial class ScrollKeeper : Node
     [Export]
     public PackedScene? ScrollScene { get; set; }
 
-    // The scroll's bare mesh, shown as the planter's ghost.
-    [Export]
-    public PackedScene? GhostScene { get; set; }
-
     // Keyed by the Interactable's Id, which is the note id as text.
     readonly Dictionary<string, Scroll> _scrolls = [];
 
@@ -40,19 +35,10 @@ public partial class ScrollKeeper : Node
     // at the world origin, so a scroll's local transform is its world transform.
     Node3D _placed = null!;
 
-    // A planted note goes to the notebook as a change, so it's kept (saved on quit, or when
-    // edited) even if nobody writes in it. A Strand: listeners keep mana while this exists.
-    readonly Subject<NoteChanged> _planted = new();
-
     public override void _Ready()
     {
         _placed = new Node3D { Name = "placed_scrolls" };
         AddChild(_placed);
-
-        Q += rzeka.Strand(this, _planted.AsObservable());
-        ScrollPlanter planter = new() { Name = "planter", GhostScene = GhostScene };
-        planter.Planted += Plant;
-        AddChild(planter);
 
         // A startup step: the player spawns only after it clears, so scrolls never pop in
         // around them. Needs the starting scene (CanScrollsSpawn: the world they stand in) and
@@ -91,20 +77,7 @@ public partial class ScrollKeeper : Node
         );
     }
 
-    public override void _ExitTree()
-    {
-        Q.Dispose();
-        _planted.Dispose();
-    }
-
-    // A new, empty note where the player placed it. Not edited straight away: use it to write.
-    void Plant(Placement placement)
-    {
-        Note note = Note.Create(DateTimeOffset.Now).With(new Body("")).With(placement);
-        Spawn(note);
-        rzeka.Whisper($"scrolls: planted {note.Id}");
-        _planted.OnNext(new NoteChanged(note));
-    }
+    public override void _ExitTree() => Q.Dispose();
 
     void OnUsed(Interacted use)
     {
@@ -128,7 +101,8 @@ public partial class ScrollKeeper : Node
         return null;
     }
 
-    void Spawn(Note note)
+    // Also used by ScrollPlanting for a freshly planted note.
+    public void Spawn(Note note)
     {
         Placement placement = note.Get<Placement>()!;
         Scroll scroll = ScrollScene!.Instantiate<Scroll>();

@@ -15,7 +15,7 @@ namespace Sanctuary.Forest.Scroll;
 // Placing a new scroll, as Source's planter (gate mode) did: press interact_plant in Freewalk,
 // a ghost scroll follows where you look, a click places it, Escape or interact_plant again
 // cancels. Holds the Planter input lease meanwhile; the player still walks and looks, which
-// is how the ghost is aimed. ScrollKeeper creates the note on Planted.
+// is how the ghost is aimed. ScrollPlanting creates the note on Planted.
 //
 // Moving an existing scroll (Source's ScrollReplanter) will reuse this, with the scroll as
 // the ghost.
@@ -35,7 +35,8 @@ public partial class ScrollPlanter : Node
     [Export(PropertyHint.Range, "0,45,1,suffix:°")]
     public float TiltDegrees { get; set; } = 20f;
 
-    // The scroll's mesh without the scroll (no browser, no collider): set by ScrollKeeper.
+    // The scroll's mesh without the scroll (no browser, no collider).
+    [Export]
     public PackedScene? GhostScene { get; set; }
 
     // Where the player chose to place a scroll.

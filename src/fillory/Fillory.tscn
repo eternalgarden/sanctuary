@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://c6tgshv5bqfyg" path="res://fillory/forest/notebook/NotebookKeeper.cs" id="9_nbk"]
 [ext_resource type="Script" uid="uid://dgetb8fj0gbeu" path="res://fillory/forest/camera/scroll_interaction/ScrollCameraDirector.cs" id="9_scam"]
 [ext_resource type="Script" uid="uid://bsd7tpndmuqka" path="res://fillory/forest/scroll/ScrollKeeper.cs" id="9_scrl"]
+[ext_resource type="Script" path="res://fillory/forest/scroll/ScrollsInstaller.cs" id="9_sins"]
+[ext_resource type="Script" path="res://fillory/forest/scroll/ScrollPlanter.cs" id="9_spla"]
 [ext_resource type="PackedScene" uid="uid://d0b8f2q3myswe" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.tscn" id="9_scrp"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
 [ext_resource type="FontFile" uid="uid://b77j6rf8cw0ao" path="res://earth/fonts/typographer_mediengestaltung/Medici_Text.ttf" id="11_e3por"]
@@ -51,11 +53,17 @@ script = ExtResource("8_intr")
 [node name="notebook_keeper" type="Node" parent="notebook" unique_id=1764031623]
 script = ExtResource("9_nbk")
 
-[node name="scrolls" type="Node" parent="." unique_id=367656336]
+[node name="scrolls" type="Node" parent="." unique_id=367656336 node_paths=PackedStringArray("Keeper", "Planter")]
+script = ExtResource("9_sins")
+Keeper = NodePath("scroll_keeper")
+Planter = NodePath("scroll_planter")
 
 [node name="scroll_keeper" type="Node" parent="scrolls" unique_id=1763110228]
 script = ExtResource("9_scrl")
 ScrollScene = ExtResource("9_scrp")
+
+[node name="scroll_planter" type="Node" parent="scrolls"]
+script = ExtResource("9_spla")
 GhostScene = ExtResource("9_ghst")
 
 [node name="camera" type="Node" parent="." unique_id=2105671700]
