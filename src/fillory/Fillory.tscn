@@ -84,6 +84,7 @@ PlayerStartingPosition = Vector3(0, 1, 0)
 
 [node name="startup_progress_display" type="Control" parent="startup" unique_id=2113065571 node_paths=PackedStringArray("StepsContainer")]
 layout_mode = 3
+mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -110,6 +111,7 @@ texture = ExtResource("6_ng7ke")
 
 [node name="steps_cleared_container" type="VBoxContainer" parent="startup/startup_progress_display" unique_id=1164115088]
 layout_mode = 1
+mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

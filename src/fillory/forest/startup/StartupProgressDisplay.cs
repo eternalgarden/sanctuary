@@ -158,6 +158,8 @@ public partial class StartupProgressDisplay : Node
             FitContent = true,
             ScrollActive = false,
             Text = text,
+            // Text only: it stays on screen after startup and must never catch the game's clicks.
+            MouseFilter = Control.MouseFilterEnum.Ignore,
         };
 
         // AddThemeFontOverride is the per-node escape hatch that sits on top of the theme
