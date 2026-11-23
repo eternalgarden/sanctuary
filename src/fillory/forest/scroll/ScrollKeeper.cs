@@ -33,9 +33,6 @@ public partial class ScrollKeeper : Node
     [Export]
     public PackedScene? GhostScene { get; set; }
 
-    // A fresh note on a ScrollSpawnPoint starts with this.
-    const string DebugBody = "<h1>A scroll</h1><p>Use it, write, then press Escape.</p>";
-
     // Keyed by the Interactable's Id, which is the note id as text.
     readonly Dictionary<string, Scroll> _scrolls = [];
 
@@ -58,8 +55,8 @@ public partial class ScrollKeeper : Node
         AddChild(planter);
 
         // A startup step: the player spawns only after it clears, so scrolls never pop in
-        // around them. Needs the starting scene (CanScrollsSpawn: its spawn points are in the
-        // tree) and an open notebook, then asks the notebook for its placed notes. "Ready"
+        // around them. Needs the starting scene (CanScrollsSpawn: the world they stand in) and
+        // an open notebook, then asks the notebook for its placed notes. "Ready"
         // only means placed; browsers load lazily later. Both inputs are [HasState], so this
         // works whichever arrives first.
         Q += rzeka.Loom<FilloryLoadState, NotebookOpened, StartupStepReached>(
@@ -123,24 +120,9 @@ public partial class ScrollKeeper : Node
         if (ScrollScene is null)
             return "ScrollKeeper: ScrollScene isn't set.";
 
+        // An empty notebook spawns nothing: new scrolls are planted (ScrollPlanter).
         foreach (Note note in placed.Notes)
             Spawn(note);
-
-        // An empty notebook (the first run) gets a fresh note on every spawn point. It's only
-        // written once edited, so until then each start offers new ones.
-        if (_scrolls.Count == 0)
-            foreach (Node node in GetTree().GetNodesInGroup(ScrollSpawnPoint.Group))
-                if (node is ScrollSpawnPoint point)
-                    Spawn(
-                        Note.Create(DateTimeOffset.Now)
-                            .With(new Body(DebugBody))
-                            .With(
-                                new Placement(
-                                    point.GlobalPosition,
-                                    point.GlobalBasis.GetRotationQuaternion()
-                                )
-                            )
-                    );
 
         rzeka.Whisper($"scrolls: spawned {_scrolls.Count}, {placed.UnplacedCount} notes have no place yet");
         return null;
