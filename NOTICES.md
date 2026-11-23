@@ -180,6 +180,13 @@ Sanctuary's own license does not cover the third-party assets, plugins and fonts
     - Renamed the pieces and added Godot `-col` import suffixes for collision.
     - Removed the original textures (base colour, metallic-roughness, normal) and replaced them with new PSX-style textures.
 
+#### low_poly_environment_jungle_scene_1
+- **Filename:** low_poly_environment_jungle_scene_1
+- **Author:** [Lowpolyprincipal](https://sketchfab.com/Lowpolyprincipal)
+- **Source:** https://sketchfab.com/3d-models/low-poly-environment-jungle-scene-b07cbb11f78b43a3a51405e6c77a629e ("Low Poly Environment Jungle Scene")
+- **License:** [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)
+- **Changes:** 
+
 ## Textures
 
 ### ambient.cg - CC0
