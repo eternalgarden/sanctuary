@@ -15,6 +15,8 @@ public enum InteractionActions
 {
     None = 0,
     Use = 1,
+    // Hold interact_plant (R) at it to move it (ScrollPlanter).
+    Move = 2,
 }
 
 /* created at 2026-11-05, Thu, 11:40 🌊 */

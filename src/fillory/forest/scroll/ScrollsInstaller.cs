@@ -31,6 +31,7 @@ public partial class ScrollsInstaller : Installer
         services.AddSingleton(Planter ?? throw Missing(nameof(Planter)));
 
         services.AddInitializable<ScrollPlanting>();
+        services.AddInitializable<ScrollReplanting>();
     }
 
     InvalidOperationException Missing(string export) =>

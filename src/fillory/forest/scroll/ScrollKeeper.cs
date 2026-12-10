@@ -5,6 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
+using System.Diagnostics.CodeAnalysis;
 using Sanctuary.Blood.Interaction;
 using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Startup;
@@ -101,6 +102,10 @@ public partial class ScrollKeeper : Node
         return null;
     }
 
+    // The scroll with this Interactable Id (the note id as text), if it's still here.
+    public bool TryGet(string id, [NotNullWhen(true)] out Scroll? scroll) =>
+        _scrolls.TryGetValue(id, out scroll) && IsInstanceValid(scroll);
+
     // Also used by ScrollPlanting for a freshly planted note.
     public void Spawn(Note note)
     {
@@ -130,7 +135,16 @@ public partial class ScrollKeeper : Node
             return false;
         }
 
-        bodies[0].AddChild(new Interactable { Name = "Interactable", Kind = ScrollKind, Id = id });
+        bodies[0]
+            .AddChild(
+                new Interactable
+                {
+                    Name = "Interactable",
+                    Kind = ScrollKind,
+                    Id = id,
+                    Actions = InteractionActions.Use | InteractionActions.Move,
+                }
+            );
         return true;
     }
 }
