@@ -5,7 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Camera.ScrollInteraction;
+namespace Sanctuary.Forest.Camera;
 
 [GlobalClass]
 public partial class CameraBlendSettings : Resource

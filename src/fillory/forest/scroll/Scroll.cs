@@ -14,8 +14,6 @@ using Sanctuary.Common.Browser;
 using Sanctuary.Common.Extensions;
 using Sanctuary.Common.Framing;
 using Sanctuary.Common.Reactive;
-using Sanctuary.Forest.Scroll.Browser;
-using Sanctuary.Forest.Scroll.GdcefBridge;
 
 namespace Sanctuary.Forest.Scroll;
 

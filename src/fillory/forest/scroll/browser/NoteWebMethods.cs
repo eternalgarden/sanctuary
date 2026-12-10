@@ -7,7 +7,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using Sanctuary.Common.Browser;
 
-namespace Sanctuary.Forest.Scroll.Browser;
+namespace Sanctuary.Forest.Scroll;
 
 // Godot → note page calls (see IWebMethod). Source had one file per method under
 // scrolls/internal/core/webMethods/; they're one line each here, so they share a file. More

@@ -10,7 +10,7 @@ using Sanctuary.Blood.Scrolls;
 using Sanctuary.Common.Framing;
 using Sanctuary.Common.Reactive;
 
-namespace Sanctuary.Forest.Camera.ScrollInteraction;
+namespace Sanctuary.Forest.Camera;
 
 // Frames the note being edited: on ScrollEditingStarted the camera blends to face it
 // head-on (pixel-perfect, see ScrollFramingSolver), on ScrollEditingEnded it blends back to

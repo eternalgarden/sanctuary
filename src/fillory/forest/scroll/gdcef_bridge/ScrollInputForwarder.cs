@@ -5,7 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Scroll.GdcefBridge;
+namespace Sanctuary.Forest.Scroll;
 
 // Maps screen-space mouse input onto the focused scroll's CEF browser pixels and
 // forwards it (keys need no mapping). While focused the scroll is front-on, so the

@@ -6,8 +6,8 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 */
 
 using Sanctuary.Common.Framing;
-using Sanctuary.Forest.Camera.ScrollInteraction;
-using Sanctuary.Forest.Scroll.GdcefBridge;
+using Sanctuary.Forest.Camera;
+using Sanctuary.Forest.Scroll;
 
 namespace Sanctuary.Sandbox;
 

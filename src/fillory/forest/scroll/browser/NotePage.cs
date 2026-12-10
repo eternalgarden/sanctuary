@@ -7,7 +7,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using Sanctuary.Common.Browser;
 
-namespace Sanctuary.Forest.Scroll.Browser;
+namespace Sanctuary.Forest.Scroll;
 
 // The note page: its path and the window.On… callbacks it calls. The general browser parts
 // are in common/browser.

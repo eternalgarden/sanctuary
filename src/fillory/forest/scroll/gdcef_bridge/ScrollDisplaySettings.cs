@@ -5,7 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Scroll.GdcefBridge;
+namespace Sanctuary.Forest.Scroll;
 
 [GlobalClass]
 public partial class ScrollDisplaySettings : Resource

@@ -5,7 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Camera.ScrollInteraction;
+namespace Sanctuary.Forest.Camera;
 
 // Blends a second, "focus" camera between the player's camera and a note. The player's
 // camera is never moved: blending in starts the focus camera exactly on top of it, and

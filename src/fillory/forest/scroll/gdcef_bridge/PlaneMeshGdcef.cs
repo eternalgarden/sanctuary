@@ -9,7 +9,7 @@ using System.Net;
 using System.Net.Sockets;
 using Sanctuary.Common.Extensions;
 
-namespace Sanctuary.Forest.Scroll.GdcefBridge;
+namespace Sanctuary.Forest.Scroll;
 
 public partial class PlaneMeshGdcef : Node3D
 {
