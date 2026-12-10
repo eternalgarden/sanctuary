@@ -26,7 +26,6 @@
 [ext_resource type="Script" uid="uid://it6ja2wjneak" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="18_ltsbh"]
 [ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="19_7juky"]
 [ext_resource type="Script" uid="uid://ba7ljvtfgk4cp" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="20_s2r6m"]
-[ext_resource type="Script" uid="uid://cb6f7g4v0pr0j" path="res://fillory/forest/scroll/ScrollSpawnPoint.cs" id="20_vu088"]
 [ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="21_bsjkl"]
 [ext_resource type="Script" uid="uid://6mvg0gb77knh" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="22_v17n6"]
 [ext_resource type="PackedScene" uid="uid://e6b5sycbs5sq" path="res://earth/models/nature/blanket_phlox/scene.gltf" id="23_to860"]
@@ -48,10 +47,12 @@ sky_material = SubResource("PanoramaSkyMaterial_3i5u1")
 
 [sub_resource type="Environment" id="Environment_mcln6"]
 background_mode = 2
+background_energy_multiplier = 0.41
 sky = SubResource("Sky_weyyo")
 ambient_light_source = 3
-ambient_light_sky_contribution = 0.08
 ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
 glow_enabled = true
 glow_bloom = 0.08
 glow_hdr_threshold = 0.0
@@ -59,6 +60,8 @@ volumetric_fog_density = 0.025
 volumetric_fog_anisotropy = 0.28
 volumetric_fog_length = 6.0
 volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.19
 
 [sub_resource type="Resource" id="Resource_ydux4"]
 script = ExtResource("14_bf2p1")
@@ -250,7 +253,7 @@ environment = SubResource("Environment_mcln6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=598191149]
 transform = Transform3D(0.09487448, -0.67509127, 0.7316082, -1.677306e-08, 0.7349233, 0.67815024, -0.9954893, -0.06433914, 0.069725424, 0, 0, 0)
-light_color = Color(0.92494494, 0.93210465, 0.9715554, 1)
+light_color = Color(0.9152166, 0.7549108, 0.7152056, 1)
 shadow_enabled = true
 
 [node name="FoliageScatter" type="Node3D" parent="." unique_id=1505169025]
@@ -363,18 +366,6 @@ script = ExtResource("22_v17n6")
 cache_file = "res://moon/shaders/fluffy-soft-grass/scene/fluffy_soft_grass.scatter_cache.res"
 metadata/_custom_type_script = "uid://6mvg0gb77knh"
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=1263893420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4085813, -0.66835487, 1.7751684)
-script = ExtResource("20_vu088")
-
-[node name="Marker3D2" type="Marker3D" parent="." unique_id=1313558882]
-transform = Transform3D(0.34660596, 0, -0.9380108, 0, 1, 0, 0.9380108, 0, 0.34660596, 5.138907, -0.14783883, -3.087658)
-script = ExtResource("20_vu088")
-
-[node name="Marker3D3" type="Marker3D" parent="." unique_id=1954744380]
-transform = Transform3D(0.8898746, 0, -0.45620534, 0, 1, 0, 0.45620534, 0, 0.8898746, 3.2701685, -0.14783883, -6.798154)
-script = ExtResource("20_vu088")
-
 [node name="Environment" type="Node3D" parent="." unique_id=142608375]
 
 [node name="Sketchfab_Scene" parent="Environment" unique_id=1051161431 instance=ExtResource("6_fri7c")]
@@ -399,7 +390,7 @@ transform = Transform3D(0.62834924, 0, 0.7779314, 0, 1, 0, -0.7779314, 0, 0.6283
 transform = Transform3D(-0.32363513, 0, 0.946182, 0, 1, 0, -0.946182, 0, -0.32363513, 1.9120035, -0.66835487, -7.988937)
 
 [node name="Sketchfab_Scene6" parent="Environment" unique_id=1760576786 instance=ExtResource("29_bsjkl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.855151, -1.277391, 3.5772614)
+transform = Transform3D(0.73002493, 0, 0.68342054, 0, 1, 0, -0.68342054, 0, 0.73002493, -4.330778, -1.277391, 5.1310763)
 
 [node name="Sketchfab_Scene7" parent="Environment" unique_id=484859422 instance=ExtResource("30_osngv")]
 transform = Transform3D(-0.84669787, 2.8876395, -2.1314235, -0.030521246, 2.184059, 2.9710743, 3.5889406, 0.69982153, -0.47757563, -6.2950726, 0.74562436, -2.3142958)
@@ -417,12 +408,17 @@ transform = Transform3D(3.2005596, 0, 0, 0, 3.2005596, 0, 0, 0, 3.2005596, -1.73
 mesh = ExtResource("33_fri7c")
 
 [node name="Sketchfab_Scene8" parent="Environment" unique_id=410342126 instance=ExtResource("34_0xx2y")]
-transform = Transform3D(10.45019, 0, 10.693052, 0, 14.951516, 0, -10.693052, 0, 10.45019, -7.3586025, -0.5389605, 1.9918118)
+transform = Transform3D(10.45019, 0, 10.693052, 0, 14.951516, 0, -10.693052, 0, 10.45019, -7.3586025, -0.62354827, 1.9918118)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Environment/Sketchfab_Scene8" unique_id=796652652]
+transform = Transform3D(0.06688285, 0, 3.7252903e-09, 0, 0.06688284, 0, -3.7252903e-09, 0, 0.06688285, 0, 0.071179315, 0)
+light_color = Color(0.9607843, 0.7372549, 0.7372549, 1)
 
 [node name="lamps" type="Node3D" parent="Environment" unique_id=1305520193]
 
 [node name="hand_painted_lamp2" parent="Environment/lamps" unique_id=335704031 instance=ExtResource("9_cpveg")]
 transform = Transform3D(-0.4887794, 0, -0.3106316, 0, 0.57913494, 0, 0.3106316, 0, -0.4887794, 20.561941, 2.182941, 6.327419)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Environment/lamps/hand_painted_lamp2" unique_id=1778197196]
 transform = Transform3D(1, 0, 3.4519136e-08, 0, 1, 0, -3.4519136e-08, 0, 1, 1.1414242, 3.319585, 0.2684021)
@@ -431,18 +427,9 @@ light_energy = 3.6
 shadow_enabled = true
 omni_range = 11.387
 
-[node name="hand_painted_lamp4" parent="Environment/lamps" unique_id=220898892 instance=ExtResource("9_cpveg")]
-transform = Transform3D(-0.4887794, 0, -0.3106316, 0, 0.57913494, 0, 0.3106316, 0, -0.4887794, 11.088123, 2.182941, -5.211603)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Environment/lamps/hand_painted_lamp4" unique_id=1662469441]
-transform = Transform3D(1, 0, 3.4519136e-08, 0, 1, 0, -3.4519136e-08, 0, 1, 1.1414242, 3.319585, 0.2684021)
-light_color = Color(0.9418825, 0.6096858, 0, 1)
-light_energy = 3.6
-shadow_enabled = true
-omni_range = 11.387
-
 [node name="hand_painted_lamp3" parent="Environment/lamps" unique_id=1169063156 instance=ExtResource("9_cpveg")]
 transform = Transform3D(0.19457966, 0, 0.54546857, 0, 0.5791349, 0, -0.54546857, 0, 0.19457966, -11.6353445, 2.8012302, -11.707379)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Environment/lamps/hand_painted_lamp3" unique_id=1212737357]
 transform = Transform3D(1, 0, 3.4519136e-08, 0, 1, 0, -3.4519136e-08, 0, 1, 1.1414242, 3.319585, 0.2684021)
