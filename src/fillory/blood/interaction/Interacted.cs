@@ -5,8 +5,6 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using Godot;
-using Rzeka;
 using Sanctuary.Common.Interaction;
 
 namespace Sanctuary.Blood.Interaction;

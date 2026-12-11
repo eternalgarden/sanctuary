@@ -7,8 +7,8 @@
     <ImplicitUsings>true</ImplicitUsings>
     <!-- Namespace does not match folder structure (IDE0130) -->
     <!-- Naming rule violation: These words must begin with upper case characters: rzeka [IDE1006] -->
-    <NoWarn>($NoWarn);IDE0130;IDE1006</NoWarn>
-  </PropertyGroup>
+    <NoWarn>$(NoWarn);IDE0130;IDE1006</NoWarn>
+ </PropertyGroup>
   <!-- Global usings -->
   <ItemGroup>
     <Using Include="Godot" />

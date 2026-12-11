@@ -16,9 +16,9 @@
 [ext_resource type="Script" uid="uid://c6tgshv5bqfyg" path="res://fillory/forest/notebook/NotebookKeeper.cs" id="9_nbk"]
 [ext_resource type="Script" uid="uid://dgetb8fj0gbeu" path="res://fillory/forest/camera/scroll_interaction/ScrollCameraDirector.cs" id="9_scam"]
 [ext_resource type="Script" uid="uid://bsd7tpndmuqka" path="res://fillory/forest/scroll/ScrollKeeper.cs" id="9_scrl"]
-[ext_resource type="Script" path="res://fillory/forest/scroll/ScrollsInstaller.cs" id="9_sins"]
-[ext_resource type="Script" path="res://fillory/forest/scroll/ScrollPlanter.cs" id="9_spla"]
 [ext_resource type="PackedScene" uid="uid://d0b8f2q3myswe" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.tscn" id="9_scrp"]
+[ext_resource type="Script" uid="uid://5ld5mllv2clx" path="res://fillory/forest/scroll/ScrollsInstaller.cs" id="9_sins"]
+[ext_resource type="Script" uid="uid://bi16t8cs4e737" path="res://fillory/forest/scroll/planting/ScrollPlanter.cs" id="9_spla"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
 [ext_resource type="FontFile" uid="uid://b77j6rf8cw0ao" path="res://earth/fonts/typographer_mediengestaltung/Medici_Text.ttf" id="11_e3por"]
 
@@ -62,7 +62,7 @@ Planter = NodePath("scroll_planter")
 script = ExtResource("9_scrl")
 ScrollScene = ExtResource("9_scrp")
 
-[node name="scroll_planter" type="Node" parent="scrolls"]
+[node name="scroll_planter" type="Node" parent="scrolls" unique_id=515350681]
 script = ExtResource("9_spla")
 GhostScene = ExtResource("9_ghst")
 
@@ -92,12 +92,12 @@ PlayerStartingPosition = Vector3(0, 1, 0)
 
 [node name="startup_progress_display" type="Control" parent="startup" unique_id=2113065571 node_paths=PackedStringArray("StepsContainer")]
 layout_mode = 3
-mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("5_ccn50")
 StepsContainer = NodePath("steps_cleared_container")
 TimeCol = Color(0.9137255, 0.627451, 0.5529412, 1)
@@ -119,9 +119,9 @@ texture = ExtResource("6_ng7ke")
 
 [node name="steps_cleared_container" type="VBoxContainer" parent="startup/startup_progress_display" unique_id=1164115088]
 layout_mode = 1
-mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2

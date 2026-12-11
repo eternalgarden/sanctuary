@@ -46,6 +46,9 @@ public partial class ScrollKeeper : Node
         // an open notebook, then asks the notebook for its placed notes. "Ready"
         // only means placed; browsers load lazily later. Both inputs are [HasState], so this
         // works whichever arrives first.
+        // Future:
+        // This will be changing as at some point we obviously won't be spawning all notes existing
+        // in the notebook at once.
         Q += rzeka.Loom<FilloryLoadState, NotebookOpened, StartupStepReached>(
             this,
             (states, opened) =>
@@ -59,8 +62,6 @@ public partial class ScrollKeeper : Node
                             new PlacedNotesRequest().WithCircumstances(t.Item2)
                         )
                     )
-                    // An Ask's response isn't stamped automatically (only the Loom's own
-                    // inputs are), so it's stamped here.
                     .Select(placed =>
                         (
                             SpawnAll(placed) is string problem

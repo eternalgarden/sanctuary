@@ -197,6 +197,18 @@ public partial class Scroll : Node3D
     // _Input, not _UnhandledInput: while editing, the scroll gets every event first. Each one
     // it acts on is marked handled at once, because ending editing changes the mode during
     // this same event and the next listener would otherwise see Freewalk (input_module.md).
+    //
+    // TODO: the page's clipboard (Chromium's own, in-memory, it runs headless) and the
+    // system's (Godot's DisplayServer) are entirely separate, so copy/paste only works
+    // within the page. Bridging them means syncing both directions; doing only one would
+    // break in-page copy/paste. Leads, unverified:
+    // - page -> system: on Ctrl+C/X, eval `window.sendIpcMessage(getSelection().toString())`
+    //   and ClipboardSet from the CefTexture2D `ipc_message` signal. Top-level eval can't
+    //   see a selection inside a cross-origin iframe, so that likely needs a preload
+    //   script hooking `copy` in every frame.
+    // - system -> page: once the above keeps the system clipboard current, Ctrl+V can
+    //   always paste it via CefTexture2D `ime_commit_text` (presumably CEF's
+    //   ImeCommitText, which types into the focused field of any frame).
     public override void _Input(InputEvent @event)
     {
         // A higher lease (a menu, the console) can take over without editing ending.

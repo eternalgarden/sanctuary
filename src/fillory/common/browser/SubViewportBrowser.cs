@@ -97,6 +97,9 @@ public partial class SubViewportBrowser : SubViewport, IBrowser
     public void Eval(string code) => _browser?.Call("eval", code);
 
     // Viewport already has a PushInput, hence the different name.
+    // Fallback if a SubViewport ever can't deliver something: gdcef also takes input on the
+    // texture itself (CefTexture2D forward_mouse_button_event / forward_mouse_motion_event /
+    // forward_key_event, positions in browser pixels), see git history of PlaneMeshGdcef.
     public void ForwardInput(InputEvent atPixel) => PushInput(atPixel, true);
 
     // Focus inside this SubViewport only: it doesn't take focus from the game's own UI.

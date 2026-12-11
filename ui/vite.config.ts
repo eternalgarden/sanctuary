@@ -15,7 +15,7 @@ export default defineConfig({
     // from importing the build's fonts and images as resources
     publicDir: resolve(__dirname, "public"),
 
-    // debug runs of the game pick this up automatically, see PlaneMeshGdcef.cs
+    // debug runs of the game pick this up automatically, see UiPages.cs
     server: {
         host: "127.0.0.1",
         port: 9001,
