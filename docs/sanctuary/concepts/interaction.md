@@ -10,6 +10,10 @@
 	- also:
 		- `Actions` (default Use)
 		- `Range` (default 3 m)
+		- `Kind` is what gets passed in `Blood.Interaction.Interacted` matter
+			- kind is a string because an enum would block potential modded new interaction kinds
+		- `Id` is used when you need to identify between interactable objects of the same type
+			- ie. `Forest.Scrolls.ScrollKeeper` assigns it to every scroll it spawns
 - 3.(*optional*) for a self-contained reaction (a door opening, `InteractionHop`): 
 	- connect the `Interactable`'s `Used` signal to it in the Node panel » Signals
 	- *things that involve other systems (ie. scrolls) don't use the signal*: their forest reacts to `Interacted` matter filtered on its kind
