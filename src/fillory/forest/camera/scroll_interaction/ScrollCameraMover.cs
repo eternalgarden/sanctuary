@@ -5,61 +5,69 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-namespace Sanctuary.Forest.Camera.ScrollInteraction;
+namespace Sanctuary.Forest.Camera;
 
+// Blends a second, "focus" camera between the player's camera and a note. The player's
+// camera is never moved: blending in starts the focus camera exactly on top of it, and
+// blending out ends on it and makes it current again.
 public sealed class ScrollCameraMover
 {
-    readonly Camera3D _worldCamera;
     readonly Camera3D _focusCamera;
     readonly Node _host; // Todo: we need this for createtween, later replace with di
-    Tween _activeTween;
+    Camera3D? _worldCamera;
+    Tween? _activeTween;
 
-    public ScrollCameraMover(Camera3D world, Camera3D focus, Node host)
+    public ScrollCameraMover(Camera3D focus, Node host)
     {
-        _worldCamera = world;
         _focusCamera = focus;
         _host = host;
     }
 
-    public void BlendToNote(Transform3D target, CameraBlendSettings s)
+    // world: the camera that's current now (the player's), the one blended back to later.
+    public void BlendToNote(Camera3D world, Transform3D target, CameraBlendSettings s)
     {
         KillActive();
+        // A blend-in during a blend-out starts from where the focus camera is now.
+        // Otherwise, overlap the focus camera perfectly on top of the world camera.
+        if (!_focusCamera.Current)
+        {
+            _worldCamera = world;
+            _focusCamera.GlobalTransform = world.GlobalTransform;
+            _focusCamera.Fov = world.Fov;
+            _focusCamera.Near = world.Near;
+            _focusCamera.Far = world.Far;
+            _focusCamera.MakeCurrent();
+        }
 
-        // Overlap focus cameray perfectly on top of the world camera.
-        _focusCamera.GlobalTransform = _worldCamera.GlobalTransform;
-        _focusCamera.Fov = _worldCamera.Fov;
-        _focusCamera.Near = _worldCamera.Near;
-        _focusCamera.Far = _worldCamera.Far;
-        _focusCamera.MakeCurrent();
-
-        Blend(_focusCamera.GlobalTransform, target, s.BlendInSeconds, s, onDone: null);
+        Transform3D from = _focusCamera.GlobalTransform;
+        Blend(() => from, () => target, s.BlendInSeconds, s, onDone: null);
     }
 
     public void BlendBackToPlayer(CameraBlendSettings s)
     {
+        Camera3D? world = _worldCamera;
+        if (world is null || !GodotObject.IsInstanceValid(world))
+            return;
+
         KillActive();
-        Blend(
-            _focusCamera.GlobalTransform,
-            _worldCamera.GlobalTransform,
-            s.BlendOutSeconds,
-            s,
-            onDone: _worldCamera.MakeCurrent
-        );
+        Transform3D from = _focusCamera.GlobalTransform;
+        // Read live: the player can move and look again as soon as editing ends.
+        Blend(() => from, () => world.GlobalTransform, s.BlendOutSeconds, s, onDone: world.MakeCurrent);
     }
 
     void KillActive()
     {
         if (GodotObject.IsInstanceValid(_activeTween))
-            _activeTween.Kill();
+            _activeTween!.Kill();
         _activeTween = null;
     }
 
     void Blend(
-        Transform3D from,
-        Transform3D to,
+        Func<Transform3D> from,
+        Func<Transform3D> to,
         float seconds,
         CameraBlendSettings s,
-        Action onDone
+        Action? onDone
     )
     {
         _activeTween = _host.CreateTween();
@@ -69,7 +77,7 @@ public sealed class ScrollCameraMover
         // camera arcs cleanly instead of skewing the way a componentwise basis tween
         // would.
         _activeTween.TweenMethod(
-            Callable.From<float>(t => _focusCamera.GlobalTransform = from.InterpolateWith(to, t)),
+            Callable.From<float>(t => _focusCamera.GlobalTransform = from().InterpolateWith(to(), t)),
             0.0f,
             1.0f,
             seconds

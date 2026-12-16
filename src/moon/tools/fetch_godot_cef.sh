@@ -27,8 +27,8 @@
 set -euo pipefail
 
 # The two to change on update
-VERSION="v1.17.0"
-SHA256="c96e64d85b5bcfe135595e6ce2a5ab4df77e55a1e0c45ad16b61b1580899b314"
+VERSION="v2.1.3"
+SHA256="a966363e0835e727ffae182a222d577b42057db41368a7b82cf618d1cd47eb4e"
 
 ZIP_NAME="godot_cef-${VERSION}.zip"
 URL="https://github.com/dsh0416/godot-cef/releases/download/${VERSION}/${ZIP_NAME}"

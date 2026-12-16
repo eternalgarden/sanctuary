@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sandbox/research_gdcef/BrowserBudgetSpike.cs" id="1_spike"]
+
+[node name="BrowserBudgetSpike" type="Node3D" node_paths=PackedStringArray("Hud")]
+script = ExtResource("1_spike")
+Hud = NodePath("hud/status")
+
+[node name="camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 7)
+current = true
+fov = 50.0
+
+[node name="hud" type="CanvasLayer" parent="."]
+
+[node name="status" type="Label" parent="hud"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 816.0
+offset_bottom = 136.0
+text = "spike starting…"

@@ -7,11 +7,10 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 using System;
 using System.Reactive.Disposables;
-using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Startup;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.Startup;
 
@@ -70,7 +69,8 @@ public partial class StartupProcess : Node
                         x.loadInfo.WithStep(
                             x.stepStatus.StartupStep,
                             x.stepStatus.WasSuccessful ? StepState.Cleared : StepState.Failed,
-                            x.stepStatus.Reason
+                            x.stepStatus.Reason,
+                            x.stepStatus.Details
                         )
                     ))
         );

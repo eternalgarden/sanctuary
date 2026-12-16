@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://blypcxyltn3k6"]
+
+[ext_resource type="Texture2D" uid="uid://bgc5rl13dopuj" path="res://addons/proton_scatter/demos/assets/textures/sky_2.png" id="1_abbaw"]
+[ext_resource type="PackedScene" uid="uid://b4ms3tlly622r" path="res://earth/models/levels/psx_temple_island/psx_temple_rework.blend" id="2_ei3fy"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_md4hw"]
+panorama = ExtResource("1_abbaw")
+
+[sub_resource type="Sky" id="Sky_i36mh"]
+sky_material = SubResource("PanoramaSkyMaterial_md4hw")
+
+[sub_resource type="Environment" id="Environment_48qbq"]
+background_mode = 1
+sky = SubResource("Sky_i36mh")
+sdfgi_enabled = true
+volumetric_fog_anisotropy = 0.43
+
+[node name="PsxTempleExperiments" type="Node3D" unique_id=1031027835]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=754676740]
+environment = SubResource("Environment_48qbq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2129059833]
+transform = Transform3D(-0.9999991, 0, -0.0013674814, 0, 1, 0, 0.0013674814, 0, -0.9999991, -11.843408, 34.40489, -62.84014)
+light_indirect_energy = 10.784
+shadow_enabled = true
+
+[node name="psx_temple_rework" parent="." unique_id=1728517511 instance=ExtResource("2_ei3fy")]
+
+[editable path="psx_temple_rework"]

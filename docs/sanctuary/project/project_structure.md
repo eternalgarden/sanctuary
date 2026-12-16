@@ -60,8 +60,15 @@
 		- utility `Sanctuary.Common.Utility`
 - editor `Sanctuary.Editor`
 - forest `Sanctuary.Forest` (see [[#component structure]])
+	- a forest is many independent things sharing a single environment, each component is a tree, they communicate through a shared root system which takes its nutrients from water, this is `rzeka`
 	- **allowed to reference**: `common, fairies and matter, never each other`
-	- a forest is many independent things sharing a single environment, each component is a tree, they communicate through a shared root system which takes its nutrients from water, this is `rzeka`* 
+	- **one namespace per forest**: `Sanctuary.Forest.<Forest>` for every file, whatever 
+		- ie. `fillory/forest/input_arbiter/…` » `Sanctuary.Forest.InputArbiter`
+		- this means no nested namespaces like `.InputArbiter.Settings`
+			- it is okay because no one else is supposed to access another forest directly, communication goes through the river
+			- this way seeing any `Sanctuary.Forest` in a `using` (or a qualified name) in fillory shows explicitly a breach of this rule
+			- we lose the readibility of "which corner of the forest does this file use", but forests are meant to be kept small, so this is acceptable
+		- checked by `tests/Sanctuary.Tests/ForestNamespaceTests.cs`
 	- example contents:
 		- portals `Sanctuary.Forest.Portals
 		- inventory `Sanctuary.Forest.Inventory`
@@ -83,8 +90,18 @@
 		- player `Sanctuary.Fairies.Player`
 			- exposing: `IPlayerLocatorFairy`
 - blood `Sanctuary.Blood`
-	- subdirectories are flattened, rzeka's *matter* is the bloodsystem of the entire organism, hence *blood*
-	- holds matter and the plain data it carries (records, enums, pure reducers like `FilloryLoadInfo.WithStep`). No helpers that act on the river; those go to `common`.
+	- rzeka's *matter* is the bloodsystem of the entire organism, hence *blood*
+	- **allowed to reference**: `common and other blood`. 
+		- never `forest or fairies`: 
+			- matter is the contract between them, so it can't lean on either side
+		- from `common`: 
+			- only plain data (enums, records like `InteractionActions`, `ScrollFrame`), never services
+		- from `blood`:
+			- acyclically
+	- subdirectories of fairies and forest are flattened in `blood`
+	- holds matter and the plain data it carries 
+		- records, enums, pure reducers like `FilloryLoadInfo.WithStep`
+		- no helpers that act on the river – those go to `common`
 	- examples:
 		- portals `Sanctuary.Blood.Portals`
 		- data `Sanctuary.Blood.Data`

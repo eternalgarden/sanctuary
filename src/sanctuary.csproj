@@ -5,24 +5,28 @@
     <RootNamespace>Sanctuary</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
-  </PropertyGroup>
+    <!-- Namespace does not match folder structure (IDE0130) -->
+    <!-- Naming rule violation: These words must begin with upper case characters: rzeka [IDE1006] -->
+    <NoWarn>$(NoWarn);IDE0130;IDE1006</NoWarn>
+ </PropertyGroup>
   <!-- Global usings -->
   <ItemGroup>
     <Using Include="Godot" />
     <Using Include="Godot.GD" Static="true" />
     <!-- call Print() etc. directly -->
     <Using Include="Rzeka" />
+    <Using Include="System.Reactive.Linq" />
   </ItemGroup>
   <!-- Packages -->
   <ItemGroup>
-    <PackageReference Include="EternalGarden.Rzeka" Version="1.2.2" />
+    <PackageReference Include="EternalGarden.Rzeka" Version="1.2.4" />
     <PackageReference Include="Fleck" Version="1.2.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.7" />
     <PackageReference Include="System.Reactive" Version="6.1.0" />
   </ItemGroup>
   <!-- Dev-only: editor and debug exports (pair with #if DEBUG in code) -->
   <ItemGroup Condition="'$(Configuration)' != 'ExportRelease'">
-    <PackageReference Include="EternalGarden.Rzeka.Dev" Version="1.2.2" />
+    <PackageReference Include="EternalGarden.Rzeka.Dev" Version="1.2.4" />
   </ItemGroup>
   <!-- Release exports: leave sandbox code out -->
   <ItemGroup Condition="'$(Configuration)' == 'ExportRelease'">

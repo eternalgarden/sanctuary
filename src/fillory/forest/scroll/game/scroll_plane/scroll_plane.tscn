@@ -2,8 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://c0s65x3lpkvop" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.fbx" id="1_vy6lo"]
 [ext_resource type="Material" uid="uid://b737effldetf7" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane_mat.tres" id="2_ih3e5"]
+[ext_resource type="Script" uid="uid://du5t0l7lg7vl5" path="res://fillory/forest/scroll/Scroll.cs" id="3_scroll"]
+[ext_resource type="Resource" uid="uid://2iuoolhdq3jj" path="res://fillory/forest/scroll/game/ScrollDisplaySettings.tres" id="4_disp"]
 
-[node name="mesh_scroll" unique_id=910502028 instance=ExtResource("1_vy6lo")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_scroll"]
+size = Vector3(0.625, 1, 0.02)
+
+[node name="scroll" unique_id=910502028 instance=ExtResource("1_vy6lo")]
+script = ExtResource("3_scroll")
+DisplaySettings = ExtResource("4_disp")
 
 [node name="scroll+door+mesh" parent="." index="0" unique_id=152791018]
 surface_material_override/0 = ExtResource("2_ih3e5")
+
+[node name="interaction_body" type="StaticBody3D" parent="scroll+door+mesh" index="0" unique_id=467005827]
+collision_layer = 16
+collision_mask = 0
+
+[node name="shape" type="CollisionShape3D" parent="scroll+door+mesh/interaction_body" index="0" unique_id=1514468400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_scroll")

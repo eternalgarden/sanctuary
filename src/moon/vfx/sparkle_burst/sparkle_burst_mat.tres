@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d18veqdok2s3l"]
+
+[ext_resource type="Texture2D" uid="uid://vs0lsk0a8041" path="res://earth/textures/collections/opengameart/star_by_jeffshee/star_by_jeffshee_desat.png" id="1_evlgv"]
+
+[resource]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_evlgv")
+billboard_mode = 1

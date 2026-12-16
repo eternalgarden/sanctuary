@@ -6,7 +6,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 */
 
 using Microsoft.Extensions.DependencyInjection;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 using Sanctuary.Common.Injection;
 
 namespace Sanctuary.Sandbox.InjectionDemo;

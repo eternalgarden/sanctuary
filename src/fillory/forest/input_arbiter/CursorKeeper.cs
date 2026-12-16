@@ -5,11 +5,10 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
-using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Input;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.InputArbiter;
 

@@ -15,7 +15,7 @@ export default defineConfig({
     // from importing the build's fonts and images as resources
     publicDir: resolve(__dirname, "public"),
 
-    // debug runs of the game pick this up automatically, see PlaneMeshGdcef.cs
+    // debug runs of the game pick this up automatically, see UiPages.cs
     server: {
         host: "127.0.0.1",
         port: 9001,
@@ -32,7 +32,7 @@ export default defineConfig({
             input: {
                 note: resolve(__dirname, "src/components/note/note.html"),
                 // Neo: not migrated yet, only the note is wired into Godot
-                // eris: resolve(__dirname, "src/eris/eris.html"),
+                // Eris lives in the rzeka repo (rzeka/ui), not here.
                 // editorFairy: resolve(__dirname, "src/components/editor-fairy/editor-fairy.html"),
                 // gbob: resolve(__dirname, "src/components/gbob/gbob.html"),
                 // fullscreenViewer: resolve(__dirname, "src/components/fullscreenViewer/fullscreenViewer.html"),

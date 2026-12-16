@@ -8,11 +8,10 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using System.Reactive.Linq;
 using Godot;
 using Rzeka;
 using Sanctuary.Blood.Input;
-using Sanctuary.Forest.Autoloads;
+using Sanctuary.Common.Reactive;
 
 namespace Sanctuary.Forest.InputArbiter;
 
@@ -29,6 +28,7 @@ public partial class InputArbiter : Node
     [
         InputMode.UI,
         InputMode.Scrolls,
+        InputMode.Planter,
         InputMode.Freewalk,
         InputMode.Disabled,
     ];
