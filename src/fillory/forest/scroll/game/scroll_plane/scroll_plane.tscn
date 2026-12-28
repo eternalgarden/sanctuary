@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://2iuoolhdq3jj" path="res://fillory/forest/scroll/game/ScrollDisplaySettings.tres" id="4_disp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_scroll"]
-size = Vector3(0.625, 1, 0.02)
+size = Vector3(1.40625, 2.25, 0.02)
 
 [node name="scroll" unique_id=910502028 instance=ExtResource("1_vy6lo")]
 script = ExtResource("3_scroll")
@@ -20,5 +20,5 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="shape" type="CollisionShape3D" parent="scroll+door+mesh/interaction_body" index="0" unique_id=1514468400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
 shape = SubResource("BoxShape3D_scroll")

@@ -26,6 +26,9 @@ public partial class ScrollKeeper : Node
     // The Interactable kind this forest reacts to.
     public const string ScrollKind = "scroll";
 
+    // How far a scroll floats above the ground, in metres.
+    const float GroundOffset = 0.15f;
+
     [Export]
     public PackedScene? ScrollScene { get; set; }
 
@@ -107,6 +110,12 @@ public partial class ScrollKeeper : Node
     public bool TryGet(string id, [NotNullWhen(true)] out Scroll? scroll) =>
         _scrolls.TryGetValue(id, out scroll) && IsInstanceValid(scroll);
 
+    // Where a scroll with this Placement stands; ScrollPlanter uses it for its ghost and for
+    // moving. The Placement itself stays on the ground, so changing GroundOffset moves every
+    // note, including saved ones.
+    public static Transform3D StandAt(Placement placement) =>
+        new(new Basis(placement.Rotation), placement.Position + Vector3.Up * GroundOffset);
+
     // Also used by ScrollPlanting for a freshly planted note.
     public void Spawn(Note note)
     {
@@ -117,7 +126,7 @@ public partial class ScrollKeeper : Node
         // scroll_3f2a91c4, the start of the id Eris and the Interactable show.
         scroll.Name = $"scroll_{note.Id.ToString()[..8]}";
         // Before AddChild, so the scroll is already in place when its _Ready runs.
-        scroll.Transform = new Transform3D(new Basis(placement.Rotation), placement.Position);
+        scroll.Transform = StandAt(placement);
         _placed.AddChild(scroll);
 
         string id = note.Id.ToString();

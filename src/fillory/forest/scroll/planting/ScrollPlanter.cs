@@ -161,12 +161,12 @@ public partial class ScrollPlanter : Node
         {
             _ghost.Visible = _target is not null;
             if (_target is Placement p)
-                _ghost.GlobalTransform = ToTransform(p);
+                _ghost.GlobalTransform = ScrollKeeper.StandAt(p);
         }
         // A moved node stays where it last was while there's no ground to aim at.
         else if (_moving is not null && _target is Placement p)
         {
-            _moving.GlobalTransform = ToTransform(p);
+            _moving.GlobalTransform = ScrollKeeper.StandAt(p);
         }
     }
 
@@ -306,8 +306,6 @@ public partial class ScrollPlanter : Node
         Basis facing = Basis.LookingAt(flat.Normalized(), Vector3.Up);
         return new Placement(hit["position"].AsVector3(), facing.GetRotationQuaternion());
     }
-
-    static Transform3D ToTransform(Placement p) => new(new Basis(p.Rotation), p.Position);
 
     static void MakeGhostly(Node3D ghost)
     {
