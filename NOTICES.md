@@ -228,6 +228,21 @@ List of textures from ambient.cg:
 - **Changes:** 
     - Removed unused textures.
 
+#### blended_textures_of_dirt_and_grass
+- **Filename:** grass (src/earth/textures/grass, "Grass 12" to "Grass 38")
+- **Author:** [LuminousDragonGames](https://opengameart.org/users/luminousdragongames)
+- **Source:** https://opengameart.org/content/blended-textures-of-dirt-and-grass ("Blended textures of dirt and grass.")
+- **License:** [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
+- **Changes:** 
+
+#### simple_seamless_tiles_of_dirt_and_sand
+- **Filename:** simple_seamless_tiles_of_dirt_and_sand
+- **Author:** [LuminousDragonGames](https://opengameart.org/users/luminousdragongames)
+- **Source:** https://opengameart.org/content/simple-seamless-tiles-of-dirt-and-sand ("Simple Seamless tiles of dirt and sand.")
+- **License:** [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
+- **Changes:** 
+    - Kept only some of the dirt textures.
+
 ### OpenGameArt - CC BY 3.0
 
 #### star_by_jeffshee
