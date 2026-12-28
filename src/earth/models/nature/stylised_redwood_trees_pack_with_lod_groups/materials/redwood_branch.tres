@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkcqmid51l3fn"]
+
+[ext_resource type="Texture2D" uid="uid://cwptsf8oeyoxc" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/textures/TreeMedium001TreeBranch_baseColor.png" id="1_8ey7u"]
+
+[resource]
+resource_name = "redwood_branch"
+transparency = 2
+alpha_scissor_threshold = 0.9
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_8ey7u")
+emission_enabled = true
+emission_energy_multiplier = 0.12
+emission_texture = ExtResource("1_8ey7u")
+backlight_enabled = true
+backlight = Color(0.7539839, 0.75398386, 0.75398386, 1)
+backlight_texture = ExtResource("1_8ey7u")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dhgbcgcgx6wto"]
+
+[ext_resource type="PackedScene" uid="uid://d3lecj3w6ea2r" path="res://earth/models/nature/free_tree_download.fbx/scene.gltf" id="1_faqyd"]
+
+[node name="free_tree" type="Node3D" unique_id=1645242782]
+
+[node name="Sketchfab_Scene" parent="." unique_id=461358834 instance=ExtResource("1_faqyd")]

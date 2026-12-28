@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmfkxu02abdy0"]
+
+[ext_resource type="Texture2D" uid="uid://bx7tjk8e6iqdp" path="res://earth/models/nature/stylised_redwood_trees_pack_with_lod_groups/textures/TreeMedium001Wood_baseColor.png" id="1_aqrk7"]
+
+[resource]
+resource_name = "redwood_wood"
+cull_mode = 2
+albedo_texture = ExtResource("1_aqrk7")
+metadata/_gltf_primary_texture_coord = 0
