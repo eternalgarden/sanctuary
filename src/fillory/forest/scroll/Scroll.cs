@@ -41,6 +41,7 @@ public partial class Scroll : Node3D
     readonly Subject<ScrollEditingStarted> _started = new();
     readonly Subject<ScrollEditingEnded> _ended = new();
     readonly Subject<NoteChanged> _changed = new();
+    readonly Subject<ScrollEditorToggleRequested> _editorToggled = new();
 
     MeshInstance3D? _mesh;
     IBrowser? _browser;
@@ -56,6 +57,7 @@ public partial class Scroll : Node3D
         Q += rzeka.Strand(this, _started.AsObservable());
         Q += rzeka.Strand(this, _ended.AsObservable());
         Q += rzeka.Strand(this, _changed.AsObservable());
+        Q += rzeka.Strand(this, _editorToggled.AsObservable());
 
         _mesh = this.GetAllNodesOfType<MeshInstance3D>().FirstOrDefault();
         if (_mesh is null)
@@ -105,6 +107,7 @@ public partial class Scroll : Node3D
         _started.Dispose();
         _ended.Dispose();
         _changed.Dispose();
+        _editorToggled.Dispose();
     }
 
     // ───────────────────────────── the note and the page
@@ -130,6 +133,11 @@ public partial class Scroll : Node3D
                 // Only while editing: the page also reports content Godot itself just set.
                 if (_editing is not null && message.StringArg(0) is { } html)
                     OnContentEdited(html);
+                break;
+
+            case "OnEditorToggleRequested":
+                if (_editing is not null)
+                    _editorToggled.OnNext(new ScrollEditorToggleRequested(NoteId));
                 break;
 
             // The rest arrive with the features that need them.
@@ -171,6 +179,7 @@ public partial class Scroll : Node3D
 
         _browser.SetFocused(true);
         _browser.Call(new SetNoteEditable(true));
+        _browser.Call(new ToggleEditorButton(true));
         SetProcessInput(true);
 
         Log("editing");
@@ -184,6 +193,7 @@ public partial class Scroll : Node3D
 
         SetProcessInput(false);
         _browser?.Call(new SetNoteEditable(false));
+        _browser?.Call(new ToggleEditorButton(false));
         _browser?.SetFocused(false);
         _editing.Dispose();
         _editing = null;

@@ -19,5 +19,8 @@ public sealed record SetNoteEditable(bool NoteEditable) : IWebMethod;
 // Replaces the note's content with this HTML (the Body element).
 public sealed record SetNoteContent(string Content) : IWebMethod;
 
+// Shows or hides the note's button that opens the editor UI (scroll_editor forest).
+public sealed record ToggleEditorButton(bool EditorToggle) : IWebMethod;
+
 /* created at 2026-11-11, Wed, 07:23 🌊 */
 /* dreamy guardian ASCII kitty by Felix Lee, found at asciiart.eu 🐱‍👤 */

@@ -12,7 +12,7 @@ import { LinkPressObserver } from "../../common/elements/LinkPressObserver"
 import { ScrollThemePicker } from "./ScrollThemerPicker"
 import { plainEditorTheme } from "./../styles/plain-editor-theme"
 import { SET_BASIC_NOTE_INFO, SET_MAGIC_BOX_PATHS } from "../editor-fairy-events"
-import * as moment from "moment"
+import moment from "moment"
 import { FAIRY_BOX_MOVED } from "./Fairy-Box"
 import { disableLinks } from "../../common/functions/disableLinksInDocument"
 import { windcss } from "../../common/styles/wind"
@@ -129,7 +129,7 @@ const template = html<EditorFairyRealm>`
                 <div>
                     <ul>
                         <li>
-                            Filename: <code>${x => x.noteFilename}.html</code>
+                            Filename: <code>${x => x.noteFilename ? `${x.noteFilename}.html` : "not saved yet"}</code>
                         </li>
                         <li>
                             Created at: <code>${x => x.noteCreationDate}</code>
@@ -279,7 +279,8 @@ export class EditorFairyRealm extends FASTElement {
     rightContainer: HTMLDivElement
     scrollThemePicker: ScrollThemePicker
 
-    @observable noteFilename: string
+    /* without .html; null until the note is saved for the first time */
+    @observable noteFilename: string | null = null
     @observable noteCreationDate: string
     @observable isDeleteWindowVisible: boolean = false
     @observable isMagicBoxWindowVisible: boolean = false

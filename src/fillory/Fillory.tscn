@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://d0b8f2q3myswe" path="res://fillory/forest/scroll/game/scroll_plane/scroll_plane.tscn" id="9_scrp"]
 [ext_resource type="Script" uid="uid://5ld5mllv2clx" path="res://fillory/forest/scroll/ScrollsInstaller.cs" id="9_sins"]
 [ext_resource type="Script" uid="uid://bi16t8cs4e737" path="res://fillory/forest/scroll/planting/ScrollPlanter.cs" id="9_spla"]
+[ext_resource type="Script" path="res://fillory/forest/scroll_editor/ScrollEditor.cs" id="9_sedt"]
 [ext_resource type="FontFile" uid="uid://bnwo2faqkamxi" path="res://earth/fonts/maple_mono/MapleMono-Regular.otf" id="10_ks744"]
 [ext_resource type="FontFile" uid="uid://b77j6rf8cw0ao" path="res://earth/fonts/typographer_mediengestaltung/Medici_Text.ttf" id="11_e3por"]
 
@@ -65,6 +66,9 @@ ScrollScene = ExtResource("9_scrp")
 [node name="scroll_planter" type="Node" parent="scrolls" unique_id=515350681]
 script = ExtResource("9_spla")
 GhostScene = ExtResource("9_ghst")
+
+[node name="scroll_editor" type="CanvasLayer" parent="."]
+script = ExtResource("9_sedt")
 
 [node name="camera" type="Node" parent="." unique_id=2105671700]
 

@@ -20,7 +20,7 @@ export function loadTestDataIfInDebugMode_editorFairy() {
         }
 
         if (href.includes("#local")) {
-            let data = JSON.parse(testData).data
+            const data = testData.data
 
             for (let index = 0; index < data.length; index++) {
                 const element = data[index]

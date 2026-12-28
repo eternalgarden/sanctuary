@@ -87,6 +87,10 @@ public partial class NotebookKeeper : Node
             this,
             requests => requests.Select(AnswerPlacedNotes)
         );
+        Q += rzeka.Shuttle<NoteDetailsRequest, NoteDetailsResponse>(
+            this,
+            requests => requests.Select(AnswerNoteDetails)
+        );
 
         rzeka.Pluck(this, new NotebookOpened(notebook.Info.Name).WithCircumstances(because));
 
@@ -159,6 +163,18 @@ public partial class NotebookKeeper : Node
         List<Note> notes = [.. _notes.Values.Select(f => f.Note).OrderBy(n => n.CreatedAt)];
         List<Note> placed = [.. notes.Where(n => n.Get<Placement>() is not null)];
         return new PlacedNotesResponse(request, [.. placed], notes.Count - placed.Count);
+    }
+
+    NoteDetailsResponse AnswerNoteDetails(NoteDetailsRequest request)
+    {
+        if (!_notes.TryGetValue(request.NoteId, out NoteFile? file))
+            return new NoteDetailsResponse(request);
+        string? path = _paths.GetValueOrDefault(request.NoteId);
+        return new NoteDetailsResponse(
+            request,
+            file.Note.CreatedAt,
+            Path.GetFileNameWithoutExtension(path)
+        );
     }
 
     // Only remembered here; the file is written later (see Save).

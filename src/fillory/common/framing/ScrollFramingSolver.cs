@@ -14,14 +14,17 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
 
 namespace Sanctuary.Common.Framing;
 
-// Two separate concerns with different lifetimes, kept as two methods:
+// Three separate concerns with different lifetimes, one method each:
 //  - SolveCefSize: computed ONCE, when the scroll builds its browser (it's built at this
 //    size and never resized — a live software-OSR resize crashes CEF). Depends on the note
 //    aspect, the screen fill and the viewport height.
 //  - SolvePose: recomputed EACH time a note is focused. Depends on the note transform,
 //    the camera fov and the screen fill.
+//  - SolveScreenRect: where the note ends up on screen in that pose, for UI laid out around
+//    it. Recomputed when the window's aspect changes.
 // The screen fill is the only shared input; it rides in the ScrollFrame, so the scroll (which
-// sized its browser for it) and the camera (which frames it) can't disagree. Both keep
+// sized its browser for it), the camera (which frames it) and the editor UI (which sits
+// around it) can't disagree. All keep
 // perspective (no ortho/dolly): a screen-parallel plane has constant depth, so it projects
 // with uniform scale and is pixel-perfect once the browser resolution matches its on-screen
 // size.
@@ -56,6 +59,19 @@ public static class ScrollFramingSolver
         int cefH = Mathf.RoundToInt(frame.ScreenFill * viewportHeightPx);
         int cefW = Mathf.RoundToInt(cefH * aspect);
         return new Vector2I(cefW, cefH);
+    }
+
+    // The note's rectangle on screen once SolvePose's pose is reached, as fractions of the
+    // screen from its top left (0..1; X goes outside that when the window is narrower than
+    // the note). Source measured this by projecting the mesh's vertices after the camera
+    // arrived; here the pose always centres the note at a known height, so it's known up front.
+    public static Rect2 SolveScreenRect(ScrollFrame frame, Vector2 viewport)
+    {
+        float noteAspect = frame.Size.X / frame.Size.Y;
+        float viewportAspect = viewport.X / viewport.Y;
+
+        Vector2 size = new(frame.ScreenFill * noteAspect / viewportAspect, frame.ScreenFill);
+        return new Rect2((Vector2.One - size) / 2, size);
     }
 }
 
