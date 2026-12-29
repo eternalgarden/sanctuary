@@ -30,7 +30,8 @@ public static class EditorPage
 
     public static string PreloadScript() => UiPages.PreloadShim(PageCallbacks);
 
-    // OnTransparencyRectanglesChanged's argument: the page's visible parts, in page pixels.
+    // OnTransparencyRectanglesChanged's argument: the page's boxes with a margin around them,
+    // already scaled from CSS pixels to browser pixels.
     public static Rect2[] ReadRects(PageMessage message)
     {
         if (message.Args.ValueKind != JsonValueKind.Array || message.Args.GetArrayLength() == 0)
@@ -59,6 +60,9 @@ public sealed record SetEditorPositioning(float Left, float Top, float Right, fl
 
 // FileName without .html, null for a note never saved. CreationDate in Unix seconds.
 public sealed record SetBasicNoteInfo(string? FileName, long CreationDate) : IWebMethod;
+
+// Which theme the picker shows as the note's.
+public sealed record SetSelectedNoteTheme(string Name, bool IsCustom) : IWebMethod;
 
 /* created at 2026-12-28, Mon, 21:04 🌊 */
 /* dreamy guardian ASCII kitty by Felix Lee, found at asciiart.eu 🐱‍👤 */

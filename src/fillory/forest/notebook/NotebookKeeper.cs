@@ -173,7 +173,8 @@ public partial class NotebookKeeper : Node
         return new NoteDetailsResponse(
             request,
             file.Note.CreatedAt,
-            Path.GetFileNameWithoutExtension(path)
+            Path.GetFileNameWithoutExtension(path),
+            file.Note.Get<ThemeRef>()
         );
     }
 

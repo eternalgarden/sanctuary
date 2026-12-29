@@ -318,7 +318,10 @@ export class ScrollThemePicker extends FASTElement {
                 map(next => next as CustomEvent),
                 map(e => e.detail as { name: string; isCustom: boolean }),
                 map(next => {
-        this.selectedTheme = this.customThemes[0]
+                    // Part of the hack below. Without custom themes this would select
+                    // undefined, which the template can't render.
+                    if (this.customThemes.length > 0)
+                        this.selectedTheme = this.customThemes[0]
 
                     const themeDescriptor: NoteThemeDescriptor | undefined =
                         next.isCustom
@@ -340,7 +343,13 @@ export class ScrollThemePicker extends FASTElement {
                 // hack: delay just because on windows chromium version the custom theme buttons
                 // dont work if they dont get time to render first for a moment
                 // 500ms was not enough
-                setTimeout(() => this.selectedTheme = theme, 1500);
+                // TODO verify once Neo has custom themes: this was for Source's older Chromium
+                // and may not be needed with Godot CEF. Test on Windows; if the buttons work
+                // without it, remove this delay and the customThemes[0] selection above (and
+                // see whether custom themes still have to be listed first in the template).
+                if (this.customThemes.length > 0)
+                    setTimeout(() => this.selectedTheme = theme, 1500)
+                else this.selectedTheme = theme
             })
     }
 

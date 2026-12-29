@@ -297,6 +297,7 @@ export class EditorFairyRealm extends FASTElement {
     magicBoxPathsSubscription: Subscription
     fairyBoxMovedSubscription: Subscription
     linkPressObserver: LinkPressObserver
+    boxResizeObserver: ResizeObserver
 
     connectedCallback(): void {
         super.connectedCallback()
@@ -340,6 +341,14 @@ export class EditorFairyRealm extends FASTElement {
             FAIRY_BOX_MOVED
         ).subscribe(_ => window.RefreshTransparencyRectangles())
 
+        /* Boxes grow and shrink with their contents (another theme, a rename message). */
+        this.boxResizeObserver = new ResizeObserver(() =>
+            window.RefreshTransparencyRectangles()
+        )
+        this.shadowRoot!.querySelectorAll("fairy-box").forEach(box =>
+            this.boxResizeObserver.observe(box)
+        )
+
         document.documentElement.style.fontSize = `${window.devicePixelRatio*16}px`;
         // document.documentElement.style.fontSize = `32px`;
     }
@@ -351,6 +360,7 @@ export class EditorFairyRealm extends FASTElement {
         this.magicBoxPathsSubscription.unsubscribe()
         this.fairyBoxMovedSubscription.unsubscribe()
         this.linkPressObserver.dispose()
+        this.boxResizeObserver.disconnect()
     }
 
     onRenameButtonPressed() {

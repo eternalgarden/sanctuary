@@ -2,7 +2,9 @@ import { css } from "@microsoft/fast-element"
 import { Theme } from "../builtin-themes-enum"
 import { NoteThemeDescriptor } from "../note-theme-types"
 // import frame from "./miceAndRabbits.png"
-import frame from "./miceAndRabbitsGray.png"
+// import frame from "./miceAndRabbitsGray.png"
+// (the gray one needs the dark blurred layer, #content::before, back from git)
+import frame from "./miceAndRabbitsUmber.png"
 
 const themeDescription = `
 These might be actually rats, not mice, even better!
@@ -33,22 +35,6 @@ export const ofMiceAndRabbitsThemeStyles = css`
 
     #content {
         padding: 4rem 6rem;
-    }
-
-    /* dark transparent layer between text and background */
-    #content::before {
-        content: "";
-        position: absolute;
-        left: 4vw;
-        top: 2vh;
-        right: 4vw;
-        bottom: 2vh;
-        background-color: #1a1a1a73;
-        backdrop-filter: blur(1px);
-        border-radius: 5px;
-        z-index: -1;
-        box-sizing: content-box;
-        padding: inherit;
     }
 
     #scrollprogress {

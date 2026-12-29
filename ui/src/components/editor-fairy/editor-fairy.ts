@@ -134,12 +134,33 @@ window.OnReloadCustomThemeButtonPressed = (themeName: string) => {
     console.log("Pressed Reload Theme Button")
 }
 
+/* How far around a box a click still counts as the box's, in rem. Covers the gaps between
+   the boxes and up to the note (1rem and a 3px margin), where a near miss would otherwise
+   end note editing. */
+const CLICK_MARGIN_REM = 1.25
+
+/* The page measures in CSS pixels, Godot in the browser's real ones: they differ whenever
+   devicePixelRatio isn't 1. */
+function toClickArea(
+    rect: BrowserTransparencyRectangle
+): BrowserTransparencyRectangle {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const margin = CLICK_MARGIN_REM * rem
+    const scale = window.devicePixelRatio
+
+    const left = (rect.left - margin) * scale
+    const top = (rect.top - margin) * scale
+    const right = (rect.right + margin) * scale
+    const bottom = (rect.bottom + margin) * scale
+    return { left, top, right, bottom, width: right - left, height: bottom - top }
+}
+
 window.RefreshTransparencyRectangles = () => {
-    const rects = collectRects(document)
+    const rects = collectRects(document).map(toClickArea)
     // console.log(`🪶 Refreshed non transparent rectangles, found: ${rects.length}.`)
     if (window.OnTransparencyRectanglesChanged !== undefined) {
         // Emit information on non-transparent rects
-        window.OnTransparencyRectanglesChanged(collectRects(document))
+        window.OnTransparencyRectanglesChanged(rects)
     } else {
         console.log("🪰 OnTransparencyRectanglesChanged is not defined.")
     }

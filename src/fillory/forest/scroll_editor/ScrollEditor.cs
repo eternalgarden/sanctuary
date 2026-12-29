@@ -5,6 +5,7 @@ ZZZzz /,`.-'`'    -.  ;-;;,_
     '---''(_/--'  `-'\_)
 */
 
+using System.Reactive.Subjects;
 using Sanctuary.Blood.Input;
 using Sanctuary.Blood.Notes;
 using Sanctuary.Blood.Scrolls;
@@ -26,6 +27,9 @@ public partial class ScrollEditor : CanvasLayer
     static IRzeka rzeka => Ursprung.Rzeka;
     CollectibleDisposable Q { get; set; } = new();
 
+    // A Strand: listeners keep mana while the editor exists.
+    readonly Subject<ScrollThemePicked> _themePicked = new();
+
     TextureRect _view = null!;
     SubViewportBrowser? _browser;
     bool _loaded;
@@ -36,7 +40,8 @@ public partial class ScrollEditor : CanvasLayer
 
     InputMode _mode = InputMode.Disabled;
 
-    // The page's visible parts in its own pixels; the rest lets the mouse through.
+    // Where the mouse is the page's, in browser pixels: its boxes and a margin around them.
+    // The rest lets the mouse through.
     Rect2[] _panels = [];
 
     // The left button went down on a panel: the mouse is the page's until it's released.
@@ -57,6 +62,8 @@ public partial class ScrollEditor : CanvasLayer
         AddChild(_view);
         _view.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         GetViewport().SizeChanged += PositionPanels;
+
+        Q += rzeka.Strand(this, _themePicked.AsObservable());
 
         // Loaded ahead of the first edit, but after startup has done its heavy work.
         Q += rzeka.Weave<FilloryReady>(
@@ -106,6 +113,7 @@ public partial class ScrollEditor : CanvasLayer
     {
         GetViewport().SizeChanged -= PositionPanels;
         Q.Dispose();
+        _themePicked.Dispose();
     }
 
     void Build()
@@ -189,10 +197,12 @@ public partial class ScrollEditor : CanvasLayer
         }
 
         _details = details;
-        if (_loaded)
-            _browser!.Call(
-                new SetBasicNoteInfo(details.FileName, details.CreatedAt.ToUnixTimeSeconds())
-            );
+        if (!_loaded)
+            return;
+        _browser!.Call(
+            new SetBasicNoteInfo(details.FileName, details.CreatedAt.ToUnixTimeSeconds())
+        );
+        _browser!.Call(new SetSelectedNoteTheme(BuiltinThemes.Resolve(details.Theme), false));
     }
 
     void OnPageMessage(string json)
@@ -215,11 +225,24 @@ public partial class ScrollEditor : CanvasLayer
                 _typing = false;
                 break;
 
-            // Themes, renaming, deleting and opening files come next.
+            case "OnThemeSelectButtonPressed":
+                if (_edited is not null && message.StringArg(0) is { } theme)
+                    PickTheme(theme);
+                break;
+
+            // Custom themes, renaming, deleting and opening files come next.
             default:
                 Log($"page: {message.Name} (not handled yet)");
                 break;
         }
+    }
+
+    void PickTheme(string id)
+    {
+        if (BuiltinThemes.Contains(id))
+            _themePicked.OnNext(new ScrollThemePicked(_edited!.NoteId, new ThemeRef(id)));
+        else
+            Log($"!! '{id}' isn't a built-in theme");
     }
 
     // ───────────────────────────── input while open

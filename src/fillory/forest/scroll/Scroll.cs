@@ -115,6 +115,7 @@ public partial class Scroll : Node3D
     void OnLoaded(string url, int status)
     {
         Log($"loaded {status} {url}");
+        ShowTheme();
         // A note without a Body (new, or only placed) starts empty.
         _browser?.Call(new SetNoteContent(Note.Get<Body>()?.Html ?? ""));
     }
@@ -147,6 +148,18 @@ public partial class Scroll : Node3D
         }
     }
 
+    void ShowTheme() =>
+        _browser?.Call(new SetNoteTheme(BuiltinThemes.Resolve(Note.Get<ThemeRef>())));
+
+    void OnThemePicked(ScrollThemePicked picked)
+    {
+        if (Note.Get<ThemeRef>() == picked.Theme)
+            return;
+        Note = Note.With(picked.Theme);
+        ShowTheme();
+        _changed.OnNext(new NoteChanged(Note).WithCircumstances(picked));
+    }
+
     void OnContentEdited(string html)
     {
         if (Note.Get<Body>()?.Html == html)
@@ -174,6 +187,13 @@ public partial class Scroll : Node3D
                     onNext: s => _mode = s.Current,
                     onError: err => rzeka.Whisper(err)
                 )
+        );
+        editing += rzeka.Weave<ScrollThemePicked>(
+            this,
+            picks =>
+                picks
+                    .Where(p => p.NoteId == NoteId)
+                    .Subscribe(onNext: OnThemePicked, onError: err => rzeka.Whisper(err))
         );
         _editing = editing;
 

@@ -25,14 +25,23 @@ public class NoteDetailsResponse : Response<NoteDetailsRequest>
     // Without the extension. Null until the note is saved for the first time.
     public string? FileName { get; }
 
+    // As stored on the note; null when it has none.
+    public ThemeRef? Theme { get; }
+
     public NoteDetailsResponse(NoteDetailsRequest request)
         : base(request, false) { }
 
-    public NoteDetailsResponse(NoteDetailsRequest request, DateTimeOffset createdAt, string? fileName)
+    public NoteDetailsResponse(
+        NoteDetailsRequest request,
+        DateTimeOffset createdAt,
+        string? fileName,
+        ThemeRef? theme
+    )
         : base(request, true)
     {
         CreatedAt = createdAt;
         FileName = fileName;
+        Theme = theme;
     }
 }
 

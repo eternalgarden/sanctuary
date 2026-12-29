@@ -19,6 +19,9 @@ public sealed record SetNoteEditable(bool NoteEditable) : IWebMethod;
 // Replaces the note's content with this HTML (the Body element).
 public sealed record SetNoteContent(string Content) : IWebMethod;
 
+// Switches to a built-in theme (BuiltinThemes).
+public sealed record SetNoteTheme(string Name) : IWebMethod;
+
 // Shows or hides the note's button that opens the editor UI (scroll_editor forest).
 public sealed record ToggleEditorButton(bool EditorToggle) : IWebMethod;
 
