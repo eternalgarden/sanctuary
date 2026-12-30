@@ -61,6 +61,10 @@ public sealed record SetEditorPositioning(float Left, float Top, float Right, fl
 // FileName without .html, null for a note never saved. CreationDate in Unix seconds.
 public sealed record SetBasicNoteInfo(string? FileName, long CreationDate) : IWebMethod;
 
+// The answer to OnRenameNoteRequested. NewFileName without .html.
+public sealed record SetNoteRenameResult(bool Success, string? NewFileName, string? Error)
+    : IWebMethod;
+
 // Which theme the picker shows as the note's.
 public sealed record SetSelectedNoteTheme(string Name, bool IsCustom) : IWebMethod;
 

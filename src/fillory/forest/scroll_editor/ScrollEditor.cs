@@ -29,6 +29,10 @@ public partial class ScrollEditor : CanvasLayer
 
     // A Strand: listeners keep mana while the editor exists.
     readonly Subject<ScrollThemePicked> _themePicked = new();
+    readonly Subject<NoteFileShowRequested> _fileShown = new();
+
+    // Not published itself: each one becomes an Ask.
+    readonly Subject<RenameNoteRequest> _renames = new();
 
     TextureRect _view = null!;
     SubViewportBrowser? _browser;
@@ -64,6 +68,11 @@ public partial class ScrollEditor : CanvasLayer
         GetViewport().SizeChanged += PositionPanels;
 
         Q += rzeka.Strand(this, _themePicked.AsObservable());
+        Q += rzeka.Strand(this, _fileShown.AsObservable());
+
+        Q += _renames
+            .SelectMany(r => rzeka.Ask<RenameNoteRequest, RenameNoteResponse>(this, r))
+            .Subscribe(onNext: ShowRenamed, onError: err => rzeka.Whisper(err));
 
         // Loaded ahead of the first edit, but after startup has done its heavy work.
         Q += rzeka.Weave<FilloryReady>(
@@ -71,6 +80,7 @@ public partial class ScrollEditor : CanvasLayer
             ready =>
                 ready.Take(1).Subscribe(onNext: _ => Build(), onError: err => rzeka.Whisper(err))
         );
+
         Q += rzeka.Weave<InputModeState>(
             this,
             states =>
@@ -93,10 +103,12 @@ public partial class ScrollEditor : CanvasLayer
                     )
                     .Subscribe(onNext: ShowDetails, onError: err => rzeka.Whisper(err))
         );
+
         Q += rzeka.Weave<ScrollEditingEnded>(
             this,
             ended => ended.Subscribe(onNext: _ => End(), onError: err => rzeka.Whisper(err))
         );
+
         Q += rzeka.Weave<ScrollEditorToggleRequested>(
             this,
             toggles =>
@@ -114,6 +126,8 @@ public partial class ScrollEditor : CanvasLayer
         GetViewport().SizeChanged -= PositionPanels;
         Q.Dispose();
         _themePicked.Dispose();
+        _fileShown.Dispose();
+        _renames.Dispose();
     }
 
     void Build()
@@ -230,7 +244,16 @@ public partial class ScrollEditor : CanvasLayer
                     PickTheme(theme);
                 break;
 
-            // Custom themes, renaming, deleting and opening files come next.
+            case "OnRenameNoteRequested":
+                if (_edited is not null && message.StringArg(0) is { } name)
+                    _renames.OnNext(new RenameNoteRequest(_edited.NoteId, name));
+                break;
+            case "OnOpenFileButtonPressed":
+                if (_edited is not null)
+                    _fileShown.OnNext(new NoteFileShowRequested(_edited.NoteId));
+                break;
+
+            // Custom themes and deleting come next.
             default:
                 Log($"page: {message.Name} (not handled yet)");
                 break;
@@ -243,6 +266,14 @@ public partial class ScrollEditor : CanvasLayer
             _themePicked.OnNext(new ScrollThemePicked(_edited!.NoteId, new ThemeRef(id)));
         else
             Log($"!! '{id}' isn't a built-in theme");
+    }
+
+    void ShowRenamed(RenameNoteResponse response)
+    {
+        if (response.Request.NoteId == _edited?.NoteId)
+            _browser?.Call(
+                new SetNoteRenameResult(response.WasSuccessful, response.FileName, response.Error)
+            );
     }
 
     // ───────────────────────────── input while open

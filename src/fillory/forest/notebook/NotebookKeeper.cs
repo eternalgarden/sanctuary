@@ -77,6 +77,7 @@ public partial class NotebookKeeper : Node
             changes =>
                 changes.Subscribe(onNext: OnNoteChanged, onError: err => rzeka.Whisper(err))
         );
+
         Q += rzeka.Weave<ScrollEditingEnded>(
             this,
             ended => ended.Subscribe(onNext: e => Save(e.NoteId), onError: err => rzeka.Whisper(err))
@@ -87,9 +88,24 @@ public partial class NotebookKeeper : Node
             this,
             requests => requests.Select(AnswerPlacedNotes)
         );
+
         Q += rzeka.Shuttle<NoteDetailsRequest, NoteDetailsResponse>(
             this,
             requests => requests.Select(AnswerNoteDetails)
+        );
+
+        Q += rzeka.Shuttle<RenameNoteRequest, RenameNoteResponse>(
+            this,
+            requests => requests.Select(Rename)
+        );
+
+        Q += rzeka.Weave<NoteFileShowRequested>(
+            this,
+            requests =>
+                requests.Subscribe(
+                    onNext: r => ShowFile(r.NoteId),
+                    onError: err => rzeka.Whisper(err)
+                )
         );
 
         rzeka.Pluck(this, new NotebookOpened(notebook.Info.Name).WithCircumstances(because));
@@ -176,6 +192,48 @@ public partial class NotebookKeeper : Node
             Path.GetFileNameWithoutExtension(path),
             file.Note.Get<ThemeRef>()
         );
+    }
+
+    RenameNoteResponse Rename(RenameNoteRequest request)
+    {
+        if (SavedPath(request.NoteId) is not { } path)
+            return RenameNoteResponse.Failed(request, "The note couldn't be saved.");
+
+        try
+        {
+            Note note = _notes[request.NoteId].Note;
+            string? renamed = NotebookFolder.RenameNote(_root, note, path, request.Name);
+            if (renamed is null)
+                return RenameNoteResponse.Failed(
+                    request,
+                    "This name is already taken, or can't be used."
+                );
+            _paths[request.NoteId] = renamed;
+            Log($"renamed {path} to {renamed}");
+            return RenameNoteResponse.Renamed(request, Path.GetFileNameWithoutExtension(renamed));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            rzeka.Whisper(e);
+            return RenameNoteResponse.Failed(request, "The file couldn't be renamed.");
+        }
+    }
+
+    void ShowFile(NoteId id)
+    {
+        if (SavedPath(id) is not { } path)
+            return;
+        Error error = OS.ShellShowInFileManager(Path.Combine(_root, path), openFolder: false);
+        if (error != Error.Ok)
+            Log($"!! couldn't show {path} in the file manager: {error}");
+    }
+
+    // The note's path, after writing what isn't saved yet: a note planted or edited just now
+    // may have no file, or an old one. Null when there's no such note or saving failed.
+    string? SavedPath(NoteId id)
+    {
+        Save(id);
+        return _paths.GetValueOrDefault(id);
     }
 
     // Only remembered here; the file is written later (see Save).

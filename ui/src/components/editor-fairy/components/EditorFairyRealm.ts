@@ -323,6 +323,9 @@ export class EditorFairyRealm extends FASTElement {
             .subscribe(next => {
                 // console.log("🔮")
                 this.noteFilename = next.fileName
+                /* another note: what was typed or answered for the last one goes away */
+                this.renameFeedback = ''
+                this.renameInput.value = ''
                 this.noteCreationDate = moment
                     .unix(next.creationDate)
                     .format("MMMM Do YYYY, h:mm:ss a")
@@ -392,7 +395,7 @@ export class EditorFairyRealm extends FASTElement {
     private sanitizeSuffix(input: string): string {
         return input
             .replace(/\s+/gu, '_')             // replace any whitespace (spaces, newlines, tabs) with underscore
-            .replace(/[^\p{L}\p{N}_-]/gu, '')  // remove anything not a unicode letter, number, underscore, or hyphen — strips all OS-invalid chars (\ / : * ? " < > | etc.)
+            .replace(/[^\p{L}\p{M}\p{N}_-]/gu, '')  // remove anything not a unicode letter, mark (vowel signs), number, underscore, or hyphen — strips all OS-invalid chars (\ / : * ? " < > | etc.)
             .replace(/^_+|_+$/g, '')           // trim leading and trailing underscores left by the replacements above
     }
 

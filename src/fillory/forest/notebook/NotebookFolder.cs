@@ -136,7 +136,7 @@ public static partial class NotebookFolder
 
     // Writes one note and returns the path it was written to, relative to root.
     // An existing note (path known from Open or an earlier save) keeps its path: filenames are
-    // cosmetic and never change after the first save. A new note (path null) gets
+    // cosmetic and only change through RenameNote. A new note (path null) gets
     // notes/<year>/<yyMMdd>_<first-words>.html, with -2, -3, … on a clash.
     // Atomic: a temp file in the same folder, flushed to disk, then renamed over the target,
     // so a crash leaves either the old note or the new one, never half of one.
@@ -167,6 +167,33 @@ public static partial class NotebookFolder
                 File.Delete(temp);
         }
         return path;
+    }
+
+    // Renames a note's file to <yyMMdd>_<name>.html in the folder it's in, and returns the new
+    // path, relative to root. Null when another file has that name already, or when nothing of
+    // the name can be used; never overwrites.
+    public static string? RenameNote(string root, Note note, string path, string name)
+    {
+        const int maxLength = 80;
+        string safe = Unsafe().Replace(name.Normalize(NormalizationForm.FormC), "_").Trim('_');
+        safe = FirstTextElements(safe, maxLength);
+        if (safe.Length == 0)
+            return null;
+
+        string target = Path.Combine(
+            Path.GetDirectoryName(path)!,
+            $"{note.CreatedAt:yyMMdd}_{safe}.html"
+        );
+        if (target == path)
+            return path;
+
+        // Changing only upper/lowercase: on Windows and macOS the "other" file is this one.
+        bool sameButCase = string.Equals(target, path, StringComparison.OrdinalIgnoreCase);
+        if (!sameButCase && File.Exists(Path.Combine(root, target)))
+            return null;
+
+        File.Move(Path.Combine(root, path), Path.Combine(root, target));
+        return target;
     }
 
     static string NewNotePath(string root, Note note)
@@ -299,6 +326,10 @@ public static partial class NotebookFolder
     // count as a single separator, so the slug never gets a double "__".
     [GeneratedRegex(@"[^\p{L}\p{M}\p{N}]+")]
     private static partial Regex NonWord();
+
+    // Like NonWord, but keeps '_' and '-', which a chosen name may contain.
+    [GeneratedRegex(@"[^\p{L}\p{M}\p{N}_-]+")]
+    private static partial Regex Unsafe();
 
     static NotebookInfo ReadMarker(string root)
     {

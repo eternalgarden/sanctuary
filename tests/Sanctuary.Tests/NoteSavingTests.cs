@@ -111,6 +111,35 @@ public sealed class NoteSavingTests : IDisposable
         Assert.Single(Directory.GetFiles(Path.Combine(_root, "notes"), "*", SearchOption.AllDirectories));
     }
 
+    [Theory]
+    [InlineData("Morskie-Oko_2", "261104_Morskie-Oko_2.html")]
+    [InlineData("  zażółć gęślą  ", "261104_zażółć_gęślą.html")]
+    [InlineData("../../what: is/this?", "261104_what_is_this.html")]
+    public void Renaming_keeps_the_date_and_the_folder(string name, string expected)
+    {
+        NoteFile file = NoteWith("<p>old</p>");
+        string path = NotebookFolder.SaveNote(_root, file, null);
+
+        string? renamed = NotebookFolder.RenameNote(_root, file.Note, path, name);
+
+        Assert.Equal(P("notes", "2026", expected), renamed);
+        Assert.Equal(renamed, NotebookFolder.Open(_root).Paths[file.Note.Id]);
+    }
+
+    [Fact]
+    public void Renaming_never_overwrites_another_note()
+    {
+        NoteFile a = NoteWith("<p>a</p>");
+        NoteFile b = NoteWith("<p>b</p>");
+        string pathA = NotebookFolder.SaveNote(_root, a, null);
+        NotebookFolder.SaveNote(_root, b, null);
+
+        Assert.Null(NotebookFolder.RenameNote(_root, a.Note, pathA, "b"));
+        Assert.Null(NotebookFolder.RenameNote(_root, a.Note, pathA, " / "));
+        Assert.Equal(pathA, NotebookFolder.RenameNote(_root, a.Note, pathA, "a"));
+        Assert.Equal(2, NotebookFolder.Open(_root).Notes.Count);
+    }
+
     [Fact]
     public void Saved_notes_open_again_with_their_paths()
     {
